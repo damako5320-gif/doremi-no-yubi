@@ -202,7 +202,19 @@
 
     <!-- ===== えらぶ がめん（大きな絵カード） ===== -->
     <section id="view-home" class="hidden flex-col gap-4 py-2">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-center">どれで あそぶ？</h2>
+      <!-- まいにちの れんしゅう（いちばん目立つボタン） -->
+      <button id="btn-start-lesson" type="button" class="btn-bouncy w-full rounded-3xl p-6 text-white shadow-lg" style="background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);">
+        <div class="flex items-center justify-center gap-4">
+          <span id="lesson-btn-icon" class="text-5xl">▶</span>
+          <div class="text-left">
+            <div class="text-2xl sm:text-3xl font-extrabold">きょうの れんしゅう</div>
+            <div id="lesson-btn-sub" class="text-sm font-bold mt-1">👂 → ✋ → 🎵 → ⭐</div>
+          </div>
+        </div>
+      </button>
+      <p class="text-sm font-extrabold text-center">📅 こんげつ <span id="home-practice-days" class="tabular-nums text-xl" style="color:#059669;">0</span> にち れんしゅう したよ</p>
+
+      <h2 class="text-base font-extrabold text-center text-[var(--muted-foreground)]">すきな あそび</h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
         <button id="card-mode-note" type="button" class="btn-bouncy rounded-3xl p-5 bg-[var(--card)] border-2 shadow-sm flex flex-row sm:flex-col items-center gap-4 sm:gap-3 text-left sm:text-center" style="border-color:#f59e0b;">
@@ -237,6 +249,7 @@
           <div class="text-left">
             <div class="text-base font-extrabold">しーるの だいし</div>
             <div class="text-xs font-bold text-[var(--muted-foreground)]">こんげつ <span id="home-sticker-count" class="tabular-nums">0</span> まい あつめたよ</div>
+            <div id="home-sticker-waiting" class="hidden text-xs font-extrabold mt-0.5" style="color:#d97706;">🎁 しーるが まってるよ！</div>
           </div>
         </div>
         <span class="text-xl text-[var(--muted-foreground)] pr-1">›</span>
@@ -251,6 +264,9 @@
     <!-- ===== メインステージ（各モード） ===== -->
     <main id="stage-card" class="hidden relative rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-sm p-4 sm:p-5 overflow-hidden flex-col justify-between gap-3">
       <div id="sparkle-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+      <!-- きょうの れんしゅう の すすみぐあい -->
+      <div id="lesson-steps" class="hidden" aria-label="きょうの れんしゅう"></div>
 
       <!-- ===== モード1：おとあて ===== -->
       <section id="view-note" class="hidden flex-col items-center gap-3.5">
@@ -382,6 +398,8 @@
           <button id="btn-change-pending-sticker" type="button" class="text-xs font-extrabold underline shrink-0">えらびなおす</button>
         </div>
 
+        <button id="btn-claim-sticker" type="button" class="hidden btn-bouncy self-center px-6 py-3 rounded-full text-base font-extrabold text-white shadow-lg" style="background: linear-gradient(135deg, #f59e0b, #fb7185);">🎁 しーるを えらぶ！</button>
+
         <div id="sticker-board" class="sticker-sheet relative w-full h-72 sm:h-80 rounded-3xl bg-[var(--background)] border-2 border-dashed border-[var(--border)] overflow-hidden cursor-pointer">
           <div id="sticker-empty-msg" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 pointer-events-none">
             <div class="text-4xl mb-2 opacity-60">⭐</div>
@@ -407,6 +425,12 @@
           </button>
           <button id="btn-clear-again" type="button" class="btn-bouncy px-5 py-3 rounded-full text-sm font-extrabold bg-[var(--background)] border border-[var(--border)]">
             もう1かい あそぶ
+          </button>
+          <button id="btn-clear-next" type="button" class="hidden btn-bouncy px-8 py-3 rounded-full text-lg font-extrabold text-white shadow-lg" style="background: linear-gradient(135deg, #22c55e, #10b981);">
+            つぎへ ▶
+          </button>
+          <button id="btn-clear-finish" type="button" class="hidden btn-bouncy px-5 py-3 rounded-full text-sm font-extrabold bg-[var(--background)] border border-[var(--border)]">
+            🏠 おわる
           </button>
         </div>
       </div>
@@ -671,10 +695,14 @@
         requireFingerTap: true,
         octaveMode: 'any',      // any | exact
         hintDelay: 4,
-        showKeyLabels: true
+        showKeyLabels: true,
+        inputMode: 'touch'      // touch | mic（次に開いたときも引きつぐ）
       },
       stickers: {},
-      lastStickerDate: '',
+      lastStickerDate: '',      // さいごに はった しーるの ぶんの日
+      earnedStickerDate: '',    // さいごに しーるを もらう けんりを えた日
+      practiceDays: [],         // 「きょうの れんしゅう」を おえた日
+      lessonProgress: { date: '', step: 0 }, // とちゅうで やめた ときの つづき
       customSongs: [],
       struggles: {}
     };
@@ -688,6 +716,9 @@
           settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
           stickers: parsed.stickers || {},
           lastStickerDate: parsed.lastStickerDate || '',
+          earnedStickerDate: parsed.earnedStickerDate || '',
+          practiceDays: Array.isArray(parsed.practiceDays) ? parsed.practiceDays : [],
+          lessonProgress: { date: '', step: 0, ...(parsed.lessonProgress || {}) },
           customSongs: Array.isArray(parsed.customSongs) ? parsed.customSongs : [],
           struggles: parsed.struggles || {}
         };
@@ -718,6 +749,10 @@
       viewMonth: now.getMonth() + 1,
       pendingSticker: null,
 
+      // きょうの れんしゅう（じゆうに あそぶ ときは null）
+      lesson: null,
+      lessonTimer: null,
+
       // おとあて
       noteQIndex: 0,
       noteTargetId: 'C4',
@@ -747,9 +782,20 @@
     let preferWavFallback = false;
     const wavUrlCache = new Map();
 
-    try {
-      if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    } catch {}
+    // iOS は 'playback' のままだとマイクを使えないので、入力方法に合わせて切りかえる
+    function setAudioSessionType(type) {
+      try {
+        if (navigator.audioSession) navigator.audioSession.type = type;
+      } catch {}
+    }
+    setAudioSessionType('playback');
+
+    // アプリ自身の音をマイクが拾って正解にしないよう、鳴っている間は判定を止める
+    const MIC_MUTE_TAIL_MS = 250;
+    let micMutedUntil = 0;
+    function muteMicFor(durationSec) {
+      micMutedUntil = Math.max(micMutedUntil, Date.now() + durationSec * 1000 + MIC_MUTE_TAIL_MS);
+    }
 
     function ensureAudioCtx() {
       try {
@@ -845,6 +891,7 @@
     }
 
     function playWavFallback(freq, duration = 0.72, volume = 0.85) {
+      muteMicFor(duration);
       try {
         const a = new Audio(getToneWavUrl(freq, duration));
         a.volume = Math.max(0.1, Math.min(1, volume));
@@ -853,6 +900,7 @@
     }
 
     function scheduleWebAudioTone(ctx, freq, duration, volume) {
+      muteMicFor(duration);
       try {
         const t = ctx.currentTime;
         const master = ctx.createGain();
@@ -978,6 +1026,7 @@
         return;
       }
       try {
+        muteMicFor(0.15);
         const t = ctx.currentTime;
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -999,6 +1048,7 @@
         return;
       }
       try {
+        muteMicFor(0.15);
         const t = ctx.currentTime;
         const osc = ctx.createOscillator();
         const g = ctx.createGain();
@@ -1027,15 +1077,23 @@
     async function startMic() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         showToast('このがめんでは まいく が つかえません');
-        setInputMode('touch', true);
+        setInputMode('touch');
         return false;
       }
+      stopMic();
+      setAudioSessionType('play-and-record');
       try {
         const ctx = ensureAudioCtx();
         if (!ctx) throw new Error('no ctx');
-        micStream = await navigator.mediaDevices.getUserMedia({
+        const stream = await navigator.mediaDevices.getUserMedia({
           audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
         });
+        // きょかを待つ間に「がめんをタッチ」へ戻された・二重に始まった場合は使わない
+        if (state.inputMode !== 'mic' || micStream) {
+          stream.getTracks().forEach(t => t.stop());
+          return false;
+        }
+        micStream = stream;
         const src = ctx.createMediaStreamSource(micStream);
         micAnalyser = ctx.createAnalyser();
         micAnalyser.fftSize = 2048;
@@ -1047,6 +1105,12 @@
 
         const loop = () => {
           if (state.inputMode !== 'mic' || !micAnalyser) return;
+          if (Date.now() < micMutedUntil) {
+            micStableFrames = 0;
+            micStableMidi = null;
+            micRafId = requestAnimationFrame(loop);
+            return;
+          }
           micAnalyser.getFloatTimeDomainData(micBuf);
           const { freq, rms } = detectPitchAutoCorr(micBuf, ctx.sampleRate);
           const nowMs = Date.now();
@@ -1081,7 +1145,7 @@
         return true;
       } catch {
         showToast('まいく が きょか されませんでした');
-        setInputMode('touch', true);
+        setInputMode('touch');
         return false;
       }
     }
@@ -1094,6 +1158,7 @@
         micStream = null;
       }
       micAnalyser = null;
+      setAudioSessionType('playback');
       const b = document.getElementById('mic-mini-badge');
       b.classList.add('hidden');
       b.classList.remove('flex');
@@ -1139,14 +1204,19 @@
       return { freq: sampleRate / (peakLag + (Math.abs(shift) < 1 ? shift : 0)), rms };
     }
 
-    function setInputMode(mode, skipStart = false) {
+    // その場の入力方法だけを変える（保存は chooseInputMode）。
+    // マイクが一時的に使えずタッチに戻っても、保存した設定は消さない。
+    function setInputMode(mode) {
       state.inputMode = mode;
       updateParentInputButtons();
-      if (mode === 'mic') {
-        if (!skipStart) startMic();
-      } else {
-        stopMic();
-      }
+      if (mode === 'mic') startMic();
+      else stopMic();
+    }
+
+    function chooseInputMode(mode) {
+      data.settings.inputMode = mode;
+      saveData();
+      setInputMode(mode);
     }
 
     function updateParentInputButtons() {
@@ -1500,6 +1570,94 @@
       }
     }
 
+    // ===== きょうの れんしゅう（おとあて → ゆびあて → うた → しーる） =====
+    const LESSON_STEPS = [
+      { screen: 'note', icon: '👂', label: 'おとあて', count: 5 },
+      { screen: 'finger', icon: '✋', label: 'ゆびあて', count: 3 },
+      { screen: 'song', icon: '🎵', label: 'うた' }
+    ];
+    const LESSON_NEXT_DELAY_MS = 2600;
+
+    function getSetTotal() {
+      return state.lesson ? LESSON_STEPS[state.lesson.step].count : Number(data.settings.questionsPerSet);
+    }
+
+    function isLessonDoneToday() {
+      return data.practiceDays.includes(getTodayKey());
+    }
+
+    // きょう とちゅうまで やっていたら その つづき、なければ 0
+    function getLessonResumeStep() {
+      const { date, step } = data.lessonProgress;
+      return date === getTodayKey() && LESSON_STEPS[step] ? step : 0;
+    }
+
+    // しゅくだい曲が あれば そこから、なければ はじめからある曲を 日がわりで
+    function pickLessonSongId() {
+      const songs = data.customSongs.length ? data.customSongs : PRESET_SONGS;
+      const pastDays = data.practiceDays.filter(d => d !== getTodayKey()).length;
+      return songs[pastDays % songs.length].id;
+    }
+
+    function startLesson() {
+      runLessonStep(getLessonResumeStep());
+    }
+
+    function runLessonStep(step) {
+      state.lesson = { step };
+      if (LESSON_STEPS[step].screen === 'song') state.songId = pickLessonSongId();
+      goScreen(LESSON_STEPS[step].screen);
+    }
+
+    function clearLessonTimer() {
+      if (state.lessonTimer) clearTimeout(state.lessonTimer);
+      state.lessonTimer = null;
+    }
+
+    function goNextLessonStep() {
+      clearLessonTimer();
+      if (state.lesson) runLessonStep(state.lesson.step + 1);
+    }
+
+    function renderLessonSteps() {
+      const el = document.getElementById('lesson-steps');
+      el.classList.toggle('hidden', !state.lesson);
+      document.getElementById('song-selector').classList.toggle('hidden', Boolean(state.lesson));
+      if (!state.lesson) return;
+      el.innerHTML = `<div class="flex items-center justify-center gap-2">${LESSON_STEPS.map((st, i) => {
+        const done = i < state.lesson.step;
+        const active = i === state.lesson.step;
+        const style = active ? 'background:#10b981; color:#ffffff;'
+          : done ? 'background:#d1fae5; color:#065f46;'
+          : 'background:var(--background); color:var(--muted-foreground);';
+        return `<span class="px-3 py-1 rounded-full text-xs font-extrabold" style="${style}">${done ? '✅' : st.icon} ${st.label}</span>`;
+      }).join('')}</div>`;
+    }
+
+    function renderLessonHome() {
+      const done = isLessonDoneToday();
+      const resume = getLessonResumeStep();
+      document.getElementById('lesson-btn-icon').textContent = done && !resume ? '💮' : '▶';
+      document.getElementById('lesson-btn-sub').textContent =
+        resume ? `つづきから ${LESSON_STEPS[resume].icon} ${LESSON_STEPS[resume].label}`
+        : done ? 'きょうは できたね！ また あした'
+        : '👂 → ✋ → 🎵 → ⭐';
+      const month = getTodayKey().slice(0, 7);
+      document.getElementById('home-practice-days').textContent = data.practiceDays.filter(d => d.startsWith(month)).length;
+      document.getElementById('home-sticker-waiting').classList.toggle('hidden', !isStickerWaiting());
+    }
+
+    // 1つ おわるたびに よばれる。さいごなら れんしゅう日として きろくする
+    function finishLessonStep() {
+      const next = state.lesson.step + 1;
+      const isLast = next >= LESSON_STEPS.length;
+      const today = getTodayKey();
+      data.lessonProgress = { date: today, step: isLast ? 0 : next };
+      if (isLast && !data.practiceDays.includes(today)) data.practiceDays.push(today);
+      saveData();
+      return isLast;
+    }
+
     // ===== モード1：おとあて（出題と同時に音が鳴る！） =====
     function startNoteMode() {
       state.noteQIndex = 0;
@@ -1525,7 +1683,7 @@
 
     function renderNoteView() {
       const n = NOTE_BY_ID[state.noteTargetId];
-      const total = Number(data.settings.questionsPerSet);
+      const total = getSetTotal();
       renderProgressDots('note-progress', state.noteQIndex, total);
 
       const isEarOnly = (data.settings.quizMode === 'ear' && !state.noteRevealed);
@@ -1571,7 +1729,7 @@
       fb.style.color = '#059669';
 
       playChimeSuccess();
-      const total = Number(data.settings.questionsPerSet);
+      const total = getSetTotal();
       state.noteQIndex++;
       renderProgressDots('note-progress', state.noteQIndex, total);
 
@@ -1609,7 +1767,7 @@
     function renderFingerView() {
       const n = NOTE_BY_ID[state.fingerTargetId];
       const accent = data.settings.colorNotes ? n.color : '#fb7185';
-      const total = Number(data.settings.questionsPerSet);
+      const total = getSetTotal();
       renderProgressDots('finger-progress', state.fingerQIndex, total);
 
       const btnR = document.getElementById('btn-hand-right');
@@ -1683,7 +1841,7 @@
       if (state.isAdvancing) return;
       state.isAdvancing = true;
       playSoftTap();
-      const total = Number(data.settings.questionsPerSet);
+      const total = getSetTotal();
       state.fingerQIndex++;
       renderProgressDots('finger-progress', state.fingerQIndex, total);
       setTimeout(() => {
@@ -1849,18 +2007,47 @@
       return data.lastStickerDate !== getTodayKey();
     }
 
+    // もらったけれど まだ はっていない しーるが あるか（つぎの日に なっても のこる）
+    function isStickerWaiting() {
+      return data.earnedStickerDate > data.lastStickerDate;
+    }
+
     function showClearOverlay(title) {
       clearHintTimer();
       playFanfare();
       spawnSparkles(18);
+      const show = (id, on) => document.getElementById(id).classList.toggle('hidden', !on);
+
+      const isLessonEnd = state.lesson ? finishLessonStep() : false;
+      show('btn-clear-next', state.lesson && !isLessonEnd);
+      show('btn-clear-finish', isLessonEnd);
+      show('btn-clear-again', !state.lesson);
+
+      if (state.lesson && !isLessonEnd) {
+        const next = LESSON_STEPS[state.lesson.step + 1];
+        document.getElementById('clear-title').textContent = 'やったー！';
+        document.getElementById('clear-subtitle').textContent = `つぎは ${next.label} だよ`;
+        document.getElementById('clear-badge-icon').textContent = next.icon;
+        show('btn-clear-sticker', false);
+        show('clear-overlay', true);
+        clearLessonTimer();
+        state.lessonTimer = setTimeout(goNextLessonStep, LESSON_NEXT_DELAY_MS);
+        return;
+      }
+
       const canGet = canClaimStickerToday();
+      if (canGet) {
+        data.earnedStickerDate = getTodayKey();
+        saveData();
+      }
+      if (isLessonEnd) title = 'きょうは おしまい！';
       document.getElementById('clear-title').textContent = title;
       document.getElementById('clear-subtitle').textContent = canGet
         ? 'きょうの ごほうび しーるを えらぼう！'
-        : 'たくさん がんばったね！ はなまる！';
+        : (isLessonEnd ? 'よく がんばったね！ また あした' : 'たくさん がんばったね！ はなまる！');
       document.getElementById('clear-badge-icon').textContent = canGet ? '🎁' : '💮';
-      document.getElementById('btn-clear-sticker').classList.toggle('hidden', !canGet);
-      document.getElementById('clear-overlay').classList.remove('hidden');
+      show('btn-clear-sticker', canGet);
+      show('clear-overlay', true);
     }
 
     function hideClearOverlay() {
@@ -1925,6 +2112,9 @@
         banner.classList.add('hidden'); banner.classList.remove('flex');
       }
 
+      document.getElementById('btn-claim-sticker').classList.toggle('hidden',
+        !isStickerWaiting() || Boolean(state.pendingSticker) || !isCurrentMonth);
+
       document.getElementById('sticker-today-status').textContent = canClaimStickerToday()
         ? 'きょうは まだ はれるよ！'
         : 'きょうの しーるは げっとしたよ！ また あしたね ♪';
@@ -1966,7 +2156,8 @@
         rot: Math.round((Math.random() - 0.5) * 20),
         date: getTodayKey()
       });
-      data.lastStickerDate = getTodayKey();
+      // きのうの ぶんを きょう はっても、きょうの ぶんは べつに もらえる
+      data.lastStickerDate = data.earnedStickerDate || getTodayKey();
       state.pendingSticker = null;
       saveData();
 
@@ -1984,7 +2175,10 @@
       stopSongDemo();
       hideClearOverlay();
       clearHintTimer();
+      clearLessonTimer();
       state.screen = screen;
+      if (['welcome', 'home', 'sticker'].includes(screen)) state.lesson = null;
+      renderLessonSteps();
 
       document.getElementById('view-welcome').classList.toggle('hidden', screen !== 'welcome');
       document.getElementById('view-welcome').classList.toggle('flex', screen === 'welcome');
@@ -2011,7 +2205,7 @@
       document.getElementById('piano-section').classList.toggle('hidden', !showPiano);
 
       if (showPiano) renderPiano();
-      if (screen === 'home') updateStickerCounts();
+      if (screen === 'home') { updateStickerCounts(); renderLessonHome(); }
       else if (screen === 'note') startNoteMode();
       else if (screen === 'finger') startFingerMode();
       else if (screen === 'song') startSongMode();
@@ -2122,6 +2316,7 @@
         unlockAudio();
         playChimeSuccess();
         goScreen('home');
+        if (data.settings.inputMode === 'mic') setInputMode('mic');
       });
 
       document.getElementById('btn-go-home').addEventListener('click', () => goScreen('home'));
@@ -2131,6 +2326,7 @@
         document.getElementById('modal-parent').classList.add('hidden');
       });
 
+      document.getElementById('btn-start-lesson').addEventListener('click', () => { unlockAudio(); startLesson(); });
       document.getElementById('card-mode-note').addEventListener('click', () => { unlockAudio(); goScreen('note'); });
       document.getElementById('card-mode-finger').addEventListener('click', () => { unlockAudio(); goScreen('finger'); });
       document.getElementById('card-mode-song').addEventListener('click', () => { unlockAudio(); goScreen('song'); });
@@ -2186,7 +2382,12 @@
       });
       document.getElementById('btn-cancel-pick').addEventListener('click', () => {
         document.getElementById('modal-sticker-pick').classList.add('hidden');
+        // しーるは だいしで あとから もらえる。止まった画面に残さず ホームへ
+        if (state.screen !== 'sticker') goScreen('home');
       });
+      document.getElementById('btn-claim-sticker').addEventListener('click', openStickerPicker);
+      document.getElementById('btn-clear-next').addEventListener('click', goNextLessonStep);
+      document.getElementById('btn-clear-finish').addEventListener('click', () => goScreen('home'));
       document.getElementById('btn-change-pending-sticker').addEventListener('click', openStickerPicker);
       document.getElementById('sticker-board').addEventListener('pointerdown', placePendingStickerAt);
       document.getElementById('btn-month-prev').addEventListener('click', () => {
@@ -2203,8 +2404,8 @@
       });
 
       // おうちの人メニュー
-      document.getElementById('btn-set-touch').addEventListener('click', () => setInputMode('touch'));
-      document.getElementById('btn-set-mic').addEventListener('click', () => setInputMode('mic'));
+      document.getElementById('btn-set-touch').addEventListener('click', () => chooseInputMode('touch'));
+      document.getElementById('btn-set-mic').addEventListener('click', () => chooseInputMode('mic'));
       document.getElementById('btn-sound-test').addEventListener('click', () => {
         unlockAudio();
         [523.25, 659.25, 783.99].forEach((f, idx) => {
@@ -2259,13 +2460,14 @@
         showToast('きろくを けしました');
       });
       document.getElementById('btn-demo-unlock-sticker').addEventListener('click', () => {
-        data.lastStickerDate = ''; saveData();
+        data.lastStickerDate = ''; data.earnedStickerDate = getTodayKey(); saveData();
         document.getElementById('modal-parent').classList.add('hidden');
         openStickerPicker();
       });
       document.getElementById('btn-reset-all').addEventListener('click', () => {
         if (!window.confirm('シール・登録した曲・記録をすべて消しますか？')) return;
         data = structuredClone(DEFAULT_STATE); saveData();
+        setInputMode('touch');
         updateStickerCounts();
         renderParentStruggles();
         renderParentSongList();
@@ -2295,7 +2497,7 @@
     function init() {
       updateStickerCounts();
       bindEvents();
-      setInputMode('touch', true);
+      setInputMode('touch');
       goScreen('welcome');
     }
     init();
