@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ドレミのゆび｜おと・ゆび・けんばんのれんしゅう</title>
+  <title>どれみのゆび｜おと・ゆび・けんばん</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     * {
@@ -20,70 +20,92 @@
       font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "BIZ UDPGothic", "Noto Sans JP", "Yu Gothic", system-ui, sans-serif;
     }
 
+    /* 押したくなる大きなボタン */
+    .btn-bouncy {
+      transition: transform 0.1s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+    .btn-bouncy:active {
+      transform: translateY(3px) scale(0.98);
+    }
+
     /* けんばん */
     .piano-white {
-      transition: transform 0.08s ease, background-color 0.12s ease, box-shadow 0.12s ease;
-      box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.06);
+      transition: transform 0.08s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+      box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.10), 0 3px 6px rgba(0, 0, 0, 0.08);
       background-color: #ffffff;
-      color: #334155;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      border-bottom-left-radius: 12px;
-      border-bottom-right-radius: 12px;
-      border-top-left-radius: 4px;
-      border-top-right-radius: 4px;
+      color: #1e293b;
+      border: 2px solid rgba(15, 23, 42, 0.15);
+      border-bottom-left-radius: 16px;
+      border-bottom-right-radius: 16px;
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+      touch-action: manipulation;
     }
     .piano-white.is-pressed {
-      transform: translateY(3px);
-      background-color: #e0f2fe;
-      box-shadow: inset 0 -2px 0 rgba(14, 165, 233, 0.25);
+      transform: translateY(4px);
+      box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.10);
+      filter: brightness(0.96);
     }
     .piano-white.is-correct {
-      transform: translateY(2px);
-      background-color: #d1fae5;
+      transform: translateY(3px);
       border-color: #10b981;
-      box-shadow: inset 0 -2px 0 rgba(16, 185, 129, 0.35), 0 0 0 3px rgba(16, 185, 129, 0.35);
+      box-shadow: inset 0 -2px 0 rgba(16, 185, 129, 0.35), 0 0 0 4px rgba(16, 185, 129, 0.38);
     }
     .piano-white.is-hint {
-      animation: keyGlow 1.15s ease-in-out infinite;
+      animation: hintPulse 0.95s ease-in-out infinite;
       border-color: #f59e0b;
     }
 
     .piano-black {
       background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
-      box-shadow: inset 0 -4px 0 rgba(255, 255, 255, 0.08), 0 4px 6px rgba(0, 0, 0, 0.28);
-      border-bottom-left-radius: 7px;
-      border-bottom-right-radius: 7px;
-      border: 1px solid #020617;
+      box-shadow: inset 0 -5px 0 rgba(255, 255, 255, 0.08), 0 4px 8px rgba(0, 0, 0, 0.28);
+      border-bottom-left-radius: 10px;
+      border-bottom-right-radius: 10px;
+      border: 1.5px solid #020617;
       transition: transform 0.08s ease;
+      touch-action: manipulation;
     }
     .piano-black.is-pressed {
       transform: translateY(2px);
     }
 
-    @keyframes keyGlow {
+    @keyframes hintPulse {
       0%, 100% {
-        background-color: #fffbeb;
-        box-shadow: inset 0 -6px 0 rgba(245, 158, 11, 0.22), 0 0 0 0 rgba(245, 158, 11, 0.45);
+        box-shadow: inset 0 -8px 0 rgba(245, 158, 11, 0.22), 0 0 0 0 rgba(245, 158, 11, 0.55);
+        transform: translateY(0);
       }
       50% {
-        background-color: #fde68a;
-        box-shadow: inset 0 -6px 0 rgba(245, 158, 11, 0.35), 0 0 18px 4px rgba(245, 158, 11, 0.5);
+        box-shadow: inset 0 -8px 0 rgba(245, 158, 11, 0.35), 0 0 22px 6px rgba(245, 158, 11, 0.65);
+        transform: translateY(-2px);
       }
     }
 
-    @keyframes fingerPulse {
+    /* スピーカー再生波紋 */
+    @keyframes soundWave {
+      0% { transform: scale(1); opacity: 0.7; }
+      100% { transform: scale(1.42); opacity: 0; }
+    }
+    .is-speaking .sound-ring {
+      animation: soundWave 0.9s ease-out infinite;
+    }
+    .is-speaking .sound-ring-2 {
+      animation: soundWave 0.9s ease-out 0.28s infinite;
+    }
+
+    /* 指のぴょこぴょこ */
+    @keyframes fingerBounce {
       0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      50% { transform: translateY(-7px); }
     }
     .finger-target {
-      animation: fingerPulse 1.15s ease-in-out infinite;
+      animation: fingerBounce 0.95s ease-in-out infinite;
       transform-box: fill-box;
       transform-origin: center bottom;
     }
 
     @keyframes popIn {
       0% { transform: scale(0.75); opacity: 0; }
-      65% { transform: scale(1.08); opacity: 1; }
+      65% { transform: scale(1.07); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop {
@@ -91,8 +113,8 @@
     }
 
     @keyframes stickPlace {
-      0% { transform: translate(-50%, -50%) scale(1.45) rotate(0deg); opacity: 0.7; }
-      70% { transform: translate(-50%, -50%) scale(0.95) rotate(var(--r)); opacity: 1; }
+      0% { transform: translate(-50%, -50%) scale(1.48) rotate(0deg); opacity: 0.75; }
+      70% { transform: translate(-50%, -50%) scale(0.94) rotate(var(--r)); opacity: 1; }
       100% { transform: translate(-50%, -50%) scale(1) rotate(var(--r)); opacity: 1; }
     }
     .sticker-placed {
@@ -101,361 +123,360 @@
 
     @keyframes floatUp {
       0% { transform: translateY(0) scale(0.8); opacity: 1; }
-      100% { transform: translateY(-72px) scale(1.25); opacity: 0; }
+      100% { transform: translateY(-82px) scale(1.3); opacity: 0; }
     }
     .sparkle-burst {
-      animation: floatUp 0.85s ease-out forwards;
+      animation: floatUp 0.9s ease-out forwards;
       pointer-events: none;
     }
 
-    /* シール台紙のドット背景 */
     .sticker-sheet {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px);
-      background-size: 22px 22px;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.35) 1.8px, transparent 1.8px);
+      background-size: 24px 24px;
     }
 
-    /* 押したくなる丸みボタン */
-    .btn-chunky {
-      transition: transform 0.1s ease, filter 0.12s ease;
-    }
-    .btn-chunky:active {
-      transform: translateY(2px);
-    }
-
-    /* スクロールバーを穏やかに */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* トースト */
-    .toast-enter {
-      animation: popIn 0.25s ease-out forwards;
-    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] min-h-screen antialiased m-0 p-0">
 
-  <div id="app" class="max-w-3xl mx-auto px-3 sm:px-5 py-3 sm:py-5 pb-8 flex flex-col gap-3.5">
+  <div id="app" class="max-w-3xl mx-auto px-3 sm:px-5 py-3 sm:py-4 pb-8 flex flex-col gap-3">
 
-    <!-- ヘッダー -->
-    <header class="flex items-center justify-between gap-2 flex-wrap">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm" style="background: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);">
-          <svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="currentColor" aria-hidden="true">
-            <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight truncate">ドレミのゆび</h1>
-          <p class="text-xs text-[var(--muted-foreground)] leading-tight">おと・ゆび・けんばん をつなげよう</p>
-        </div>
+    <!-- ===== はじめの がめん（音を確実にONにする大きな1タップ） ===== -->
+    <section id="view-welcome" class="min-h-[78vh] flex flex-col items-center justify-center text-center gap-6 py-8">
+      <div class="w-28 h-28 rounded-[2rem] flex items-center justify-center shadow-lg animate-pop" style="background: linear-gradient(135deg, #f59e0b 0%, #fb7185 100%);">
+        <svg viewBox="0 0 64 64" class="w-16 h-16 text-white" fill="currentColor" aria-hidden="true">
+          <ellipse cx="22" cy="46" rx="8" ry="6.2" transform="rotate(-18 22 46)"/>
+          <ellipse cx="44" cy="40" rx="8" ry="6.2" transform="rotate(-18 44 40)"/>
+          <path d="M29 44V16l22-5.5V39" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- 今月のシール数バッジ -->
-        <button id="btn-header-stickers" type="button" class="btn-chunky flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs font-bold shadow-sm hover:opacity-90" title="シールだいし をひらく">
-          <span class="inline-block w-2.5 h-2.5 rounded-full" style="background:#f59e0b;"></span>
-          <span>こんげつ <strong id="header-sticker-count" class="text-sm tabular-nums" style="color:#d97706;">0</strong> まい</span>
-        </button>
+      <div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">どれみのゆび</h1>
+        <p class="text-base text-[var(--muted-foreground)] mt-2 font-bold">おと と ゆび で あそぼう！</p>
+      </div>
 
-        <!-- おうちの人ボタン -->
-        <button id="btn-open-parent" type="button" class="btn-chunky flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] shadow-sm" aria-label="おうちの人メニュー">
-          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- 虹色のまる（おとのいろプレビュー） -->
+      <div class="flex items-center gap-2.5" aria-hidden="true">
+        <span class="w-6 h-6 rounded-full shadow-sm" style="background:#ef4444;"></span>
+        <span class="w-6 h-6 rounded-full shadow-sm" style="background:#f59e0b;"></span>
+        <span class="w-6 h-6 rounded-full shadow-sm" style="background:#22c55e;"></span>
+        <span class="w-6 h-6 rounded-full shadow-sm" style="background:#06b6d4;"></span>
+        <span class="w-6 h-6 rounded-full shadow-sm" style="background:#3b82f6;"></span>
+      </div>
+
+      <button id="btn-start-app" type="button" class="btn-bouncy px-12 py-5 rounded-full text-2xl font-extrabold text-white shadow-xl flex items-center gap-3" style="background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);">
+        <span>▶</span><span>はじめる</span>
+      </button>
+
+      <p class="text-xs text-[var(--muted-foreground)]">おとが なるよ（まなーもーどを けしてね）</p>
+    </section>
+
+    <!-- ===== プレイ画面ヘッダー（最小限・迷わない） ===== -->
+    <header id="top-bar" class="hidden items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <button id="btn-go-home" type="button" class="btn-bouncy flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] text-sm font-extrabold shadow-sm" aria-label="えらぶがめんへ">
+          <span>🏠</span><span id="home-btn-label">えらぶ</span>
+        </button>
+        <span id="mic-mini-badge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border" style="background:#ecfdf5; border-color:#10b981; color:#047857;">
+          <span class="w-2 h-2 rounded-full" style="background:#10b981;"></span>
+          <span>まいく</span>
+          <span id="mic-mini-note" class="tabular-nums">-</span>
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-header-stickers" type="button" class="btn-bouncy flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--card)] border border-[var(--border)] text-sm font-extrabold shadow-sm">
+          <span>⭐</span><span id="header-sticker-count" class="tabular-nums" style="color:#d97706;">0</span><span class="text-xs text-[var(--muted-foreground)]">まい</span>
+        </button>
+        <button id="btn-open-parent" type="button" class="btn-bouncy w-10 h-10 rounded-full bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-[var(--muted-foreground)] shadow-sm" aria-label="おうちの人メニュー">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="3"/>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
           </svg>
-          <span class="hidden sm:inline font-medium">おうちのひと</span>
         </button>
       </div>
     </header>
 
-    <!-- モードタブ & 入力切替 -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5" role="tablist" aria-label="れんしゅうモード">
-        <button type="button" role="tab" data-tab="note" class="tab-btn btn-chunky px-3.5 py-2 rounded-2xl text-sm font-bold whitespace-nowrap border flex items-center gap-1.5">
-          <span>♪</span><span>おとあて</span>
-        </button>
-        <button type="button" role="tab" data-tab="finger" class="tab-btn btn-chunky px-3.5 py-2 rounded-2xl text-sm font-bold whitespace-nowrap border flex items-center gap-1.5">
-          <span>✋</span><span>ゆびあて</span>
-        </button>
-        <button type="button" role="tab" data-tab="song" class="tab-btn btn-chunky px-3.5 py-2 rounded-2xl text-sm font-bold whitespace-nowrap border flex items-center gap-1.5">
-          <span>♫</span><span>きょく</span>
-        </button>
-        <button type="button" role="tab" data-tab="sticker" class="tab-btn btn-chunky px-3.5 py-2 rounded-2xl text-sm font-bold whitespace-nowrap border flex items-center gap-1.5">
-          <span>★</span><span>シール</span>
-        </button>
-      </nav>
+    <!-- ===== えらぶ がめん（大きな絵カード） ===== -->
+    <section id="view-home" class="hidden flex-col gap-4 py-2">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-center">どれで あそぶ？</h2>
 
-      <!-- マイク / タッチ 切替 -->
-      <div class="inline-flex items-center self-start sm:self-auto rounded-full p-1 bg-[var(--card)] border border-[var(--border)] shadow-sm shrink-0">
-        <button id="btn-input-touch" type="button" class="px-3 py-1 rounded-full text-xs font-bold transition-colors flex items-center gap-1">
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v5"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M6 14v-1a2 2 0 0 0-4 0v3a6 6 0 0 0 6 6h4a6 6 0 0 0 6-6v-5a2 2 0 0 0-4 0"/></svg>
-          <span>タッチ</span>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+        <button id="card-mode-note" type="button" class="btn-bouncy rounded-3xl p-5 bg-[var(--card)] border-2 shadow-sm flex flex-row sm:flex-col items-center gap-4 sm:gap-3 text-left sm:text-center" style="border-color:#f59e0b;">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-4xl shrink-0" style="background:#fef3c7;">👂</div>
+          <div>
+            <div class="text-xl font-extrabold">おとあて</div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">きいて あてよう</div>
+          </div>
         </button>
-        <button id="btn-input-mic" type="button" class="px-3 py-1 rounded-full text-xs font-bold transition-colors flex items-center gap-1">
-          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
-          <span>マイク</span>
+
+        <button id="card-mode-finger" type="button" class="btn-bouncy rounded-3xl p-5 bg-[var(--card)] border-2 shadow-sm flex flex-row sm:flex-col items-center gap-4 sm:gap-3 text-left sm:text-center" style="border-color:#fb7185;">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-4xl shrink-0" style="background:#ffe4e6;">✋</div>
+          <div>
+            <div class="text-xl font-extrabold">ゆびあて</div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">ひかる ゆびで おそう</div>
+          </div>
+        </button>
+
+        <button id="card-mode-song" type="button" class="btn-bouncy rounded-3xl p-5 bg-[var(--card)] border-2 shadow-sm flex flex-row sm:flex-col items-center gap-4 sm:gap-3 text-left sm:text-center" style="border-color:#38bdf8;">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-4xl shrink-0" style="background:#e0f2fe;">🎵</div>
+          <div>
+            <div class="text-xl font-extrabold">うた</div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">きょくを ひこう</div>
+          </div>
         </button>
       </div>
-    </div>
 
-    <!-- マイク状態バー（マイクON時だけ表示） -->
-    <div id="mic-status-bar" class="hidden rounded-2xl px-3.5 py-2 bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-3 text-xs">
-      <div class="flex items-center gap-2 min-w-0">
-        <span id="mic-dot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background:#10b981;"></span>
-        <span id="mic-status-text" class="truncate font-medium">ピアノのおとを きいています…</span>
-      </div>
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-16 h-2 rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden" aria-label="おんりょう">
-          <div id="mic-level-bar" class="h-full w-0 transition-all duration-75" style="background:#10b981;"></div>
+      <!-- しーる台紙への大きな導線 -->
+      <button id="card-mode-sticker" type="button" class="btn-bouncy rounded-3xl p-4 bg-[var(--card)] border border-[var(--border)] shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl" style="background:#fef9c3;">⭐</div>
+          <div class="text-left">
+            <div class="text-base font-extrabold">しーるの だいし</div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)]">こんげつ <span id="home-sticker-count" class="tabular-nums">0</span> まい あつめたよ</div>
+          </div>
         </div>
-        <span class="font-bold min-w-[52px] text-right">きこえた: <span id="mic-detected-note" class="tabular-nums">-</span></span>
-      </div>
-    </div>
+        <span class="text-xl text-[var(--muted-foreground)] pr-1">›</span>
+      </button>
 
-    <!-- メインステージ -->
-    <main id="stage-card" class="relative rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-sm p-4 sm:p-6 overflow-hidden min-h-[270px] flex flex-col justify-between">
-      <!-- キラキラ演出レイヤー -->
+      <!-- おうちのひと向けの小さな案内 -->
+      <p class="text-xs text-center text-[var(--muted-foreground)] pt-1">
+        はんい・まいく・しゅくだい曲は 右上の ⚙ から せっていできます
+      </p>
+    </section>
+
+    <!-- ===== メインステージ（各モード） ===== -->
+    <main id="stage-card" class="hidden relative rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-sm p-4 sm:p-5 overflow-hidden flex-col justify-between gap-3">
       <div id="sparkle-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
 
       <!-- ===== モード1：おとあて ===== -->
-      <section id="view-note" class="flex flex-col items-center gap-4">
+      <section id="view-note" class="hidden flex-col items-center gap-3.5">
         <div class="w-full flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span id="note-range-pill" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">ド・レ・ミ</span>
-          </div>
-          <div id="note-progress" class="flex items-center gap-1.5" aria-label="すすみぐあい"></div>
-          <button id="btn-note-hint" type="button" class="btn-chunky text-xs font-bold px-3 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] hover:opacity-80">
-            💡 ヒント
+          <div id="note-progress" class="flex items-center gap-2" aria-label="すすみぐあい"></div>
+          <button id="btn-note-hint" type="button" class="btn-bouncy text-xs font-extrabold px-3.5 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center gap-1">
+            <span>💡</span><span>おしえて</span>
           </button>
         </div>
 
-        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8 py-2">
-          <!-- 五線譜 -->
-          <div id="note-staff-wrap" class="w-40 h-28 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center shrink-0 p-2"></div>
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 py-1">
+          <!-- 五線譜（設定でON/OFF、色つき玉） -->
+          <div id="note-staff-wrap" class="w-36 h-28 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center shrink-0 p-1.5"></div>
 
-          <!-- 出題の音 -->
-          <div class="flex flex-col items-center gap-2">
-            <div id="note-prompt-badge" class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl flex flex-col items-center justify-center shadow-md animate-pop transition-colors" style="background: #fef3c7; color: #78350f; border: 3px solid #f59e0b;">
-              <span id="note-prompt-sub" class="text-xs font-bold opacity-80 h-4"></span>
-              <span id="note-prompt-text" class="text-5xl sm:text-6xl font-extrabold tracking-wide leading-none">ド</span>
-            </div>
-            <p id="note-feedback" class="text-sm font-bold text-[var(--muted-foreground)] min-h-[22px] text-center">ピアノで さがして ひこう！</p>
+          <!-- 大きな「音をきく」＋「ひらがな」ボタン -->
+          <div class="flex flex-col items-center gap-2.5">
+            <button id="btn-note-replay" type="button" class="btn-bouncy relative w-36 h-36 sm:w-40 sm:h-40 rounded-full flex flex-col items-center justify-center shadow-lg border-4 transition-all" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;">
+              <span class="sound-ring absolute inset-0 rounded-full border-4 pointer-events-none opacity-0" style="border-color:#f59e0b;"></span>
+              <span class="sound-ring-2 absolute inset-0 rounded-full border-4 pointer-events-none opacity-0" style="border-color:#f59e0b;"></span>
+              <span id="note-prompt-text" class="text-6xl font-extrabold leading-none">ど</span>
+              <span class="mt-1.5 flex items-center gap-1 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80 text-[#78350f]">
+                <span>🔊</span><span>もう1かい</span>
+              </span>
+            </button>
+            <p id="note-feedback" class="text-sm font-extrabold text-[var(--muted-foreground)] min-h-[22px] text-center">きこえた おとを おしてね！</p>
           </div>
         </div>
       </section>
 
       <!-- ===== モード2：ゆびあて ===== -->
-      <section id="view-finger" class="hidden flex-col items-center gap-3">
+      <section id="view-finger" class="hidden flex-col items-center gap-2.5">
         <div class="w-full flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <button id="btn-hand-right" type="button" class="text-xs font-bold px-2.5 py-1 rounded-full border transition-colors">みぎて</button>
-            <button id="btn-hand-left" type="button" class="text-xs font-bold px-2.5 py-1 rounded-full border transition-colors">ひだりて</button>
+            <button id="btn-hand-right" type="button" class="btn-bouncy text-xs font-extrabold px-3 py-1.5 rounded-full border">みぎて</button>
+            <button id="btn-hand-left" type="button" class="btn-bouncy text-xs font-extrabold px-3 py-1.5 rounded-full border">ひだりて</button>
           </div>
           <div id="finger-progress" class="flex items-center gap-1.5" aria-label="すすみぐあい"></div>
-          <button id="btn-finger-hint" type="button" class="btn-chunky text-xs font-bold px-3 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] hover:opacity-80">
-            💡 ヒント
+          <button id="btn-finger-replay" type="button" class="btn-bouncy text-xs font-extrabold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center gap-1">
+            <span>🔊</span><span>きく</span>
           </button>
         </div>
 
         <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 py-1">
-          <!-- 手のSVG -->
-          <div class="flex flex-col items-center gap-1.5 shrink-0">
-            <div id="hand-svg-wrap" class="w-56 sm:w-60 h-40 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center p-2"></div>
-            <span id="finger-step-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">① ひかる ゆびを タッチ！</span>
+          <!-- 手のSVG（光る指と色が連動！） -->
+          <div class="flex flex-col items-center gap-1 shrink-0">
+            <div id="hand-svg-wrap" class="w-56 sm:w-64 h-40 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center p-2"></div>
+            <span id="finger-step-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">① ひかる ゆびを さわろう</span>
           </div>
 
-          <!-- お題カード -->
+          <!-- 指と音の大きなまるバッジ -->
           <div class="flex flex-col items-center gap-2.5 min-w-[180px]">
             <div class="flex items-center gap-2.5">
-              <div class="px-3.5 py-2 rounded-2xl text-center border-2 shadow-sm" style="background:#ffe4e6; border-color:#fb7185; color:#9f1239;">
-                <div class="text-xs font-bold opacity-80">ゆび</div>
-                <div id="finger-prompt-num" class="text-3xl font-extrabold leading-tight">3</div>
+              <div id="finger-num-badge" class="w-16 h-16 rounded-2xl flex flex-col items-center justify-center shadow-sm border-2 font-extrabold text-white">
+                <span class="text-xs opacity-90 leading-none">ゆび</span>
+                <span id="finger-prompt-num" class="text-3xl leading-tight">3</span>
               </div>
-              <span class="text-sm font-bold text-[var(--muted-foreground)]">のゆびで</span>
-              <div class="px-4 py-2 rounded-2xl text-center border-2 shadow-sm" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;">
-                <div class="text-xs font-bold opacity-80">おと</div>
-                <div id="finger-prompt-note" class="text-3xl font-extrabold leading-tight">ミ</div>
-              </div>
+              <span class="text-lg font-extrabold text-[var(--muted-foreground)]">→</span>
+              <button id="btn-finger-note-sound" type="button" class="btn-bouncy w-20 h-20 rounded-full flex flex-col items-center justify-center shadow-md border-4 font-extrabold text-white">
+                <span id="finger-prompt-note" class="text-3xl leading-none">み</span>
+                <span class="text-xs opacity-90 mt-0.5">🔊</span>
+              </button>
             </div>
 
-            <div id="finger-staff-wrap" class="w-36 h-20 rounded-xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center p-1"></div>
-
-            <!-- 自己確認ボタン（音が出た後に表示） -->
+            <!-- 確認ボタン（音があった後に大きく出る） -->
             <div id="finger-confirm-box" class="hidden flex-col items-center gap-1.5 animate-pop">
-              <p class="text-xs font-bold" style="color:#059669;">おと あったよ！ <span id="finger-confirm-num">3</span>のゆび で ひけた？</p>
+              <p class="text-xs font-extrabold" style="color:#059669;"><span id="finger-confirm-num">3</span>の ゆび で ひけた？</p>
               <div class="flex items-center gap-2">
-                <button id="btn-finger-yes" type="button" class="btn-chunky px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-sm" style="background:#10b981;">✓ ひけた！</button>
-                <button id="btn-finger-retry" type="button" class="btn-chunky px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--background)] border border-[var(--border)]">もういっかい</button>
+                <button id="btn-finger-yes" type="button" class="btn-bouncy px-6 py-2.5 rounded-full text-base font-extrabold text-white shadow-md" style="background:#10b981;">◎ できた！</button>
+                <button id="btn-finger-retry" type="button" class="btn-bouncy px-3.5 py-2.5 rounded-full text-xs font-bold bg-[var(--background)] border border-[var(--border)]">もう1かい</button>
               </div>
             </div>
 
-            <p id="finger-feedback" class="text-sm font-bold text-[var(--muted-foreground)] min-h-[20px] text-center">ひかる ゆびを さわってみよう</p>
+            <p id="finger-feedback" class="text-sm font-extrabold text-[var(--muted-foreground)] min-h-[20px] text-center">ひかる ゆびを さわろう！</p>
           </div>
         </div>
       </section>
 
-      <!-- ===== モード3：きょくチャレンジ ===== -->
-      <section id="view-song" class="hidden flex-col gap-3.5">
+      <!-- ===== モード3：うた（きょく） ===== -->
+      <section id="view-song" class="hidden flex-col gap-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full" id="song-selector"></div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-song-demo" type="button" class="btn-chunky text-xs font-bold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center gap-1 hover:opacity-80">
-              <span>▶</span><span id="song-demo-label">おてほん</span>
+            <button id="btn-song-demo" type="button" class="btn-bouncy text-xs font-extrabold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center gap-1">
+              <span>▶</span><span id="song-demo-label">きく</span>
             </button>
-            <button id="btn-song-restart" type="button" class="btn-chunky text-xs font-bold px-2.5 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] hover:opacity-80">
-              ↺
-            </button>
-            <button id="btn-song-hint" type="button" class="btn-chunky text-xs font-bold px-2.5 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] hover:opacity-80">
-              💡
-            </button>
+            <button id="btn-song-restart" type="button" class="btn-bouncy text-xs font-extrabold px-2.5 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)]" aria-label="はじめから">↺</button>
+            <button id="btn-song-hint" type="button" class="btn-bouncy text-xs font-extrabold px-2.5 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)]" aria-label="おしえて">💡</button>
           </div>
         </div>
 
-        <!-- 曲のタイトル & 進み具合 -->
         <div class="flex items-center justify-between gap-2">
-          <h2 id="song-title" class="text-base sm:text-lg font-extrabold truncate">チューリップ</h2>
-          <span id="song-progress-text" class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">1 / 12</span>
+          <h2 id="song-title" class="text-base sm:text-lg font-extrabold truncate">🌷 ちゅーりっぷ</h2>
+          <span id="song-progress-text" class="text-xs font-bold text-[var(--muted-foreground)] tabular-nums">1 / 13</span>
         </div>
 
-        <!-- 音符の並び -->
-        <div id="song-notes-strip" class="flex flex-wrap gap-2 py-2 min-h-[76px] items-center"></div>
+        <!-- 音符の並び（色つき丸カード） -->
+        <div id="song-notes-strip" class="flex flex-wrap gap-2 py-1.5 min-h-[68px] items-center"></div>
 
-        <!-- いま弾く音のクローズアップ -->
-        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex-wrap">
-          <div class="flex items-center gap-3">
-            <div id="song-current-badge" class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl font-extrabold shadow-sm border-2" style="background:#fef3c7; border-color:#f59e0b; color:#78350f;">ド</div>
+        <!-- 次の音の大きなボタン（押すと今の音が鳴る！） -->
+        <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+          <button id="btn-song-current-sound" type="button" class="btn-bouncy flex items-center gap-3 text-left">
+            <div id="song-current-badge" class="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl font-extrabold text-white shadow-sm">ど</div>
             <div>
-              <div class="text-xs text-[var(--muted-foreground)] font-medium">つぎの おと</div>
-              <div id="song-current-detail" class="text-sm font-bold">1のゆび で ド</div>
+              <div class="text-xs text-[var(--muted-foreground)] font-bold">つぎの おと（おすと なるよ）</div>
+              <div id="song-current-detail" class="text-base font-extrabold">1の ゆび で「ど」🔊</div>
             </div>
-          </div>
-          <p id="song-feedback" class="text-xs sm:text-sm font-bold text-[var(--muted-foreground)]">1おんずつ ゆっくり ひこう！</p>
+          </button>
         </div>
       </section>
 
-      <!-- ===== タブ4：シールだいし ===== -->
+      <!-- ===== しーるの だいし ===== -->
       <section id="view-sticker" class="hidden flex-col gap-3">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-2">
-            <button id="btn-month-prev" type="button" class="btn-chunky w-8 h-8 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center font-bold text-sm" aria-label="まえのつき">‹</button>
-            <h2 id="sticker-month-label" class="text-base sm:text-lg font-extrabold min-w-[116px] text-center">2026ねん 12がつ</h2>
-            <button id="btn-month-next" type="button" class="btn-chunky w-8 h-8 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center font-bold text-sm" aria-label="つぎのつき">›</button>
+            <button id="btn-month-prev" type="button" class="btn-bouncy w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center font-extrabold text-lg" aria-label="まえのつき">‹</button>
+            <h2 id="sticker-month-label" class="text-base sm:text-lg font-extrabold min-w-[120px] text-center">2026ねん 12がつ</h2>
+            <button id="btn-month-next" type="button" class="btn-bouncy w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center justify-center font-extrabold text-lg" aria-label="つぎのつき">›</button>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold px-3 py-1.5 rounded-full border" style="background:#fef3c7; border-color:#fcd34d; color:#92400e;">
-              <span id="sticker-month-count-label">こんげつ</span> <strong id="sticker-month-count" class="text-sm tabular-nums">0</strong> まい
-            </span>
-          </div>
+          <span class="text-sm font-extrabold px-3.5 py-1.5 rounded-full border" style="background:#fef3c7; border-color:#fcd34d; color:#92400e;">
+            <span id="sticker-month-count-label">こんげつ</span> <strong id="sticker-month-count" class="tabular-nums">0</strong> まい
+          </span>
         </div>
 
-        <!-- 貼り付けモードの案内バナー -->
         <div id="sticker-placing-banner" class="hidden items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl border-2 animate-pop" style="background:#ecfdf5; border-color:#10b981; color:#065f46;">
           <div class="flex items-center gap-2.5">
-            <div id="placing-preview-icon" class="w-9 h-9 shrink-0"></div>
-            <span class="text-xs sm:text-sm font-bold">だいしの すきな ばしょを タップして はろう！</span>
+            <div id="placing-preview-icon" class="w-10 h-10 shrink-0"></div>
+            <span class="text-sm font-extrabold">すきな ばしょを おして はろう！</span>
           </div>
-          <button id="btn-change-pending-sticker" type="button" class="text-xs font-bold underline shrink-0">えらびなおす</button>
+          <button id="btn-change-pending-sticker" type="button" class="text-xs font-extrabold underline shrink-0">えらびなおす</button>
         </div>
 
-        <!-- シール台紙エリア -->
         <div id="sticker-board" class="sticker-sheet relative w-full h-72 sm:h-80 rounded-3xl bg-[var(--background)] border-2 border-dashed border-[var(--border)] overflow-hidden cursor-pointer">
           <div id="sticker-empty-msg" class="absolute inset-0 flex flex-col items-center justify-center text-center p-4 pointer-events-none">
-            <div class="text-3xl mb-1.5 opacity-60">✨</div>
-            <p class="text-sm font-bold text-[var(--muted-foreground)]">まだ シールが ないよ</p>
-            <p class="text-xs text-[var(--muted-foreground)] mt-1">どれかの れんしゅうを 1かい おわると<br/>1にち1まい すきなシールを はれるよ！</p>
+            <div class="text-4xl mb-2 opacity-60">⭐</div>
+            <p class="text-base font-extrabold text-[var(--muted-foreground)]">まだ ないよ</p>
+            <p class="text-xs font-bold text-[var(--muted-foreground)] mt-1">1かい あそぶと 1まい はれるよ！</p>
           </div>
         </div>
 
-        <!-- 今日のシール状況 -->
-        <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-          <span id="sticker-today-status">きょうの シール：まだだよ（どれかの モードを 1かい クリアしてね）</span>
-        </div>
+        <p id="sticker-today-status" class="text-xs font-bold text-center text-[var(--muted-foreground)]"></p>
       </section>
 
-      <!-- ===== クリア画面（オーバーレイ） ===== -->
+      <!-- ===== はなまる / できた がめん ===== -->
       <div id="clear-overlay" class="hidden absolute inset-0 z-30 rounded-3xl flex flex-col items-center justify-center p-5 text-center gap-4 backdrop-blur-sm">
-        <div class="absolute inset-0 rounded-3xl bg-[var(--card)] opacity-95 -z-10"></div>
-        <div id="clear-badge-icon" class="w-20 h-20 rounded-full flex items-center justify-center text-4xl shadow-md animate-pop" style="background:#fef3c7; border: 3px solid #f59e0b;">🌟</div>
+        <div class="absolute inset-0 rounded-3xl bg-[var(--card)] opacity-96 -z-10"></div>
+        <div id="clear-badge-icon" class="w-24 h-24 rounded-full flex items-center justify-center text-5xl shadow-lg animate-pop" style="background:#fef3c7; border: 4px solid #f59e0b;">💮</div>
         <div>
-          <h3 id="clear-title" class="text-2xl font-extrabold">クリア！ すごいね！</h3>
-          <p id="clear-subtitle" class="text-sm text-[var(--muted-foreground)] mt-1">きょうの シールが もらえるよ！</p>
+          <h3 id="clear-title" class="text-3xl font-extrabold">やったー！ できた！</h3>
+          <p id="clear-subtitle" class="text-sm font-bold text-[var(--muted-foreground)] mt-1">きょうの ごほうび が あるよ！</p>
         </div>
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <button id="btn-clear-sticker" type="button" class="btn-chunky px-5 py-2.5 rounded-full text-sm font-extrabold text-white shadow-md" style="background: linear-gradient(135deg, #f59e0b, #fb7185);">
-            ★ シールを えらぶ！
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="btn-clear-sticker" type="button" class="btn-bouncy px-6 py-3 rounded-full text-base font-extrabold text-white shadow-lg" style="background: linear-gradient(135deg, #f59e0b, #fb7185);">
+            ⭐ しーるを えらぶ！
           </button>
-          <button id="btn-clear-again" type="button" class="btn-chunky px-4 py-2.5 rounded-full text-sm font-bold bg-[var(--background)] border border-[var(--border)]">
-            もういっかい あそぶ
+          <button id="btn-clear-again" type="button" class="btn-bouncy px-5 py-3 rounded-full text-sm font-extrabold bg-[var(--background)] border border-[var(--border)]">
+            もう1かい あそぶ
           </button>
         </div>
       </div>
     </main>
 
-    <!-- 画面下のけんばん（シールタブでは控えめに折りたたむ） -->
-    <section id="piano-section" class="rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-sm p-3 sm:p-4">
-      <div class="flex items-center justify-between gap-2 mb-2 px-1 flex-wrap">
-        <span class="text-xs font-bold text-[var(--muted-foreground)] flex items-center gap-1.5">
-          <span class="inline-block w-2 h-2 rounded-full" style="background:#f59e0b;"></span>
-          <span>まんなかの ド</span>
-          <span class="opacity-60 hidden sm:inline">（PCの A〜K キーでもひけます）</span>
-        </span>
-        <div class="flex items-center gap-2">
-          <span id="last-played-label" class="text-xs font-bold text-[var(--muted-foreground)] min-h-[16px]"></span>
-          <button id="btn-sound-test" type="button" class="btn-chunky px-2.5 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-xs font-bold flex items-center gap-1 hover:opacity-90" title="おとが出るかテストする">
-            <span id="sound-test-icon">🔊</span><span id="sound-test-label">おとテスト</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- けんばん本体（白鍵8: C4〜C5 + 黒鍵5） -->
-      <div id="piano-keys" class="relative w-full h-32 sm:h-40 flex gap-[2px] sm:gap-1 select-none touch-manipulation">
-        <!-- JSで描画 -->
-      </div>
+    <!-- ===== 画面下の大きなけんばん（最初はど・れ・み3鍵にもできる！） ===== -->
+    <section id="piano-section" class="hidden rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-sm p-3 sm:p-4">
+      <div id="piano-keys" class="relative w-full h-36 sm:h-44 flex gap-1.5 sm:gap-2 select-none"></div>
     </section>
 
   </div>
 
-  <!-- ===== シール選択モーダル ===== -->
-  <div id="modal-sticker-pick" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.52);">
+  <!-- ===== しーるを えらぶ がめん ===== -->
+  <div id="modal-sticker-pick" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background: rgba(15, 23, 42, 0.54);">
     <div class="w-full max-w-md rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-5 sm:p-6 flex flex-col gap-4 animate-pop">
       <div class="text-center">
-        <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#d97706;">きょうの ごほうび</div>
-        <h3 class="text-xl font-extrabold">どの シールに する？</h3>
-        <p class="text-xs text-[var(--muted-foreground)] mt-1">すきなのを 1まい タップしてね！</p>
+        <div class="text-sm font-extrabold" style="color:#d97706;">⭐ きょうの ごほうび ⭐</div>
+        <h3 class="text-2xl font-extrabold mt-0.5">どれに する？</h3>
       </div>
       <div id="sticker-choices" class="grid grid-cols-3 gap-3"></div>
-      <button id="btn-cancel-pick" type="button" class="text-xs text-[var(--muted-foreground)] underline self-center pt-1">あとで えらぶ</button>
+      <button id="btn-cancel-pick" type="button" class="text-xs font-bold text-[var(--muted-foreground)] underline self-center pt-1">あとで えらぶ</button>
     </div>
   </div>
 
-  <!-- ===== おうちの人（保護者）モーダル ===== -->
-  <div id="modal-parent" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4" style="background: rgba(15, 23, 42, 0.52);">
+  <!-- ===== おうちの人 メニュー（設定・マイク・曲登録・記録） ===== -->
+  <div id="modal-parent" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4" style="background: rgba(15, 23, 42, 0.54);">
     <div class="w-full max-w-lg max-h-[88vh] overflow-y-auto rounded-3xl bg-[var(--card)] border border-[var(--border)] shadow-xl p-5 flex flex-col gap-5 animate-pop">
       <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
         <div>
-          <h3 class="text-lg font-extrabold">おうちの人 メニュー</h3>
-          <p class="text-xs text-[var(--muted-foreground)]">せってい・きょくとうろく・とまった場所の確認</p>
+          <h3 class="text-lg font-extrabold">おうちの人 せってい</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">お子さまの年齢やレベルに合わせて調整できます</p>
         </div>
-        <button id="btn-close-parent" type="button" class="btn-chunky w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] font-bold text-sm" aria-label="とじる">✕</button>
+        <button id="btn-close-parent" type="button" class="btn-bouncy w-9 h-9 rounded-full bg-[var(--background)] border border-[var(--border)] font-bold text-sm" aria-label="とじる">✕</button>
+      </div>
+
+      <!-- 入力方法（タッチ / マイク） -->
+      <div class="space-y-2">
+        <h4 class="text-sm font-bold">ひきかた（入力方法）</h4>
+        <div class="grid grid-cols-2 gap-2 text-sm">
+          <button id="btn-set-touch" type="button" class="btn-bouncy py-2.5 px-3 rounded-xl border-2 font-bold">👆 がめんをタッチ</button>
+          <button id="btn-set-mic" type="button" class="btn-bouncy py-2.5 px-3 rounded-xl border-2 font-bold">🎤 ほんもののピアノ</button>
+        </div>
+        <p id="parent-mic-note" class="text-xs text-[var(--muted-foreground)]">マイクを使うと、実際のピアノの音を聞き取って判定します。</p>
       </div>
 
       <!-- 練習の設定 -->
-      <div class="space-y-3">
+      <div class="space-y-3 pt-2 border-t border-[var(--border)]">
         <h4 class="text-sm font-bold">れんしゅうの せってい</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
           <label class="flex flex-col gap-1">
-            <span class="text-[var(--muted-foreground)] font-medium">おとあて・ゆびあての範囲</span>
+            <span class="text-[var(--muted-foreground)] font-medium">音の範囲（ど・れ・み〜）</span>
             <select id="set-range" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-medium">
-              <option value="c_e">ド・レ・ミ（さいしょ）</option>
-              <option value="c_g">ド〜ソ（なれたら）</option>
-              <option value="c_c5">ド〜たかいド</option>
+              <option value="c_e">ど・れ・み（3おん：はじめて）</option>
+              <option value="c_g">ど〜そ（5おん：なれたら）</option>
+              <option value="c_c5">ど〜たかいど（8おん）</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">おとあての出題タイプ</span>
+            <select id="set-quiz-mode" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-medium">
+              <option value="both">おと＋ひらがな＋いろ（おすすめ）</option>
+              <option value="ear">みみだけ（おとを聴いて当てる）</option>
             </select>
           </label>
 
           <label class="flex flex-col gap-1">
             <span class="text-[var(--muted-foreground)] font-medium">1セットの問題数</span>
             <select id="set-count" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-medium">
-              <option value="5">5もん（1〜2ふん）</option>
+              <option value="5">5もん（1ふん）</option>
               <option value="8">8もん</option>
               <option value="10">10もん</option>
             </select>
@@ -464,8 +485,8 @@
           <label class="flex flex-col gap-1">
             <span class="text-[var(--muted-foreground)] font-medium">ヒントがひかるまで</span>
             <select id="set-hint" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-medium">
-              <option value="3">3びょう</option>
-              <option value="5">5びょう（おすすめ）</option>
+              <option value="4">4びょう（おすすめ）</option>
+              <option value="6">6びょう</option>
               <option value="8">8びょう</option>
               <option value="0">じどうでは出さない</option>
             </select>
@@ -474,13 +495,26 @@
           <label class="flex flex-col gap-1">
             <span class="text-[var(--muted-foreground)] font-medium">マイクの高さ判定</span>
             <select id="set-octave" class="px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-medium">
-              <option value="any">どの高さの「ド」でもOK</option>
-              <option value="exact">まんなかの「ド」〜高いド</option>
+              <option value="any">どの高さの「ど」でもOK</option>
+              <option value="exact">まんなかの「ど」〜たかいど</option>
             </select>
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="text-[var(--muted-foreground)] font-medium">音の確認テスト</span>
+            <button id="btn-sound-test" type="button" class="btn-bouncy px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm font-bold text-left">🔊 ど・み・そ♪ をならす</button>
           </label>
         </div>
 
         <div class="flex flex-col gap-2 pt-1 text-xs">
+          <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+            <span class="font-medium">「いろおんぷ」（ど＝あか、れ＝きいろ、み＝みどり…）</span>
+            <input id="set-color-notes" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
+          </label>
+          <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
+            <span class="font-medium">画面のけんばんを「いまの範囲だけ」大きく出す</span>
+            <input id="set-adaptive-keys" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
+          </label>
           <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
             <span class="font-medium">五線譜（おんぷ）も いっしょにみせる</span>
             <input id="set-staff" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
@@ -490,7 +524,7 @@
             <input id="set-finger-tap" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
           </label>
           <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
-            <span class="font-medium">けんばんに「ドレミ」の文字をみせる</span>
+            <span class="font-medium">けんばんに ひらがな（ど・れ・み）をみせる</span>
             <input id="set-key-labels" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
           </label>
         </div>
@@ -499,82 +533,73 @@
       <!-- 止まった場所の記録 -->
       <div class="space-y-2 pt-2 border-t border-[var(--border)]">
         <div class="flex items-center justify-between">
-          <h4 class="text-sm font-bold">きょくで とまった場所の きろく</h4>
-          <button id="btn-clear-struggles" type="button" class="text-xs text-[var(--muted-foreground)] underline">きろくをクリア</button>
+          <h4 class="text-sm font-bold">うた で とまった場所</h4>
+          <button id="btn-clear-struggles" type="button" class="text-xs text-[var(--muted-foreground)] underline">クリア</button>
         </div>
         <div id="parent-struggle-list" class="text-xs space-y-1.5"></div>
       </div>
 
-      <!-- 宿題の曲を登録 -->
+      <!-- 宿題曲の登録 -->
       <div class="space-y-2.5 pt-2 border-t border-[var(--border)]">
         <h4 class="text-sm font-bold">しゅくだいの きょくを とうろく</h4>
         <div class="space-y-2">
-          <input id="new-song-title" type="text" placeholder="曲名（例：メリーさんのひつじ）" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm" />
-          <textarea id="new-song-notes" rows="2" placeholder="ドレミを入力（例：ミ(3) レ(2) ド(1) レ(2) ミ ミ ミ）" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"></textarea>
-          <p class="text-xs text-[var(--muted-foreground)]">※ スペースや「|」区切りでOK。「ド↑」は高いド。「(3)」で指番号も付けられます（範囲：ド〜高いド）。</p>
+          <input id="new-song-title" type="text" placeholder="きょくめい（例：めりーさんのひつじ）" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm" />
+          <textarea id="new-song-notes" rows="2" placeholder="例：み(3) れ(2) ど(1) れ(2) み み み（カタカナでもOK）" class="w-full px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm"></textarea>
           <div class="flex items-center justify-between gap-2">
             <span id="new-song-msg" class="text-xs font-bold"></span>
-            <button id="btn-add-song" type="button" class="btn-chunky px-4 py-2 rounded-xl text-xs font-bold text-white" style="background:#0ea5e9;">とうろくする</button>
+            <button id="btn-add-song" type="button" class="btn-bouncy px-4 py-2 rounded-xl text-xs font-bold text-white" style="background:#0ea5e9;">とうろく</button>
           </div>
         </div>
         <div id="parent-song-list" class="space-y-1.5 pt-1"></div>
       </div>
 
-      <!-- おためし用ツール -->
+      <!-- 管理ツール -->
       <div class="space-y-2 pt-2 border-t border-[var(--border)]">
-        <h4 class="text-sm font-bold">おためし・管理ツール</h4>
         <div class="flex flex-wrap gap-2">
-          <button id="btn-demo-unlock-sticker" type="button" class="btn-chunky px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--background)] border border-[var(--border)]">
-            ★ ためしにシールをもう1まいもらう
-          </button>
-          <button id="btn-reset-all" type="button" class="btn-chunky px-3 py-1.5 rounded-xl text-xs font-bold border" style="color:#be123c; border-color: rgba(190,18,60,0.35); background: rgba(251,113,133,0.1);">
-            すべてのデータを初期化
-          </button>
+          <button id="btn-demo-unlock-sticker" type="button" class="btn-bouncy px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--background)] border border-[var(--border)]">⭐ ためしにシールをもう1まい</button>
+          <button id="btn-reset-all" type="button" class="btn-bouncy px-3 py-1.5 rounded-xl text-xs font-bold border" style="color:#be123c; border-color: rgba(190,18,60,0.35); background: rgba(251,113,133,0.1);">すべて初期化</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- フィードバック用トースト -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-lg border toast-enter max-w-[92vw] text-center" style="background:#1e293b; color:#f8fafc; border-color:#334155;"></div>
+  <!-- やさしいメッセージ -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-sm font-extrabold shadow-lg max-w-[92vw] text-center animate-pop" style="background:#1e293b; color:#f8fafc;"></div>
 
   <script>
   (() => {
     'use strict';
 
-    // ===== 音階データ（C4〜C5 の白鍵8音） =====
+    // ===== 音階データ（未就学児向け：ひらがな＋いろおんぷカラー） =====
     const NOTES = [
-      { id: 'C4', label: 'ド', short: 'ド', midi: 60, freq: 261.63, pitchClass: 0, defaultFinger: 1, staffStep: 0, keyBind: 'a', isMiddleC: true },
-      { id: 'D4', label: 'レ', short: 'レ', midi: 62, freq: 293.66, pitchClass: 2, defaultFinger: 2, staffStep: 1, keyBind: 's' },
-      { id: 'E4', label: 'ミ', short: 'ミ', midi: 64, freq: 329.63, pitchClass: 4, defaultFinger: 3, staffStep: 2, keyBind: 'd' },
-      { id: 'F4', label: 'ファ', short: 'ファ', midi: 65, freq: 349.23, pitchClass: 5, defaultFinger: 4, staffStep: 3, keyBind: 'f' },
-      { id: 'G4', label: 'ソ', short: 'ソ', midi: 67, freq: 392.00, pitchClass: 7, defaultFinger: 5, staffStep: 4, keyBind: 'g' },
-      { id: 'A4', label: 'ラ', short: 'ラ', midi: 69, freq: 440.00, pitchClass: 9, defaultFinger: 3, staffStep: 5, keyBind: 'h' },
-      { id: 'B4', label: 'シ', short: 'シ', midi: 71, freq: 493.88, pitchClass: 11, defaultFinger: 4, staffStep: 6, keyBind: 'j' },
-      { id: 'C5', label: 'たかいド', short: 'ド↑', midi: 72, freq: 523.25, pitchClass: 0, defaultFinger: 5, staffStep: 7, keyBind: 'k' }
+      { id: 'C4', hira: 'ど', short: 'ど', midi: 60, freq: 261.63, pitchClass: 0, staffStep: 0, keyBind: 'a', isMiddleC: true, color: '#ef4444', softBg: '#fee2e2', darkText: '#991b1b' },
+      { id: 'D4', hira: 'れ', short: 'れ', midi: 62, freq: 293.66, pitchClass: 2, staffStep: 1, keyBind: 's', color: '#f59e0b', softBg: '#fef3c7', darkText: '#92400e' },
+      { id: 'E4', hira: 'み', short: 'み', midi: 64, freq: 329.63, pitchClass: 4, staffStep: 2, keyBind: 'd', color: '#22c55e', softBg: '#dcfce7', darkText: '#166534' },
+      { id: 'F4', hira: 'ふぁ', short: 'ふぁ', midi: 65, freq: 349.23, pitchClass: 5, staffStep: 3, keyBind: 'f', color: '#06b6d4', softBg: '#cffafe', darkText: '#155e75' },
+      { id: 'G4', hira: 'そ', short: 'そ', midi: 67, freq: 392.00, pitchClass: 7, staffStep: 4, keyBind: 'g', color: '#3b82f6', softBg: '#dbeafe', darkText: '#1e40af' },
+      { id: 'A4', hira: 'ら', short: 'ら', midi: 69, freq: 440.00, pitchClass: 9, staffStep: 5, keyBind: 'h', color: '#8b5cf6', softBg: '#ede9fe', darkText: '#5b21b6' },
+      { id: 'B4', hira: 'し', short: 'し', midi: 71, freq: 493.88, pitchClass: 11, staffStep: 6, keyBind: 'j', color: '#ec4899', softBg: '#fce7f3', darkText: '#9d174d' },
+      { id: 'C5', hira: 'たかいど', short: 'ど↑', midi: 72, freq: 523.25, pitchClass: 0, staffStep: 7, keyBind: 'k', color: '#ef4444', softBg: '#fee2e2', darkText: '#991b1b' }
     ];
-
     const NOTE_BY_ID = Object.fromEntries(NOTES.map(n => [n.id, n]));
-    const PITCH_NAMES_JP = ['ド', 'ド#', 'レ', 'レ#', 'ミ', 'ファ', 'ファ#', 'ソ', 'ソ#', 'ラ', 'ラ#', 'シ'];
+    const PITCH_NAMES_HIRA = ['ど', 'ど#', 'れ', 'れ#', 'み', 'ふぁ', 'ふぁ#', 'そ', 'そ#', 'ら', 'ら#', 'し'];
 
-    // 黒鍵の配置（白鍵インデックスの右端に重ねる）
     const BLACK_KEYS = [
-      { afterIndex: 0, freq: 277.18 }, // C#
-      { afterIndex: 1, freq: 311.13 }, // D#
-      { afterIndex: 3, freq: 369.99 }, // F#
-      { afterIndex: 4, freq: 415.30 }, // G#
-      { afterIndex: 5, freq: 466.16 }  // A#
+      { afterIndex: 0, freq: 277.18 },
+      { afterIndex: 1, freq: 311.13 },
+      { afterIndex: 3, freq: 369.99 },
+      { afterIndex: 4, freq: 415.30 },
+      { afterIndex: 5, freq: 466.16 }
     ];
 
-    // 右手・左手で「ド〜ソ」の自然な指番号
     const FINGER_MAP_RIGHT = { C4: 1, D4: 2, E4: 3, F4: 4, G4: 5, A4: 3, B4: 4, C5: 5 };
     const FINGER_MAP_LEFT  = { C4: 5, D4: 4, E4: 3, F4: 2, G4: 1, A4: 3, B4: 2, C5: 1 };
 
-    // プリセット曲
     const PRESET_SONGS = [
       {
         id: 'preset-tulip',
-        title: 'チューリップ',
+        icon: '🌷',
+        title: 'ちゅーりっぷ',
         preset: true,
         notes: [
           { noteId: 'C4', finger: 1 }, { noteId: 'D4', finger: 2 }, { noteId: 'E4', finger: 3 },
@@ -585,6 +610,7 @@
       },
       {
         id: 'preset-twinkle',
+        icon: '⭐',
         title: 'きらきらぼし',
         preset: true,
         notes: [
@@ -596,6 +622,7 @@
       },
       {
         id: 'preset-frog',
+        icon: '🐸',
         title: 'かえるのうた',
         preset: true,
         notes: [
@@ -605,48 +632,51 @@
       }
     ];
 
-    // オリジナルSVGシール（20種）
+    // オリジナルしーる（20しゅるい・ひらがな名）
     const STICKER_TYPES = [
       { id: 'cat', name: 'ねこ', bg: '#fde68a', fg: '#f59e0b', render: () => `<circle cx="32" cy="36" r="18" fill="#fbbf24"/><polygon points="16,28 19,12 29,22" fill="#fbbf24"/><polygon points="48,28 45,12 35,22" fill="#fbbf24"/><polygon points="19,25 20,16 26,22" fill="#fda4af"/><polygon points="45,25 44,16 38,22" fill="#fda4af"/><circle cx="25" cy="35" r="2.6" fill="#451a03"/><circle cx="39" cy="35" r="2.6" fill="#451a03"/><polygon points="32,39 29,42 35,42" fill="#fb7185"/><path d="M27 45q5 4 10 0" stroke="#451a03" stroke-width="2" fill="none" stroke-linecap="round"/>` },
       { id: 'rabbit', name: 'うさぎ', bg: '#fce7f3', fg: '#f472b6', render: () => `<ellipse cx="24" cy="18" rx="6" ry="13" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/><ellipse cx="40" cy="18" rx="6" ry="13" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/><ellipse cx="24" cy="18" rx="3" ry="8" fill="#fbcfe8"/><ellipse cx="40" cy="18" rx="3" ry="8" fill="#fbcfe8"/><circle cx="32" cy="39" r="16" fill="#ffffff" stroke="#f9a8d4" stroke-width="2"/><circle cx="26" cy="37" r="2.4" fill="#334155"/><circle cx="38" cy="37" r="2.4" fill="#334155"/><circle cx="21" cy="42" r="3" fill="#fda4af" opacity="0.7"/><circle cx="43" cy="42" r="3" fill="#fda4af" opacity="0.7"/><ellipse cx="32" cy="41" rx="2.5" ry="1.8" fill="#fb7185"/>` },
       { id: 'bear', name: 'くま', bg: '#ffedd5', fg: '#c2410c', render: () => `<circle cx="19" cy="21" r="7" fill="#b45309"/><circle cx="45" cy="21" r="7" fill="#b45309"/><circle cx="19" cy="21" r="3.5" fill="#fde68a"/><circle cx="45" cy="21" r="3.5" fill="#fde68a"/><circle cx="32" cy="35" r="17" fill="#d97706"/><ellipse cx="32" cy="40" rx="8" ry="6" fill="#fef3c7"/><circle cx="25" cy="32" r="2.5" fill="#451a03"/><circle cx="39" cy="32" r="2.5" fill="#451a03"/><ellipse cx="32" cy="38" rx="3" ry="2.2" fill="#451a03"/>` },
-      { id: 'panda', name: 'パンダ', bg: '#e2e8f0', fg: '#334155', render: () => `<circle cx="18" cy="20" r="7" fill="#1e293b"/><circle cx="46" cy="20" r="7" fill="#1e293b"/><circle cx="32" cy="35" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="24" cy="34" rx="5" ry="6" transform="rotate(-15 24 34)" fill="#1e293b"/><ellipse cx="40" cy="34" rx="5" ry="6" transform="rotate(15 40 34)" fill="#1e293b"/><circle cx="25" cy="33" r="1.8" fill="#ffffff"/><circle cx="39" cy="33" r="1.8" fill="#ffffff"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#1e293b"/>` },
-      { id: 'penguin', name: 'ペンギン', bg: '#dbeafe', fg: '#2563eb', render: () => `<ellipse cx="32" cy="35" rx="16" ry="19" fill="#1e293b"/><ellipse cx="32" cy="39" rx="11" ry="13" fill="#ffffff"/><circle cx="26" cy="28" r="2.4" fill="#ffffff"/><circle cx="38" cy="28" r="2.4" fill="#ffffff"/><circle cx="26" cy="28" r="1.2" fill="#0f172a"/><circle cx="38" cy="28" r="1.2" fill="#0f172a"/><polygon points="27,32 37,32 32,38" fill="#f59e0b"/><ellipse cx="24" cy="52" rx="5" ry="3" fill="#f59e0b"/><ellipse cx="40" cy="52" rx="5" ry="3" fill="#f59e0b"/>` },
+      { id: 'panda', name: 'ぱんだ', bg: '#e2e8f0', fg: '#334155', render: () => `<circle cx="18" cy="20" r="7" fill="#1e293b"/><circle cx="46" cy="20" r="7" fill="#1e293b"/><circle cx="32" cy="35" r="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><ellipse cx="24" cy="34" rx="5" ry="6" transform="rotate(-15 24 34)" fill="#1e293b"/><ellipse cx="40" cy="34" rx="5" ry="6" transform="rotate(15 40 34)" fill="#1e293b"/><circle cx="25" cy="33" r="1.8" fill="#ffffff"/><circle cx="39" cy="33" r="1.8" fill="#ffffff"/><ellipse cx="32" cy="41" rx="3" ry="2" fill="#1e293b"/>` },
+      { id: 'penguin', name: 'ぺんぎん', bg: '#dbeafe', fg: '#2563eb', render: () => `<ellipse cx="32" cy="35" rx="16" ry="19" fill="#1e293b"/><ellipse cx="32" cy="39" rx="11" ry="13" fill="#ffffff"/><circle cx="26" cy="28" r="2.4" fill="#ffffff"/><circle cx="38" cy="28" r="2.4" fill="#ffffff"/><circle cx="26" cy="28" r="1.2" fill="#0f172a"/><circle cx="38" cy="28" r="1.2" fill="#0f172a"/><polygon points="27,32 37,32 32,38" fill="#f59e0b"/><ellipse cx="24" cy="52" rx="5" ry="3" fill="#f59e0b"/><ellipse cx="40" cy="52" rx="5" ry="3" fill="#f59e0b"/>` },
       { id: 'frog', name: 'かえる', bg: '#dcfce7', fg: '#16a34a', render: () => `<circle cx="21" cy="22" r="8" fill="#4ade80"/><circle cx="43" cy="22" r="8" fill="#4ade80"/><circle cx="21" cy="22" r="4" fill="#ffffff"/><circle cx="43" cy="22" r="4" fill="#ffffff"/><circle cx="21" cy="22" r="2" fill="#14532d"/><circle cx="43" cy="22" r="2" fill="#14532d"/><ellipse cx="32" cy="38" rx="19" ry="14" fill="#4ade80"/><circle cx="20" cy="39" r="3" fill="#fb7185" opacity="0.65"/><circle cx="44" cy="39" r="3" fill="#fb7185" opacity="0.65"/><path d="M24 41q8 6 16 0" stroke="#14532d" stroke-width="2.2" fill="none" stroke-linecap="round"/>` },
       { id: 'chick', name: 'ひよこ', bg: '#fef9c3', fg: '#ca8a04', render: () => `<ellipse cx="32" cy="37" rx="17" ry="15" fill="#facc15"/><path d="M30 22c0-6 4-6 4 0" fill="#facc15"/><circle cx="25" cy="34" r="2.4" fill="#422006"/><circle cx="39" cy="34" r="2.4" fill="#422006"/><polygon points="28,38 36,38 32,44" fill="#f97316"/><circle cx="20" cy="39" r="2.8" fill="#fb7185" opacity="0.65"/><circle cx="44" cy="39" r="2.8" fill="#fb7185" opacity="0.65"/>` },
       { id: 'strawberry', name: 'いちご', bg: '#ffe4e6', fg: '#e11d48', render: () => `<path d="M32 52c-10-4-16-14-14-24 1-6 7-10 14-10s13 4 14 10c2 10-4 20-14 24z" fill="#fb7185"/><path d="M22 20l6-6 4 4 4-4 6 6-10 4z" fill="#22c55e"/><circle cx="26" cy="31" r="1.4" fill="#fef08a"/><circle cx="36" cy="30" r="1.4" fill="#fef08a"/><circle cx="31" cy="37" r="1.4" fill="#fef08a"/><circle cx="26" cy="42" r="1.4" fill="#fef08a"/><circle cx="37" cy="41" r="1.4" fill="#fef08a"/>` },
       { id: 'apple', name: 'りんご', bg: '#fee2e2', fg: '#dc2626', render: () => `<path d="M32 18c-8-4-17 3-17 15 0 11 8 19 14 19 2 0 3-1 3-1s1 1 3 1c6 0 14-8 14-19 0-12-9-19-17-15z" fill="#ef4444"/><rect x="30.5" y="9" width="3" height="9" rx="1.5" fill="#78350f"/><ellipse cx="38" cy="14" rx="6" ry="3" transform="rotate(-20 38 14)" fill="#22c55e"/><ellipse cx="23" cy="28" rx="3" ry="6" fill="#ffffff" opacity="0.45"/>` },
-      { id: 'pudding', name: 'プリン', bg: '#fef3c7', fg: '#b45309', render: () => `<polygon points="15,48 21,22 43,22 49,48" fill="#fde047"/><path d="M21 22h22l2 6c-3 2-5-2-8 1s-6-2-9 1-5-1-8 0l1-8z" fill="#78350f"/><rect x="11" y="47" width="42" height="5" rx="2.5" fill="#e2e8f0"/><circle cx="32" cy="16" r="5" fill="#ef4444"/>` },
-      { id: 'cake', name: 'ケーキ', bg: '#fce7f3', fg: '#db2777', render: () => `<rect x="14" y="29" width="36" height="22" rx="4" fill="#fde68a"/><rect x="14" y="38" width="36" height="5" fill="#fbcfe8"/><path d="M14 31c0-3 4-4 6-2s5 2 8-1 6-1 9 1 7 2 9 0 4 0 4 2v3H14v-3z" fill="#ffffff"/><rect x="29" y="16" width="6" height="12" rx="2" fill="#38bdf8"/><path d="M32 8c3 3 3 6 0 8-3-2-3-5 0-8z" fill="#f59e0b"/>` },
-      { id: 'star', name: 'きらぼし', bg: '#fef9c3', fg: '#eab308', render: () => `<polygon points="32,10 38.5,24 54,25.5 42,35.8 45.5,51 32,43 18.5,51 22,35.8 10,25.5 25.5,24" fill="#facc15" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><circle cx="27" cy="31" r="2.2" fill="#78350f"/><circle cx="37" cy="31" r="2.2" fill="#78350f"/><path d="M29 36q3 3 6 0" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>` },
+      { id: 'pudding', name: 'ぷりん', bg: '#fef3c7', fg: '#b45309', render: () => `<polygon points="15,48 21,22 43,22 49,48" fill="#fde047"/><path d="M21 22h22l2 6c-3 2-5-2-8 1s-6-2-9 1-5-1-8 0l1-8z" fill="#78350f"/><rect x="11" y="47" width="42" height="5" rx="2.5" fill="#e2e8f0"/><circle cx="32" cy="16" r="5" fill="#ef4444"/>` },
+      { id: 'cake', name: 'けーき', bg: '#fce7f3', fg: '#db2777', render: () => `<rect x="14" y="29" width="36" height="22" rx="4" fill="#fde68a"/><rect x="14" y="38" width="36" height="5" fill="#fbcfe8"/><path d="M14 31c0-3 4-4 6-2s5 2 8-1 6-1 9 1 7 2 9 0 4 0 4 2v3H14v-3z" fill="#ffffff"/><rect x="29" y="16" width="6" height="12" rx="2" fill="#38bdf8"/><path d="M32 8c3 3 3 6 0 8-3-2-3-5 0-8z" fill="#f59e0b"/>` },
+      { id: 'star', name: 'おほしさま', bg: '#fef9c3', fg: '#eab308', render: () => `<polygon points="32,10 38.5,24 54,25.5 42,35.8 45.5,51 32,43 18.5,51 22,35.8 10,25.5 25.5,24" fill="#facc15" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round"/><circle cx="27" cy="31" r="2.2" fill="#78350f"/><circle cx="37" cy="31" r="2.2" fill="#78350f"/><path d="M29 36q3 3 6 0" stroke="#78350f" stroke-width="1.8" fill="none" stroke-linecap="round"/>` },
       { id: 'rainbow', name: 'にじ', bg: '#e0f2fe', fg: '#0284c7', render: () => `<path d="M12 44a20 20 0 0 1 40 0" fill="none" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/><path d="M17 44a15 15 0 0 1 30 0" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round"/><path d="M22 44a10 10 0 0 1 20 0" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><circle cx="15" cy="45" r="5" fill="#ffffff"/><circle cx="49" cy="45" r="5" fill="#ffffff"/>` },
       { id: 'flower', name: 'おはな', bg: '#fce7f3', fg: '#ec4899', render: () => `<circle cx="32" cy="18" r="9" fill="#f472b6"/><circle cx="45" cy="27" r="9" fill="#f472b6"/><circle cx="40" cy="42" r="9" fill="#f472b6"/><circle cx="24" cy="42" r="9" fill="#f472b6"/><circle cx="19" cy="27" r="9" fill="#f472b6"/><circle cx="32" cy="31" r="8" fill="#fde047"/>` },
-      { id: 'rocket', name: 'ロケット', bg: '#e0e7ff', fg: '#4f46e5', render: () => `<path d="M32 9c9 8 11 20 11 29H21c0-9 2-21 11-29z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><path d="M32 9c4 4 7 9 8.5 14h-17C25 18 28 13 32 9z" fill="#ef4444"/><polygon points="21,32 13,43 21,42" fill="#ef4444"/><polygon points="43,32 51,43 43,42" fill="#ef4444"/><circle cx="32" cy="29" r="5" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/><path d="M27 39l5 13 5-13z" fill="#f59e0b"/>` },
+      { id: 'rocket', name: 'ろけっと', bg: '#e0e7ff', fg: '#4f46e5', render: () => `<path d="M32 9c9 8 11 20 11 29H21c0-9 2-21 11-29z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><path d="M32 9c4 4 7 9 8.5 14h-17C25 18 28 13 32 9z" fill="#ef4444"/><polygon points="21,32 13,43 21,42" fill="#ef4444"/><polygon points="43,32 51,43 43,42" fill="#ef4444"/><circle cx="32" cy="29" r="5" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/><path d="M27 39l5 13 5-13z" fill="#f59e0b"/>` },
       { id: 'crown', name: 'おうかん', bg: '#fef3c7', fg: '#d97706', render: () => `<polygon points="12,45 14,22 25,32 32,16 39,32 50,22 52,45" fill="#fbbf24" stroke="#d97706" stroke-width="2" stroke-linejoin="round"/><rect x="12" y="43" width="40" height="6" rx="2" fill="#f59e0b"/><circle cx="24" cy="39" r="2.6" fill="#fb7185"/><circle cx="32" cy="37" r="3" fill="#38bdf8"/><circle cx="40" cy="39" r="2.6" fill="#34d399"/>` },
       { id: 'note', name: 'おんぷ', bg: '#ede9fe', fg: '#7c3aed', render: () => `<ellipse cx="22" cy="44" rx="7" ry="5.5" transform="rotate(-18 22 44)" fill="#8b5cf6"/><ellipse cx="42" cy="40" rx="7" ry="5.5" transform="rotate(-18 42 40)" fill="#ec4899"/><path d="M28 42V18l20-5v25" fill="none" stroke="#8b5cf6" stroke-width="4.5" stroke-linejoin="round"/>` },
-      { id: 'piano', name: 'ピアノ', bg: '#e2e8f0', fg: '#0f172a', render: () => `<rect x="10" y="18" width="44" height="28" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2.5"/><line x1="21" y1="18" x2="21" y2="46" stroke="#94a3b8" stroke-width="1.5"/><line x1="32" y1="18" x2="32" y2="46" stroke="#94a3b8" stroke-width="1.5"/><line x1="43" y1="18" x2="43" y2="46" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="18" width="8" height="16" rx="1.5" fill="#1e293b"/><rect x="28" y="18" width="8" height="16" rx="1.5" fill="#1e293b"/><rect x="44" y="18" width="6" height="16" rx="1.5" fill="#1e293b"/>` },
-      { id: 'tulip', name: 'チューリップ', bg: '#ffe4e6', fg: '#e11d48', render: () => `<line x1="32" y1="30" x2="32" y2="52" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><path d="M32 45c-8-1-12-7-12-12 7 0 11 4 12 12z" fill="#22c55e"/><path d="M32 48c8-1 12-7 12-12-7 0-11 4-12 12z" fill="#22c55e"/><path d="M20 22c0-7 5-10 8-4l4-7 4 7c3-6 8-3 8 4 0 9-5 13-12 13s-12-4-12-13z" fill="#fb7185"/>` },
+      { id: 'piano', name: 'ぴあの', bg: '#e2e8f0', fg: '#0f172a', render: () => `<rect x="10" y="18" width="44" height="28" rx="4" fill="#ffffff" stroke="#334155" stroke-width="2.5"/><line x1="21" y1="18" x2="21" y2="46" stroke="#94a3b8" stroke-width="1.5"/><line x1="32" y1="18" x2="32" y2="46" stroke="#94a3b8" stroke-width="1.5"/><line x1="43" y1="18" x2="43" y2="46" stroke="#94a3b8" stroke-width="1.5"/><rect x="17" y="18" width="8" height="16" rx="1.5" fill="#1e293b"/><rect x="28" y="18" width="8" height="16" rx="1.5" fill="#1e293b"/><rect x="44" y="18" width="6" height="16" rx="1.5" fill="#1e293b"/>` },
+      { id: 'tulip', name: 'ちゅーりっぷ', bg: '#ffe4e6', fg: '#e11d48', render: () => `<line x1="32" y1="30" x2="32" y2="52" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/><path d="M32 45c-8-1-12-7-12-12 7 0 11 4 12 12z" fill="#22c55e"/><path d="M32 48c8-1 12-7 12-12-7 0-11 4-12 12z" fill="#22c55e"/><path d="M20 22c0-7 5-10 8-4l4-7 4 7c3-6 8-3 8 4 0 9-5 13-12 13s-12-4-12-13z" fill="#fb7185"/>` },
       { id: 'butterfly', name: 'ちょうちょ', bg: '#e0f2fe', fg: '#0284c7', render: () => `<ellipse cx="21" cy="26" rx="11" ry="9" transform="rotate(-20 21 26)" fill="#38bdf8"/><ellipse cx="43" cy="26" rx="11" ry="9" transform="rotate(20 43 26)" fill="#38bdf8"/><ellipse cx="23" cy="40" rx="8" ry="6" transform="rotate(20 23 40)" fill="#f472b6"/><ellipse cx="41" cy="40" rx="8" ry="6" transform="rotate(-20 41 40)" fill="#f472b6"/><rect x="30" y="20" width="4" height="25" rx="2" fill="#334155"/><circle cx="20" cy="25" r="2.5" fill="#fef08a"/><circle cx="44" cy="25" r="2.5" fill="#fef08a"/>` }
     ];
     const STICKER_BY_ID = Object.fromEntries(STICKER_TYPES.map(s => [s.id, s]));
 
-    // ===== 永続データ =====
+    // ===== 永続データ（既存データと互換） =====
     const STORAGE_KEY = 'doremi_no_yubi_v1';
     const DEFAULT_STATE = {
       settings: {
-        range: 'c_e',          // c_e | c_g | c_c5
+        range: 'c_e',           // c_e | c_g | c_c5
+        quizMode: 'both',       // both | ear
         questionsPerSet: 5,
         showStaff: true,
-        hand: 'right',         // right | left
+        colorNotes: true,       // いろおんぷ（未就学児向け初期ON）
+        adaptiveKeys: true,     // 範囲の鍵盤だけ大きく出す
+        hand: 'right',          // right | left
         requireFingerTap: true,
-        octaveMode: 'any',     // any | exact
-        hintDelay: 5,          // seconds (0 = off)
+        octaveMode: 'any',      // any | exact
+        hintDelay: 4,
         showKeyLabels: true
       },
-      stickers: {},            // { "YYYY-MM": [ { id, type, x, y, rot, date } ] }
-      lastStickerDate: '',     // "YYYY-MM-DD"
+      stickers: {},
+      lastStickerDate: '',
       customSongs: [],
-      struggles: {}            // { "songId:idx": { songTitle, noteIndex, noteId, count, lastAt } }
+      struggles: {}
     };
 
     function loadData() {
@@ -665,18 +695,11 @@
         return structuredClone(DEFAULT_STATE);
       }
     }
-
     function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch {
-        // ストレージ非対応時はメモリ上でのみ動作
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
     }
-
     let data = loadData();
 
-    // ===== ランタイム状態 =====
     const now = new Date();
     const pad2 = n => String(n).padStart(2, '0');
     const getTodayKey = () => {
@@ -686,21 +709,22 @@
     const getMonthKey = (y, m) => `${y}-${pad2(m)}`;
 
     let state = {
-      tab: 'note', // note | finger | song | sticker
+      screen: 'welcome', // welcome | home | note | finger | song | sticker
       inputMode: 'touch', // touch | mic
       isAdvancing: false,
       hintTimer: null,
       hintActiveNoteId: null,
       viewYear: now.getFullYear(),
       viewMonth: now.getMonth() + 1,
-      pendingSticker: null, // { type }
+      pendingSticker: null,
 
-      // モード1
+      // おとあて
       noteQIndex: 0,
       noteTargetId: 'C4',
       notePrevTargetId: null,
+      noteRevealed: false,
 
-      // モード2
+      // ゆびあて
       fingerQIndex: 0,
       fingerTargetId: 'E4',
       fingerTargetNum: 3,
@@ -708,7 +732,7 @@
       fingerTapped: false,
       fingerAwaitingConfirm: false,
 
-      // モード3
+      // うた
       songId: 'preset-tulip',
       songIndex: 0,
       songWrongCountOnStep: 0,
@@ -723,7 +747,6 @@
     let preferWavFallback = false;
     const wavUrlCache = new Map();
 
-    // Safari 17+ / iOS で消音スイッチONでも音を鳴らしやすくする
     try {
       if (navigator.audioSession) navigator.audioSession.type = 'playback';
     } catch {}
@@ -751,7 +774,6 @@
       }
       if (audioUnlocked && ctx.state === 'running') return;
       try {
-        // iOS Safari 向けの無音バッファ再生でオーディオ出力を確実に起こす
         const buf = ctx.createBuffer(1, 1, ctx.sampleRate || 22050);
         const src = ctx.createBufferSource();
         src.buffer = buf;
@@ -769,8 +791,7 @@
       }
     }
 
-    // Web Audio がブロック/suspendedのままの環境用：メモリ上でピアノ風WAVを生成
-    function getToneWavUrl(freq, durationSec = 0.65) {
+    function getToneWavUrl(freq, durationSec = 0.72) {
       const key = `${Math.round(freq * 10)}_${Math.round(durationSec * 100)}`;
       if (wavUrlCache.has(key)) return wavUrlCache.get(key);
 
@@ -788,8 +809,8 @@
       writeStr(8, 'WAVE');
       writeStr(12, 'fmt ');
       view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true); // PCM
-      view.setUint16(22, 1, true); // mono
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
       view.setUint32(24, sampleRate, true);
       view.setUint32(28, sampleRate * 2, true);
       view.setUint16(32, 2, true);
@@ -801,14 +822,14 @@
       for (let i = 0; i < numSamples; i++) {
         const t = i / sampleRate;
         const attack = Math.min(1, t / 0.012);
-        const decay = Math.exp(-t * 4.2);
+        const decay = Math.exp(-t * 3.8);
         const tail = i > numSamples - 400 ? (numSamples - i) / 400 : 1;
         const env = attack * decay * tail;
         const s =
           0.62 * Math.sin(twoPiF * t) +
-          0.26 * Math.sin(twoPiF * 2 * t) * Math.exp(-t * 2.5) +
-          0.12 * Math.sin(twoPiF * 3 * t) * Math.exp(-t * 4.0);
-        const sample = Math.max(-1, Math.min(1, s * env * 0.85));
+          0.26 * Math.sin(twoPiF * 2 * t) * Math.exp(-t * 2.4) +
+          0.12 * Math.sin(twoPiF * 3 * t) * Math.exp(-t * 3.8);
+        const sample = Math.max(-1, Math.min(1, s * env * 0.88));
         view.setInt16(44 + i * 2, Math.floor(sample * 32767), true);
       }
 
@@ -823,16 +844,12 @@
       return url;
     }
 
-    function playWavFallback(freq, duration = 0.65, volume = 0.8) {
+    function playWavFallback(freq, duration = 0.72, volume = 0.85) {
       try {
-        const url = getToneWavUrl(freq, duration);
-        const a = new Audio(url);
+        const a = new Audio(getToneWavUrl(freq, duration));
         a.volume = Math.max(0.1, Math.min(1, volume));
         a.play().catch(() => {});
-        return true;
-      } catch {
-        return false;
-      }
+      } catch {}
     }
 
     function scheduleWebAudioTone(ctx, freq, duration, volume) {
@@ -843,7 +860,6 @@
         master.gain.linearRampToValueAtTime(volume, t + 0.012);
         master.gain.exponentialRampToValueAtTime(0.0008, t + duration);
 
-        // はっきり聞こえて温かいピアノ風の倍音ミックス
         const osc1 = ctx.createOscillator();
         osc1.type = 'triangle';
         osc1.frequency.setValueAtTime(freq, t);
@@ -881,30 +897,29 @@
       }
     }
 
-    function playPianoTone(freq, duration = 0.7, volume = 0.42) {
+    function playPianoTone(freq, duration = 0.78, volume = 0.45) {
       if (preferWavFallback) {
-        playWavFallback(freq, Math.min(duration, 0.8), Math.min(1, volume * 1.9));
+        playWavFallback(freq, Math.min(duration, 0.9), Math.min(1, volume * 1.9));
         return;
       }
       const ctx = ensureAudioCtx();
       if (!ctx) {
         preferWavFallback = true;
-        playWavFallback(freq, Math.min(duration, 0.8), Math.min(1, volume * 1.9));
+        playWavFallback(freq, Math.min(duration, 0.9), Math.min(1, volume * 1.9));
         return;
       }
       if (ctx.state === 'running') {
         if (!scheduleWebAudioTone(ctx, freq, duration, volume)) {
-          playWavFallback(freq, Math.min(duration, 0.8), Math.min(1, volume * 1.9));
+          playWavFallback(freq, Math.min(duration, 0.9), Math.min(1, volume * 1.9));
         }
       } else {
-        // 初回タップ等で resume() 中の場合は、完了待ちしつつ間に合わなければ WAV で鳴らす
         let played = false;
         const timer = setTimeout(() => {
           if (!played && ctx.state !== 'running') {
             played = true;
-            playWavFallback(freq, Math.min(duration, 0.8), Math.min(1, volume * 1.9));
+            playWavFallback(freq, Math.min(duration, 0.9), Math.min(1, volume * 1.9));
           }
-        }, 80);
+        }, 70);
         ctx.resume().then(() => {
           clearTimeout(timer);
           if (!played && ctx.state === 'running') {
@@ -913,49 +928,45 @@
             scheduleWebAudioTone(ctx, freq, duration, volume);
           } else if (!played) {
             played = true;
-            playWavFallback(freq, Math.min(duration, 0.8), Math.min(1, volume * 1.9));
+            playWavFallback(freq, Math.min(duration, 0.9), Math.min(1, volume * 1.9));
           }
         }).catch(() => {
           clearTimeout(timer);
           if (!played) {
             played = true;
-            playWavFallback(freq, Math.min(duration, 0.8), Math.min(1, volume * 1.9));
+            playWavFallback(freq, Math.min(duration, 0.9), Math.min(1, volume * 1.9));
           }
         });
       }
     }
 
-    function runSoundTest() {
-      unlockAudio();
-      const icon = document.getElementById('sound-test-icon');
-      const label = document.getElementById('sound-test-label');
-      [523.25, 659.25, 783.99].forEach((f, idx) => {
-        setTimeout(() => playPianoTone(f, 0.42, 0.45), idx * 130);
-      });
-      setTimeout(() => {
-        const ctx = audioCtx;
-        if (ctx && ctx.state === 'running') {
-          icon.textContent = '🔊';
-          label.textContent = 'おとOK';
-          showToast('ド・ミ・ソ♪ と鳴りましたか？（出ない時は本体の消音/音量をチェック）');
-        } else {
-          playWavFallback(523.25, 0.45, 0.9);
-          showToast('おとが出ない時は、ブラウザで開き直すか音量を上げてみてください');
+    // 問題音を波紋アニメ付きで再生
+    function playPromptSound(noteId, animateElId = null) {
+      const n = NOTE_BY_ID[noteId];
+      if (!n) return;
+      playPianoTone(n.freq, 0.95, 0.52);
+      if (animateElId) {
+        const el = document.getElementById(animateElId);
+        if (el) {
+          el.classList.remove('is-speaking');
+          void el.offsetWidth;
+          el.classList.add('is-speaking');
+          setTimeout(() => el.classList.remove('is-speaking'), 950);
         }
-      }, 220);
+      }
     }
 
     function playChimeSuccess() {
       unlockAudio();
       [523.25, 659.25, 783.99].forEach((f, idx) => {
-        setTimeout(() => playPianoTone(f, 0.36, 0.3), idx * 75);
+        setTimeout(() => playPianoTone(f, 0.34, 0.3), idx * 75);
       });
     }
 
     function playFanfare() {
       unlockAudio();
       [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-        setTimeout(() => playPianoTone(f, 0.52, 0.32), idx * 110);
+        setTimeout(() => playPianoTone(f, 0.52, 0.34), idx * 110);
       });
     }
 
@@ -973,7 +984,7 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(660, t);
         osc.frequency.exponentialRampToValueAtTime(880, t + 0.06);
-        g.gain.setValueAtTime(0.18, t);
+        g.gain.setValueAtTime(0.2, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
         osc.connect(g); g.connect(ctx.destination);
         osc.start(t); osc.stop(t + 0.1);
@@ -994,14 +1005,14 @@
         osc.type = 'sine';
         osc.frequency.setValueAtTime(420, t);
         osc.frequency.exponentialRampToValueAtTime(920, t + 0.09);
-        g.gain.setValueAtTime(0.28, t);
+        g.gain.setValueAtTime(0.3, t);
         g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
         osc.connect(g); g.connect(ctx.destination);
         osc.start(t); osc.stop(t + 0.15);
       } catch {}
     }
 
-    // ===== マイク ピッチ検出（自己相関法 + 立ち上がり/安定判定） =====
+    // ===== マイク ピッチ検出 =====
     let micStream = null;
     let micAnalyser = null;
     let micBuf = null;
@@ -1015,13 +1026,13 @@
 
     async function startMic() {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('この画面ではマイクが使えません。タッチでひいてね！');
+        showToast('このがめんでは まいく が つかえません');
         setInputMode('touch', true);
         return false;
       }
       try {
         const ctx = ensureAudioCtx();
-        if (!ctx) throw new Error('AudioContext unavailable');
+        if (!ctx) throw new Error('no ctx');
         micStream = await navigator.mediaDevices.getUserMedia({
           audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
         });
@@ -1031,21 +1042,14 @@
         micBuf = new Float32Array(micAnalyser.fftSize);
         src.connect(micAnalyser);
 
-        document.getElementById('mic-status-bar').classList.remove('hidden');
-        document.getElementById('mic-status-text').textContent = 'ピアノのおとを きいています…';
-        document.getElementById('mic-dot').style.background = '#10b981';
+        document.getElementById('mic-mini-badge').classList.remove('hidden');
+        document.getElementById('mic-mini-badge').classList.add('flex');
 
         const loop = () => {
           if (state.inputMode !== 'mic' || !micAnalyser) return;
           micAnalyser.getFloatTimeDomainData(micBuf);
           const { freq, rms } = detectPitchAutoCorr(micBuf, ctx.sampleRate);
-
-          // 音量バー
-          const pct = Math.min(100, Math.round(rms * 600));
-          document.getElementById('mic-level-bar').style.width = `${pct}%`;
-
           const nowMs = Date.now();
-          // 音量の減衰や再アタックを検知（同音連打対応）
           if (rms < 0.015) {
             micArmedForRepeat = true;
             micStableFrames = 0;
@@ -1056,37 +1060,27 @@
           micPrevRms = rms;
 
           if (freq > 100 && freq < 1400 && rms > 0.022) {
-            const midiFloat = 69 + 12 * Math.log2(freq / 440);
-            const midi = Math.round(midiFloat);
-            const pitchName = PITCH_NAMES_JP[((midi % 12) + 12) % 12];
-            document.getElementById('mic-detected-note').textContent = pitchName;
-
-            if (midi === micStableMidi) {
-              micStableFrames++;
-            } else {
-              micStableMidi = midi;
-              micStableFrames = 1;
-            }
-
-            // 約6フレーム連続一致で確定（ノイズ・グリッサンド対策）
-            const isRepeatLocked = (midi === micLastAcceptedMidi && !micArmedForRepeat && (nowMs - micLastAcceptedTime) < 900);
-            if (micStableFrames >= 6 && !isRepeatLocked) {
+            const midi = Math.round(69 + 12 * Math.log2(freq / 440));
+            document.getElementById('mic-mini-note').textContent = PITCH_NAMES_HIRA[((midi % 12) + 12) % 12];
+            if (midi === micStableMidi) micStableFrames++;
+            else { micStableMidi = midi; micStableFrames = 1; }
+            const locked = (midi === micLastAcceptedMidi && !micArmedForRepeat && (nowMs - micLastAcceptedTime) < 900);
+            if (micStableFrames >= 6 && !locked) {
               micLastAcceptedMidi = midi;
               micLastAcceptedTime = nowMs;
               micArmedForRepeat = false;
               handleMicMidi(midi);
             }
           } else if (rms < 0.012) {
-            document.getElementById('mic-detected-note').textContent = '-';
+            document.getElementById('mic-mini-note').textContent = '-';
           }
-
           micRafId = requestAnimationFrame(loop);
         };
         micRafId = requestAnimationFrame(loop);
-        showToast('マイクON！ ピアノを 1おんずつ ひいてね');
+        showToast('🎤 まいく おん！ ぴあのを ひいてね');
         return true;
       } catch {
-        showToast('マイクが許可されませんでした。下のけんばんをタッチしてあそべます');
+        showToast('まいく が きょか されませんでした');
         setInputMode('touch', true);
         return false;
       }
@@ -1100,48 +1094,36 @@
         micStream = null;
       }
       micAnalyser = null;
-      document.getElementById('mic-status-bar').classList.add('hidden');
+      const b = document.getElementById('mic-mini-badge');
+      b.classList.add('hidden');
+      b.classList.remove('flex');
     }
 
-    // シンプルで実用的な自己相関ピッチ推定
     function detectPitchAutoCorr(buf, sampleRate) {
       let sumSq = 0;
       for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
       const rms = Math.sqrt(sumSq / buf.length);
       if (rms < 0.015) return { freq: -1, rms };
 
-      // 端の無音部分を軽くトリム
       const size = buf.length;
-      const minLag = Math.floor(sampleRate / 1300); // ~1300Hz
-      const maxLag = Math.floor(sampleRate / 110);  // ~110Hz
-
+      const minLag = Math.floor(sampleRate / 1300);
+      const maxLag = Math.floor(sampleRate / 110);
       let bestLag = -1;
       let bestCorr = 0;
       const corr = new Float32Array(maxLag + 1);
 
       for (let lag = minLag; lag <= maxLag; lag++) {
-        let c = 0;
-        let e1 = 0;
-        let e2 = 0;
+        let c = 0, e1 = 0, e2 = 0;
         for (let i = 0; i < size - lag; i += 2) {
-          const a = buf[i];
-          const b = buf[i + lag];
-          c += a * b;
-          e1 += a * a;
-          e2 += b * b;
+          const a = buf[i], b = buf[i + lag];
+          c += a * b; e1 += a * a; e2 += b * b;
         }
-        const denom = Math.sqrt(e1 * e2) || 1;
-        const norm = c / denom;
+        const norm = c / (Math.sqrt(e1 * e2) || 1);
         corr[lag] = norm;
-        if (norm > bestCorr) {
-          bestCorr = norm;
-          bestLag = lag;
-        }
+        if (norm > bestCorr) { bestCorr = norm; bestLag = lag; }
       }
-
       if (bestCorr < 0.68 || bestLag <= 0) return { freq: -1, rms };
 
-      // 最初の強いピーク（倍音によるオクターブ下げ防止）
       let peakLag = bestLag;
       const threshold = bestCorr * 0.92;
       for (let lag = minLag + 1; lag < bestLag; lag++) {
@@ -1150,49 +1132,61 @@
           break;
         }
       }
-
-      // 放物線補間で少し精度アップ
       const c0 = corr[peakLag - 1] || corr[peakLag];
       const c1 = corr[peakLag];
       const c2 = corr[peakLag + 1] || corr[peakLag];
       const shift = (c2 - c0) / (2 * (2 * c1 - c0 - c2) || 1);
-      const refined = peakLag + (Math.abs(shift) < 1 ? shift : 0);
-
-      return { freq: sampleRate / refined, rms };
+      return { freq: sampleRate / (peakLag + (Math.abs(shift) < 1 ? shift : 0)), rms };
     }
 
-    function setInputMode(mode, skipMicStart = false) {
+    function setInputMode(mode, skipStart = false) {
       state.inputMode = mode;
-      const btnTouch = document.getElementById('btn-input-touch');
-      const btnMic = document.getElementById('btn-input-mic');
+      updateParentInputButtons();
       if (mode === 'mic') {
-        btnMic.style.background = '#0ea5e9';
-        btnMic.style.color = '#ffffff';
-        btnTouch.style.background = 'transparent';
-        btnTouch.style.color = 'var(--muted-foreground)';
-        if (!skipMicStart) startMic();
+        if (!skipStart) startMic();
       } else {
         stopMic();
-        btnTouch.style.background = '#f59e0b';
-        btnTouch.style.color = '#ffffff';
-        btnMic.style.background = 'transparent';
-        btnMic.style.color = 'var(--muted-foreground)';
       }
     }
 
-    // ===== UI ヘルパー =====
+    function updateParentInputButtons() {
+      const bT = document.getElementById('btn-set-touch');
+      const bM = document.getElementById('btn-set-mic');
+      if (!bT || !bM) return;
+      if (state.inputMode === 'mic') {
+        bM.style.background = '#ecfdf5'; bM.style.borderColor = '#10b981'; bM.style.color = '#065f46';
+        bT.style.background = 'var(--background)'; bT.style.borderColor = 'var(--border)'; bT.style.color = 'var(--foreground)';
+      } else {
+        bT.style.background = '#fef3c7'; bT.style.borderColor = '#f59e0b'; bT.style.color = '#78350f';
+        bM.style.background = 'var(--background)'; bM.style.borderColor = 'var(--border)'; bM.style.color = 'var(--foreground)';
+      }
+    }
+
+    // ===== 共通ヘルパー =====
     let toastTimeout = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2600);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function getActiveNotePool() {
       if (data.settings.range === 'c_e') return NOTES.slice(0, 3);
       if (data.settings.range === 'c_g') return NOTES.slice(0, 5);
+      return NOTES.slice(0, 8);
+    }
+
+    function getVisiblePianoNotes() {
+      // うた（曲）モードは、曲に必要な音まで出す
+      if (state.screen === 'song') {
+        const song = getCurrentSong();
+        const maxMidi = Math.max(...(song ? song.notes.map(x => NOTE_BY_ID[x.noteId]?.midi || 60) : [67]));
+        if (maxMidi <= 67) return NOTES.slice(0, 5);
+        return NOTES.slice(0, 8);
+      }
+      if (data.settings.adaptiveKeys) return getActiveNotePool();
       return NOTES.slice(0, 8);
     }
 
@@ -1213,27 +1207,25 @@
     function isNoteMatch(playedMidi, targetNoteId) {
       const target = NOTE_BY_ID[targetNoteId];
       if (!target) return false;
-      if (data.settings.octaveMode === 'exact') {
-        return playedMidi === target.midi;
-      }
+      if (data.settings.octaveMode === 'exact') return playedMidi === target.midi;
       return ((playedMidi % 12) + 12) % 12 === target.pitchClass;
     }
 
     function spawnSparkles(count = 10) {
       const layer = document.getElementById('sparkle-layer');
-      const colors = ['#f59e0b', '#fb7185', '#10b981', '#38bdf8', '#facc15'];
-      const glyphs = ['★', '♪', '●', '✦', '♫'];
+      const colors = ['#f59e0b', '#fb7185', '#10b981', '#38bdf8', '#a855f7'];
+      const glyphs = ['⭐', '♪', '●', '✨', '♥'];
       for (let i = 0; i < count; i++) {
         const s = document.createElement('span');
         s.className = 'sparkle-burst absolute font-bold';
         s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
-        s.style.left = `${15 + Math.random() * 70}%`;
-        s.style.top = `${35 + Math.random() * 35}%`;
-        s.style.fontSize = `${16 + Math.random() * 14}px`;
+        s.style.left = `${12 + Math.random() * 76}%`;
+        s.style.top = `${30 + Math.random() * 40}%`;
+        s.style.fontSize = `${18 + Math.random() * 14}px`;
         s.style.color = colors[i % colors.length];
-        s.style.animationDelay = `${Math.random() * 0.18}s`;
+        s.style.animationDelay = `${Math.random() * 0.16}s`;
         layer.appendChild(s);
-        setTimeout(() => s.remove(), 1100);
+        setTimeout(() => s.remove(), 1150);
       }
     }
 
@@ -1242,7 +1234,7 @@
       el.innerHTML = '';
       for (let i = 0; i < total; i++) {
         const dot = document.createElement('span');
-        dot.className = 'w-2.5 h-2.5 rounded-full transition-all';
+        dot.className = 'w-3.5 h-3.5 rounded-full transition-all flex items-center justify-center text-xs';
         if (i < current) {
           dot.style.background = '#10b981';
         } else if (i === current) {
@@ -1255,45 +1247,36 @@
       }
     }
 
-    // ===== 五線譜 SVG 生成 =====
-    function renderStaffSVG(noteId, compact = false) {
+    // ===== 五線譜 SVG（いろおんぷ対応） =====
+    function renderStaffSVG(noteId) {
       const note = NOTE_BY_ID[noteId];
       if (!note) return '';
-      // 五線: y = 30, 42, 54, 66, 78 (間隔 12)
-      // E4 (step 2) が下から1本目の線 (y=78)
-      // stepごとに 6px 上へ移動
       const cy = 78 - (note.staffStep - 2) * 6;
       const stemUp = note.staffStep < 6;
+      const noteColor = data.settings.colorNotes ? note.color : '#f59e0b';
       const lineStroke = 'currentColor';
-      const vb = compact ? '0 0 140 100' : '0 0 150 110';
       return `
-        <svg viewBox="${vb}" class="w-full h-full text-[var(--muted-foreground)]" aria-label="ごせんふ ${note.label}">
-          <!-- 五線 -->
-          <g stroke="${lineStroke}" stroke-width="1.4" opacity="0.55">
+        <svg viewBox="0 0 150 110" class="w-full h-full text-[var(--muted-foreground)]" aria-label="ごせんふ ${note.hira}">
+          <g stroke="${lineStroke}" stroke-width="1.6" opacity="0.5">
             <line x1="12" y1="30" x2="136" y2="30"/>
             <line x1="12" y1="42" x2="136" y2="42"/>
             <line x1="12" y1="54" x2="136" y2="54"/>
             <line x1="12" y1="66" x2="136" y2="66"/>
             <line x1="12" y1="78" x2="136" y2="78"/>
           </g>
-          <!-- ト音記号（フォント非依存のSVGパス） -->
           <path d="M40 94c-3.5 0-6-2.5-6-5.5 0-3 2.5-5.2 5.4-5.2 2.4 0 4.2 1.8 4.2 4 0 1.4-.7 2.6-1.8 3.3 1.4-.4 3-2 3-5.2L40.8 25c-.4-4.5 1.2-8.2 4.6-8.2 3.2 0 5.4 3.6 5.4 8.4 0 6.5-4.4 13.4-12.4 20.6-7.6 6.8-10.2 12.6-10.2 18.4 0 8.5 6.8 14.6 15.6 14.6 8 0 13.8-5.2 13.8-12.6 0-6.8-4.8-11.6-11.4-11.6-5.4 0-9.6 3.8-9.6 8.8 0 4 2.8 7 6.6 7.6"
-                fill="none" stroke="${lineStroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
-          <!-- まんなかのドの加線 -->
-          ${note.staffStep === 0 ? `<line x1="74" y1="90" x2="112" y2="90" stroke="${lineStroke}" stroke-width="2" opacity="0.85"/>` : ''}
-          <!-- 音符の棒 -->
+                fill="none" stroke="${lineStroke}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+          ${note.staffStep === 0 ? `<line x1="72" y1="90" x2="114" y2="90" stroke="${lineStroke}" stroke-width="2.4" opacity="0.85"/>` : ''}
           ${stemUp
-            ? `<line x1="101.5" y1="${cy}" x2="101.5" y2="${cy - 34}" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>`
-            : `<line x1="84.5" y1="${cy}" x2="84.5" y2="${cy + 34}" stroke="#d97706" stroke-width="2.6" stroke-linecap="round"/>`}
-          <!-- 音符の玉 -->
-          <ellipse cx="93" cy="${cy}" rx="9.2" ry="6.5" transform="rotate(-16 93 ${cy})" fill="#f59e0b"/>
+            ? `<line x1="102" y1="${cy}" x2="102" y2="${cy - 34}" stroke="${noteColor}" stroke-width="3.2" stroke-linecap="round"/>`
+            : `<line x1="84" y1="${cy}" x2="84" y2="${cy + 34}" stroke="${noteColor}" stroke-width="3.2" stroke-linecap="round"/>`}
+          <ellipse cx="93" cy="${cy}" rx="10" ry="7" transform="rotate(-16 93 ${cy})" fill="${noteColor}"/>
         </svg>
       `;
     }
 
-    // ===== 手のSVG（右手／左手・指タップ対応・番号反転防止） =====
-    function renderHandSVG(targetFingerNum, hand, tapped) {
-      // 右手を基準座標で定義（左=親指1、右=小指5）
+    // ===== 手のSVG（使う指が音と同じ色に光る！） =====
+    function renderHandSVG(targetFingerNum, hand, tapped, accentColor) {
       const fingers = [
         { num: 1, x: 42, y: 80, w: 22, h: 48, rx: 11, rot: -28 },
         { num: 2, x: 74, y: 26, w: 20, h: 68, rx: 10, rot: -6 },
@@ -1301,14 +1284,12 @@
         { num: 4, x: 126, y: 24, w: 19, h: 68, rx: 9.5, rot: 6 },
         { num: 5, x: 151, y: 42, w: 17, h: 52, rx: 8.5, rot: 14 }
       ];
-
       const isLeft = hand === 'left';
       const svgW = 216;
       const getTextPos = (f) => {
-        // 回転ピボット (f.x + f.w/2, f.y + f.h) を基準に指先近くの中心座標を厳密算出
         const px = f.x + f.w / 2;
         const py = f.y + f.h;
-        const dy = -(f.h - 15);
+        const dy = -(f.h - 16);
         const rad = (f.rot * Math.PI) / 180;
         const cx = px - dy * Math.sin(rad);
         const cy = py + dy * Math.cos(rad);
@@ -1317,8 +1298,8 @@
 
       const fingerShapes = fingers.map(f => {
         const isTarget = f.num === targetFingerNum;
-        const fill = isTarget ? (tapped ? '#10b981' : '#fb7185') : '#fde68a';
-        const stroke = isTarget ? (tapped ? '#059669' : '#e11d48') : '#d97706';
+        const fill = isTarget ? (tapped ? '#10b981' : accentColor) : '#fde68a';
+        const stroke = isTarget ? (tapped ? '#059669' : '#0f172a') : '#d97706';
         const sw = isTarget ? 3 : 1.6;
         const cls = isTarget && !tapped ? 'finger-target cursor-pointer' : 'cursor-pointer';
         return `
@@ -1333,13 +1314,12 @@
       const badges = fingers.map(f => {
         const isTarget = f.num === targetFingerNum;
         const pos = getTextPos(f);
-        const bg = isTarget ? '#ffffff' : 'rgba(255,255,255,0.85)';
-        const tc = isTarget ? (tapped ? '#047857' : '#be123c') : '#78350f';
-        const r = isTarget ? 11 : 8.5;
+        const tc = isTarget ? (tapped ? '#047857' : '#0f172a') : '#78350f';
+        const r = isTarget ? 12 : 9;
         return `
           <g class="cursor-pointer" data-finger-hit="${f.num}" style="pointer-events:auto;">
-            <circle cx="${pos.x}" cy="${pos.y}" r="${r}" fill="${bg}" stroke="${isTarget ? tc : 'rgba(120,53,15,0.25)'}" stroke-width="${isTarget ? 2 : 1}"/>
-            <text x="${pos.x}" y="${pos.y + 4.5}" text-anchor="middle" font-size="${isTarget ? 13 : 11}" font-weight="800" fill="${tc}">${f.num}</text>
+            <circle cx="${pos.x}" cy="${pos.y}" r="${r}" fill="#ffffff" stroke="${isTarget ? tc : 'rgba(120,53,15,0.28)'}" stroke-width="${isTarget ? 2.4 : 1.2}"/>
+            <text x="${pos.x}" y="${pos.y + 4.8}" text-anchor="middle" font-size="${isTarget ? 14 : 11}" font-weight="800" fill="${tc}">${f.num}</text>
           </g>
         `;
       }).join('');
@@ -1347,9 +1327,7 @@
       return `
         <svg viewBox="0 0 ${svgW} 152" class="w-full h-full overflow-visible" aria-label="${isLeft ? 'ひだりて' : 'みぎて'} ${targetFingerNum}のゆび">
           <g transform="${isLeft ? `translate(${svgW},0) scale(-1,1)` : ''}">
-            <!-- てのひら -->
-            <path d="M58 92 C58 76, 158 76, 158 92 L156 126 C154 140, 64 140, 60 126 Z"
-                  fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
+            <path d="M58 92 C58 76, 158 76, 158 92 L156 126 C154 140, 64 140, 60 126 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
             ${fingerShapes}
             <rect x="74" y="132" width="68" height="14" rx="7" fill="#fcd34d" opacity="0.55"/>
           </g>
@@ -1358,58 +1336,71 @@
       `;
     }
 
-    // ===== けんばん描画 =====
+    // ===== 大きなけんばん描画（色おんぷ＋3鍵ズーム対応） =====
     function renderPiano() {
       const container = document.getElementById('piano-keys');
       container.innerHTML = '';
 
-      NOTES.forEach((n) => {
+      const visible = getVisiblePianoNotes();
+      const useColor = Boolean(data.settings.colorNotes);
+      const isWideKeys = visible.length <= 5;
+
+      visible.forEach((n) => {
         const key = document.createElement('button');
         key.type = 'button';
         key.dataset.noteId = n.id;
-        key.className = 'piano-white relative flex-1 h-full flex flex-col items-center justify-end pb-2 sm:pb-3 cursor-pointer focus:outline-none';
-        key.setAttribute('aria-label', n.label);
+        key.className = 'piano-white relative flex-1 h-full flex flex-col items-center justify-end pb-3 sm:pb-4 cursor-pointer focus:outline-none';
+        key.setAttribute('aria-label', n.hira);
 
-        const isHint = state.hintActiveNoteId === n.id;
-        if (isHint) key.classList.add('is-hint');
+        if (useColor) {
+          key.style.backgroundColor = n.softBg;
+          key.style.borderColor = n.color;
+          key.style.color = n.darkText;
+        }
+        if (state.hintActiveNoteId === n.id) key.classList.add('is-hint');
 
+        const dotSize = isWideKeys ? 'w-7 h-7 sm:w-9 sm:h-9' : 'w-4 h-4 sm:w-5 sm:h-5';
+        const dotHtml = useColor
+          ? `<span class="${dotSize} rounded-full mb-2 shadow-sm pointer-events-none flex items-center justify-center text-white font-extrabold text-xs" style="background:${n.color};">${n.id === 'C5' ? '★' : ''}</span>`
+          : (n.isMiddleC ? `<span class="w-3 h-3 rounded-full mb-2 pointer-events-none" style="background:#ef4444;"></span>` : '');
+
+        const labelSize = isWideKeys ? 'text-xl sm:text-2xl' : 'text-xs sm:text-sm';
         const labelHtml = data.settings.showKeyLabels
-          ? `<span class="text-xs sm:text-sm font-extrabold pointer-events-none leading-none">${n.short}</span>`
-          : '';
-        const middleDot = n.isMiddleC
-          ? `<span class="w-2 h-2 rounded-full mb-1.5 pointer-events-none" style="background:#f59e0b;" title="まんなかのド"></span>`
+          ? `<span class="${labelSize} font-extrabold pointer-events-none leading-none">${n.short}</span>`
           : '';
 
-        key.innerHTML = `${middleDot}${labelHtml}`;
+        key.innerHTML = `${dotHtml}${labelHtml}`;
 
         key.addEventListener('pointerdown', () => {
           unlockAudio();
           pressKeyVisual(n.id);
-          playPianoTone(n.freq, 0.72, 0.42);
+          playPianoTone(n.freq, 0.85, 0.48);
           handleNoteInput(n.midi, n.id);
         });
 
         container.appendChild(key);
       });
 
-      // 黒鍵（見た目＆押して鳴らせる）
-      const whiteCount = NOTES.length;
+      // 黒鍵（見た目もピアノらしく、見える白鍵の間だけ配置）
+      const whiteCount = visible.length;
       BLACK_KEYS.forEach((bk) => {
+        if (bk.afterIndex >= whiteCount - 1) return;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.tabIndex = -1;
-        btn.className = 'piano-black absolute top-0 z-10 h-[58%] cursor-pointer';
+        btn.className = 'piano-black absolute top-0 z-10 h-[50%] cursor-pointer';
         const leftPct = ((bk.afterIndex + 1) / whiteCount) * 100;
-        btn.style.width = `${(1 / whiteCount) * 62}%`;
-        btn.style.left = `calc(${leftPct}% - ${(1 / whiteCount) * 31}%)`;
-        btn.setAttribute('aria-label', '黒鍵');
+        const blackWidthPct = (1 / whiteCount) * (whiteCount <= 3 ? 34 : 54);
+        btn.style.width = `${blackWidthPct}%`;
+        btn.style.left = `calc(${leftPct}% - ${blackWidthPct / 2}%)`;
+        btn.setAttribute('aria-label', 'くろいけんばん');
         btn.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
           unlockAudio();
           btn.classList.add('is-pressed');
           setTimeout(() => btn.classList.remove('is-pressed'), 160);
-          playPianoTone(bk.freq, 0.6, 0.36);
-          handleNoteInput(-1, null); // 黒鍵＝不正解扱いだがブザーは鳴らさない
+          playPianoTone(bk.freq, 0.65, 0.36);
+          handleNoteInput(-1, null);
         });
         container.appendChild(btn);
       });
@@ -1421,7 +1412,7 @@
       el.classList.remove('is-pressed', 'is-correct');
       void el.offsetWidth;
       el.classList.add(isCorrect ? 'is-correct' : 'is-pressed');
-      setTimeout(() => el.classList.remove('is-pressed', 'is-correct'), isCorrect ? 380 : 180);
+      setTimeout(() => el.classList.remove('is-pressed', 'is-correct'), isCorrect ? 420 : 200);
     }
 
     function updateHintVisual() {
@@ -1442,68 +1433,60 @@
       const sec = Number(data.settings.hintDelay);
       if (!sec || sec <= 0 || !targetNoteId) return;
       state.hintTimer = setTimeout(() => {
-        if (state.tab === 'sticker') return;
+        if (!['note', 'finger', 'song'].includes(state.screen)) return;
         state.hintActiveNoteId = targetNoteId;
         updateHintVisual();
+        // 自動ヒント時に音も優しく1回鳴らしてあげる！
+        playPromptSound(targetNoteId, state.screen === 'note' ? 'btn-note-replay' : null);
       }, sec * 1000);
     }
 
     function showHintNow() {
       let target = null;
-      if (state.tab === 'note') target = state.noteTargetId;
-      else if (state.tab === 'finger') target = state.fingerTargetId;
-      else if (state.tab === 'song') {
+      if (state.screen === 'note') target = state.noteTargetId;
+      else if (state.screen === 'finger') target = state.fingerTargetId;
+      else if (state.screen === 'song') {
         const song = getCurrentSong();
         if (song && song.notes[state.songIndex]) target = song.notes[state.songIndex].noteId;
       }
-      if (target) {
-        state.hintActiveNoteId = target;
-        updateHintVisual();
-        const n = NOTE_BY_ID[target];
-        if (n) showToast(`💡 ひかっている「${n.label}」だよ！`);
-      }
+      if (!target) return;
+      state.hintActiveNoteId = target;
+      updateHintVisual();
+      playPromptSound(target, state.screen === 'note' ? 'btn-note-replay' : null);
     }
 
-    // ===== 入力イベント処理（タッチ & マイク共通） =====
+    // ===== 入力イベント処理 =====
     function handleMicMidi(midi) {
-      // マイクで検出した音をけんばん上で光らせる
       const pc = ((midi % 12) + 12) % 12;
-      const matchedWhite = NOTES.find(n => (data.settings.octaveMode === 'exact' ? n.midi === midi : n.pitchClass === pc));
-      if (matchedWhite) pressKeyVisual(matchedWhite.id, false);
-      handleNoteInput(midi, matchedWhite ? matchedWhite.id : null);
+      const matched = NOTES.find(n => (data.settings.octaveMode === 'exact' ? n.midi === midi : n.pitchClass === pc));
+      if (matched) pressKeyVisual(matched.id, false);
+      handleNoteInput(midi, matched ? matched.id : null);
     }
 
-    function handleNoteInput(midi, noteId) {
-      if (state.isAdvancing || state.tab === 'sticker') return;
-      if (document.getElementById('clear-overlay').classList.contains('hidden') === false) return;
+    function handleNoteInput(midi) {
+      if (state.isAdvancing || !['note', 'finger', 'song'].includes(state.screen)) return;
+      if (!document.getElementById('clear-overlay').classList.contains('hidden')) return;
 
-      const pcName = midi >= 0 ? PITCH_NAMES_JP[((midi % 12) + 12) % 12] : 'くろいけんばん';
-      const noteObj = noteId ? NOTE_BY_ID[noteId] : null;
-      document.getElementById('last-played-label').textContent = `いまのおと: ${noteObj ? noteObj.short : pcName}`;
-
-      if (state.tab === 'note') {
+      if (state.screen === 'note') {
         if (midi >= 0 && isNoteMatch(midi, state.noteTargetId)) {
           onNoteCorrect();
         } else {
-          // ブザーなし！静かに待つだけ
-          document.getElementById('note-feedback').textContent = 'おしい！ もういっかい さがしてみよう';
+          // ブザーなし！静かに次の入力を待つだけ
+          document.getElementById('note-feedback').textContent = 'もう1かい おとを きいてみてね 🔊';
           document.getElementById('note-feedback').style.color = 'var(--muted-foreground)';
         }
-      } else if (state.tab === 'finger') {
+      } else if (state.screen === 'finger') {
         if (state.fingerAwaitingConfirm) return;
-        // 指タッチ必須ONでも、弾かれたら優しく教えてあげるか許可する
         if (midi >= 0 && isNoteMatch(midi, state.fingerTargetId)) {
           if (data.settings.requireFingerTap && !state.fingerTapped) {
-            // まだ指をタップしてなかったら、そのまま音OKとして進める前にタップを促す
             state.fingerTapped = true;
             renderFingerView();
           }
           onFingerNoteCorrect();
         } else {
-          document.getElementById('finger-feedback').textContent = 'ゆっくり さがしてみよう！';
-          document.getElementById('finger-feedback').style.color = 'var(--muted-foreground)';
+          document.getElementById('finger-feedback').textContent = 'ゆっくり さがそうね';
         }
-      } else if (state.tab === 'song') {
+      } else if (state.screen === 'song') {
         if (state.songDemoPlaying) stopSongDemo();
         const song = getCurrentSong();
         const step = song?.notes[state.songIndex];
@@ -1512,15 +1495,12 @@
           onSongNoteCorrect(song, step);
         } else {
           state.songWrongCountOnStep++;
-          document.getElementById('song-feedback').textContent = `つぎは「${NOTE_BY_ID[step.noteId].label}」だよ`;
-          if (state.songWrongCountOnStep >= 2) {
-            recordStruggle(song, state.songIndex, step.noteId);
-          }
+          if (state.songWrongCountOnStep >= 2) recordStruggle(song, state.songIndex, step.noteId);
         }
       }
     }
 
-    // ===== モード1：おとあて =====
+    // ===== モード1：おとあて（出題と同時に音が鳴る！） =====
     function startNoteMode() {
       state.noteQIndex = 0;
       state.notePrevTargetId = null;
@@ -1529,52 +1509,65 @@
 
     function nextNoteQuestion() {
       state.isAdvancing = false;
+      state.noteRevealed = false;
       hideClearOverlay();
       state.noteTargetId = pickRandomNoteId(state.notePrevTargetId);
       state.notePrevTargetId = state.noteTargetId;
       renderNoteView();
+      // 問題が出たらすぐ音を鳴らす！
+      setTimeout(() => {
+        if (state.screen === 'note' && !state.isAdvancing) {
+          playPromptSound(state.noteTargetId, 'btn-note-replay');
+        }
+      }, 160);
       scheduleHint(state.noteTargetId);
     }
 
     function renderNoteView() {
       const n = NOTE_BY_ID[state.noteTargetId];
       const total = Number(data.settings.questionsPerSet);
-      const rangeLabels = { c_e: 'ド・レ・ミ', c_g: 'ド〜ソ', c_c5: 'ド〜たかいド' };
-      document.getElementById('note-range-pill').textContent = rangeLabels[data.settings.range] || 'ド・レ・ミ';
       renderProgressDots('note-progress', state.noteQIndex, total);
 
+      const isEarOnly = (data.settings.quizMode === 'ear' && !state.noteRevealed);
+      const showStaff = Boolean(data.settings.showStaff) && !isEarOnly;
       const staffWrap = document.getElementById('note-staff-wrap');
-      staffWrap.classList.toggle('hidden', !data.settings.showStaff);
-      if (data.settings.showStaff) staffWrap.innerHTML = renderStaffSVG(n.id);
+      staffWrap.classList.toggle('hidden', !showStaff);
+      if (showStaff) staffWrap.innerHTML = renderStaffSVG(n.id);
 
-      document.getElementById('note-prompt-sub').textContent = n.id === 'C5' ? 'たかい' : (n.isMiddleC ? 'まんなかの' : '');
-      document.getElementById('note-prompt-text').textContent = n.id === 'C5' ? 'ド' : n.label;
+      const btn = document.getElementById('btn-note-replay');
+      const useColor = Boolean(data.settings.colorNotes) && !isEarOnly;
+      if (isEarOnly) {
+        btn.style.background = '#e0f2fe';
+        btn.style.borderColor = '#38bdf8';
+        btn.style.color = '#075985';
+        document.getElementById('note-prompt-text').textContent = '？';
+      } else if (useColor) {
+        btn.style.background = n.softBg;
+        btn.style.borderColor = n.color;
+        btn.style.color = n.darkText;
+        document.getElementById('note-prompt-text').textContent = n.id === 'C5' ? 'ど↑' : n.hira;
+      } else {
+        btn.style.background = '#fef3c7';
+        btn.style.borderColor = '#f59e0b';
+        btn.style.color = '#78350f';
+        document.getElementById('note-prompt-text').textContent = n.id === 'C5' ? 'ど↑' : n.hira;
+      }
+      document.getElementById('note-prompt-text').style.fontSize = (n.id === 'F4' || n.id === 'C5') && !isEarOnly ? '3rem' : '3.8rem';
 
-      const badge = document.getElementById('note-prompt-badge');
-      badge.classList.remove('animate-pop');
-      void badge.offsetWidth;
-      badge.classList.add('animate-pop');
-      badge.style.background = '#fef3c7';
-      badge.style.borderColor = '#f59e0b';
-      badge.style.color = '#78350f';
-
-      document.getElementById('note-feedback').textContent = state.inputMode === 'mic' ? 'ピアノで さがして ひこう！' : '下の けんばんで さがしてみよう！';
+      document.getElementById('note-feedback').textContent = isEarOnly ? 'どんな おと かな？' : 'おなじ おとを おしてね！';
       document.getElementById('note-feedback').style.color = 'var(--muted-foreground)';
     }
 
     function onNoteCorrect() {
       state.isAdvancing = true;
+      state.noteRevealed = true;
       clearHintTimer();
       pressKeyVisual(state.noteTargetId, true);
-      spawnSparkles(8);
+      spawnSparkles(10);
 
-      const badge = document.getElementById('note-prompt-badge');
-      badge.style.background = '#d1fae5';
-      badge.style.borderColor = '#10b981';
-      badge.style.color = '#065f46';
-
+      renderNoteView();
       const fb = document.getElementById('note-feedback');
-      fb.textContent = 'やったね！ せいかい！';
+      fb.textContent = 'やったー！ せいかい！';
       fb.style.color = '#059669';
 
       playChimeSuccess();
@@ -1583,16 +1576,13 @@
       renderProgressDots('note-progress', state.noteQIndex, total);
 
       setTimeout(() => {
-        if (state.tab !== 'note') return;
-        if (state.noteQIndex >= total) {
-          showClearOverlay('おとあて クリア！');
-        } else {
-          nextNoteQuestion();
-        }
-      }, 780);
+        if (state.screen !== 'note') return;
+        if (state.noteQIndex >= total) showClearOverlay('やったー！ できた！');
+        else nextNoteQuestion();
+      }, 950);
     }
 
-    // ===== モード2：ゆびあて =====
+    // ===== モード2：ゆびあて（色・指・音・鍵盤を一致させる！） =====
     function startFingerMode() {
       state.fingerQIndex = 0;
       state.fingerPrevTargetId = null;
@@ -1608,49 +1598,53 @@
       state.fingerTapped = !data.settings.requireFingerTap;
       state.fingerAwaitingConfirm = false;
       renderFingerView();
+      // 問題が出たら音も自動で鳴らす！
+      setTimeout(() => {
+        if (state.screen === 'finger' && !state.isAdvancing) playPromptSound(state.fingerTargetId);
+      }, 160);
       if (state.fingerTapped) scheduleHint(state.fingerTargetId);
       else clearHintTimer();
     }
 
     function renderFingerView() {
       const n = NOTE_BY_ID[state.fingerTargetId];
+      const accent = data.settings.colorNotes ? n.color : '#fb7185';
       const total = Number(data.settings.questionsPerSet);
       renderProgressDots('finger-progress', state.fingerQIndex, total);
 
-      // 手の選択ボタン
       const btnR = document.getElementById('btn-hand-right');
       const btnL = document.getElementById('btn-hand-left');
       [btnR, btnL].forEach(b => {
-        b.style.background = 'var(--background)';
-        b.style.borderColor = 'var(--border)';
-        b.style.color = 'var(--muted-foreground)';
+        b.style.background = 'var(--background)'; b.style.borderColor = 'var(--border)'; b.style.color = 'var(--muted-foreground)';
       });
       const activeBtn = data.settings.hand === 'left' ? btnL : btnR;
-      activeBtn.style.background = '#ffe4e6';
-      activeBtn.style.borderColor = '#fb7185';
-      activeBtn.style.color = '#9f1239';
+      activeBtn.style.background = '#ffe4e6'; activeBtn.style.borderColor = '#fb7185'; activeBtn.style.color = '#9f1239';
 
+      const numBadge = document.getElementById('finger-num-badge');
+      numBadge.style.background = accent;
+      numBadge.style.borderColor = 'rgba(0,0,0,0.12)';
       document.getElementById('finger-prompt-num').textContent = state.fingerTargetNum;
+
+      const noteBtn = document.getElementById('btn-finger-note-sound');
+      noteBtn.style.background = accent;
+      noteBtn.style.borderColor = '#ffffff';
       document.getElementById('finger-prompt-note').textContent = n.short;
       document.getElementById('finger-confirm-num').textContent = state.fingerTargetNum;
 
-      const staffWrap = document.getElementById('finger-staff-wrap');
-      staffWrap.classList.toggle('hidden', !data.settings.showStaff);
-      if (data.settings.showStaff) staffWrap.innerHTML = renderStaffSVG(n.id, true);
-
       const handWrap = document.getElementById('hand-svg-wrap');
-      handWrap.innerHTML = renderHandSVG(state.fingerTargetNum, data.settings.hand, state.fingerTapped);
+      handWrap.innerHTML = renderHandSVG(state.fingerTargetNum, data.settings.hand, state.fingerTapped, accent);
       handWrap.querySelectorAll('[data-finger-hit]').forEach(el => {
-        el.addEventListener('pointerdown', (e) => {
-          e.preventDefault();
+        el.addEventListener('pointerdown', () => {
+          unlockAudio();
           const num = Number(el.dataset.fingerHit);
           if (num === state.fingerTargetNum) {
-            playSoftTap();
+            playPromptSound(state.fingerTargetId);
             state.fingerTapped = true;
             renderFingerView();
             scheduleHint(state.fingerTargetId);
           } else {
-            showToast(`ここは ${num}のゆび。${state.fingerTargetNum}のゆびを さわってみてね`);
+            playSoftTap();
+            showToast(`${state.fingerTargetNum} の ゆびを さわってね`);
           }
         });
       });
@@ -1660,29 +1654,26 @@
       const fb = document.getElementById('finger-feedback');
 
       if (state.fingerAwaitingConfirm) {
-        stepBadge.textContent = '③ ゆびの チェック！';
-        confirmBox.classList.remove('hidden');
-        confirmBox.classList.add('flex');
+        stepBadge.textContent = '③ ゆびの ちぇっく！';
+        confirmBox.classList.remove('hidden'); confirmBox.classList.add('flex');
         fb.classList.add('hidden');
       } else {
-        confirmBox.classList.add('hidden');
-        confirmBox.classList.remove('flex');
+        confirmBox.classList.add('hidden'); confirmBox.classList.remove('flex');
         fb.classList.remove('hidden');
         if (!state.fingerTapped) {
-          stepBadge.textContent = `① ひかる ${state.fingerTargetNum}のゆび をタッチ！`;
-          fb.textContent = `まずは がめんの ${state.fingerTargetNum}のゆび をさわろう`;
+          stepBadge.textContent = `① ひかる ${state.fingerTargetNum} のゆびを さわろう`;
+          fb.textContent = `${state.fingerTargetNum} のゆびを さわってね`;
         } else {
-          stepBadge.textContent = `② ${state.fingerTargetNum}のゆび で ${n.label}！`;
-          fb.textContent = `${state.fingerTargetNum}のゆび で「${n.label}」を ひこう！`;
+          stepBadge.textContent = `② ${state.fingerTargetNum} のゆびで「${n.short}」`;
+          fb.textContent = `${state.fingerTargetNum} のゆびで おそう！`;
         }
-        fb.style.color = 'var(--muted-foreground)';
       }
     }
 
     function onFingerNoteCorrect() {
       clearHintTimer();
       pressKeyVisual(state.fingerTargetId, true);
-      spawnSparkles(6);
+      spawnSparkles(7);
       playChimeSuccess();
       state.fingerAwaitingConfirm = true;
       renderFingerView();
@@ -1696,16 +1687,13 @@
       state.fingerQIndex++;
       renderProgressDots('finger-progress', state.fingerQIndex, total);
       setTimeout(() => {
-        if (state.tab !== 'finger') return;
-        if (state.fingerQIndex >= total) {
-          showClearOverlay('ゆびあて クリア！');
-        } else {
-          nextFingerQuestion();
-        }
+        if (state.screen !== 'finger') return;
+        if (state.fingerQIndex >= total) showClearOverlay('ゆびあて できた！');
+        else nextFingerQuestion();
       }, 300);
     }
 
-    // ===== モード3：きょくチャレンジ =====
+    // ===== モード3：うた（きょく） =====
     function getCurrentSong() {
       const songs = getAllSongs();
       return songs.find(s => s.id === state.songId) || songs[0];
@@ -1721,31 +1709,36 @@
       state.songWrongCountOnStep = 0;
       state.songStepStartTime = Date.now();
       state.isAdvancing = false;
+      renderPiano();
       renderSongView();
       const step = song.notes[0];
-      if (step) scheduleHint(step.noteId);
+      if (step) {
+        setTimeout(() => {
+          if (state.screen === 'song' && state.songIndex === 0) playPromptSound(step.noteId);
+        }, 160);
+        scheduleHint(step.noteId);
+      }
     }
 
     function renderSongView() {
       const songs = getAllSongs();
       const song = getCurrentSong();
-
       const sel = document.getElementById('song-selector');
       sel.innerHTML = '';
       songs.forEach(s => {
         const b = document.createElement('button');
         b.type = 'button';
         const active = s.id === song.id;
-        b.className = 'btn-chunky px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap border';
+        b.className = 'btn-bouncy px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border';
         b.style.background = active ? '#0ea5e9' : 'var(--background)';
         b.style.borderColor = active ? '#0284c7' : 'var(--border)';
         b.style.color = active ? '#ffffff' : 'var(--foreground)';
-        b.textContent = s.title;
+        b.textContent = `${s.icon || '♪'} ${s.title}`;
         b.addEventListener('click', () => startSongMode(s.id));
         sel.appendChild(b);
       });
 
-      document.getElementById('song-title').textContent = song.title;
+      document.getElementById('song-title').textContent = `${song.icon || '♪'} ${song.title}`;
       const total = song.notes.length;
       document.getElementById('song-progress-text').textContent = `${Math.min(state.songIndex + 1, total)} / ${total}`;
 
@@ -1754,26 +1747,23 @@
       song.notes.forEach((step, idx) => {
         const n = NOTE_BY_ID[step.noteId];
         const card = document.createElement('div');
-        card.className = 'w-11 sm:w-12 py-1.5 rounded-xl border text-center transition-all flex flex-col items-center justify-center';
+        card.className = 'w-12 py-1.5 rounded-2xl border-2 text-center transition-all flex flex-col items-center justify-center font-extrabold';
         if (idx < state.songIndex) {
-          card.style.background = '#d1fae5';
-          card.style.borderColor = '#10b981';
-          card.style.color = '#065f46';
-          card.style.opacity = '0.72';
+          card.style.background = '#d1fae5'; card.style.borderColor = '#10b981'; card.style.color = '#065f46'; card.style.opacity = '0.68';
         } else if (idx === state.songIndex) {
-          card.style.background = '#fef3c7';
-          card.style.borderColor = '#f59e0b';
-          card.style.color = '#78350f';
-          card.style.transform = 'scale(1.1)';
-          card.style.boxShadow = '0 4px 10px rgba(245, 158, 11, 0.25)';
+          card.style.background = data.settings.colorNotes ? n.color : '#f59e0b';
+          card.style.borderColor = '#0f172a';
+          card.style.color = '#ffffff';
+          card.style.transform = 'scale(1.12)';
+          card.style.boxShadow = '0 4px 12px rgba(0,0,0,0.18)';
         } else {
-          card.style.background = 'var(--background)';
-          card.style.borderColor = 'var(--border)';
-          card.style.color = 'var(--foreground)';
+          card.style.background = data.settings.colorNotes ? n.softBg : 'var(--background)';
+          card.style.borderColor = data.settings.colorNotes ? n.color : 'var(--border)';
+          card.style.color = data.settings.colorNotes ? n.darkText : 'var(--foreground)';
         }
         card.innerHTML = `
-          <span class="text-xs font-extrabold leading-tight">${n.short}</span>
-          ${step.finger ? `<span class="text-xs opacity-70 leading-none mt-0.5">${step.finger}</span>` : ''}
+          <span class="text-sm leading-tight">${n.short}</span>
+          ${step.finger ? `<span class="text-xs opacity-85 leading-none mt-0.5">${step.finger}</span>` : ''}
         `;
         strip.appendChild(card);
       });
@@ -1781,34 +1771,29 @@
       const cur = song.notes[state.songIndex];
       if (cur) {
         const n = NOTE_BY_ID[cur.noteId];
-        document.getElementById('song-current-badge').textContent = n.short;
-        document.getElementById('song-current-detail').textContent = cur.finger ? `${cur.finger}のゆび で ${n.label}` : `${n.label} をひこう`;
+        const badge = document.getElementById('song-current-badge');
+        badge.textContent = n.short;
+        badge.style.background = data.settings.colorNotes ? n.color : '#f59e0b';
+        document.getElementById('song-current-detail').textContent = cur.finger ? `${cur.finger} のゆびで「${n.short}」 🔊` : `「${n.short}」 🔊`;
       }
-      document.getElementById('song-feedback').textContent = state.songIndex === 0 ? '1おんずつ ゆっくり ひこう！' : 'いいちょうし！';
     }
 
     function onSongNoteCorrect(song, step) {
-      // 4秒以上止まっていたら記録（親用）
       const elapsed = (Date.now() - state.songStepStartTime) / 1000;
-      if (elapsed >= 4.2 && state.songIndex > 0) {
-        recordStruggle(song, state.songIndex, step.noteId);
-      }
-
+      if (elapsed >= 4.2 && state.songIndex > 0) recordStruggle(song, state.songIndex, step.noteId);
       clearHintTimer();
       pressKeyVisual(step.noteId, true);
       spawnSparkles(4);
-
       state.songIndex++;
       state.songWrongCountOnStep = 0;
       state.songStepStartTime = Date.now();
-
       if (state.songIndex >= song.notes.length) {
         state.isAdvancing = true;
         renderSongView();
         playFanfare();
         setTimeout(() => {
-          if (state.tab === 'song') showClearOverlay(`「${song.title}」クリア！`);
-        }, 500);
+          if (state.screen === 'song') showClearOverlay(`${song.title} できた！`);
+        }, 550);
       } else {
         renderSongView();
         scheduleHint(song.notes[state.songIndex].noteId);
@@ -1829,31 +1814,24 @@
     }
 
     function playSongDemo() {
-      if (state.songDemoPlaying) {
-        stopSongDemo();
-        return;
-      }
+      if (state.songDemoPlaying) { stopSongDemo(); return; }
       const song = getCurrentSong();
       if (!song) return;
       unlockAudio();
       state.songDemoPlaying = true;
       document.getElementById('song-demo-label').textContent = 'とめる';
-      document.getElementById('song-feedback').textContent = 'おてほんを きいてみよう ♪';
-
       song.notes.forEach((step, idx) => {
         const tid = setTimeout(() => {
           const n = NOTE_BY_ID[step.noteId];
           if (!n) return;
-          playPianoTone(n.freq, 0.45, 0.38);
+          playPianoTone(n.freq, 0.48, 0.42);
           pressKeyVisual(n.id, false);
           const cards = document.getElementById('song-notes-strip').children;
           if (cards[idx]) {
             cards[idx].style.outline = '3px solid #38bdf8';
             setTimeout(() => { if (cards[idx]) cards[idx].style.outline = 'none'; }, 380);
           }
-          if (idx === song.notes.length - 1) {
-            setTimeout(() => stopSongDemo(), 500);
-          }
+          if (idx === song.notes.length - 1) setTimeout(() => stopSongDemo(), 520);
         }, idx * 460);
         state.songDemoTimeouts.push(tid);
       });
@@ -1863,10 +1841,10 @@
       state.songDemoTimeouts.forEach(t => clearTimeout(t));
       state.songDemoTimeouts = [];
       state.songDemoPlaying = false;
-      document.getElementById('song-demo-label').textContent = 'おてほん';
+      document.getElementById('song-demo-label').textContent = 'きく';
     }
 
-    // ===== クリア画面 & 1日1枚シール =====
+    // ===== ごほうび & しーるだいし =====
     function canClaimStickerToday() {
       return data.lastStickerDate !== getTodayKey();
     }
@@ -1874,18 +1852,15 @@
     function showClearOverlay(title) {
       clearHintTimer();
       playFanfare();
-      spawnSparkles(16);
-
-      const overlay = document.getElementById('clear-overlay');
+      spawnSparkles(18);
       const canGet = canClaimStickerToday();
       document.getElementById('clear-title').textContent = title;
       document.getElementById('clear-subtitle').textContent = canGet
-        ? 'きょうの シールが もらえるよ！ すきなの を えらんでね'
-        : 'きょうの シールは もう もらったよ！ れんしゅう がんばったね はなまる！';
-      document.getElementById('clear-badge-icon').textContent = canGet ? '🎁' : '🌸';
+        ? 'きょうの ごほうび しーるを えらぼう！'
+        : 'たくさん がんばったね！ はなまる！';
+      document.getElementById('clear-badge-icon').textContent = canGet ? '🎁' : '💮';
       document.getElementById('btn-clear-sticker').classList.toggle('hidden', !canGet);
-
-      overlay.classList.remove('hidden');
+      document.getElementById('clear-overlay').classList.remove('hidden');
     }
 
     function hideClearOverlay() {
@@ -1894,15 +1869,13 @@
 
     function openStickerPicker() {
       hideClearOverlay();
-      // 3種類をランダムに選ぶ
       const shuffled = [...STICKER_TYPES].sort(() => Math.random() - 0.5).slice(0, 3);
       const wrap = document.getElementById('sticker-choices');
       wrap.innerHTML = '';
-
       shuffled.forEach(st => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'btn-chunky flex flex-col items-center gap-2 p-3 rounded-2xl border-2 bg-[var(--background)] hover:scale-105 transition-transform';
+        b.className = 'btn-bouncy flex flex-col items-center gap-2 p-3 rounded-2xl border-2 bg-[var(--background)]';
         b.style.borderColor = st.fg;
         b.innerHTML = `
           <div class="w-16 h-16 rounded-2xl flex items-center justify-center p-1" style="background:${st.bg};">
@@ -1916,21 +1889,18 @@
           const d = new Date();
           state.viewYear = d.getFullYear();
           state.viewMonth = d.getMonth() + 1;
-          switchTab('sticker');
-          renderStickerView();
+          goScreen('sticker');
         });
         wrap.appendChild(b);
       });
-
       document.getElementById('modal-sticker-pick').classList.remove('hidden');
     }
 
-    // ===== シールだいし & 過去月アルバム =====
-    function updateHeaderStickerCount() {
+    function updateStickerCounts() {
       const d = new Date();
-      const mk = getMonthKey(d.getFullYear(), d.getMonth() + 1);
-      const list = data.stickers[mk] || [];
-      document.getElementById('header-sticker-count').textContent = list.length;
+      const count = (data.stickers[getMonthKey(d.getFullYear(), d.getMonth() + 1)] || []).length;
+      document.getElementById('header-sticker-count').textContent = count;
+      document.getElementById('home-sticker-count').textContent = count;
     }
 
     function renderStickerView() {
@@ -1939,42 +1909,29 @@
       const isCurrentMonth = (state.viewYear === d.getFullYear() && state.viewMonth === d.getMonth() + 1);
       document.getElementById('sticker-month-label').textContent = `${state.viewYear}ねん ${state.viewMonth}がつ`;
       document.getElementById('sticker-month-count-label').textContent = isCurrentMonth ? 'こんげつ' : 'このつき';
-
       const list = data.stickers[mk] || [];
       document.getElementById('sticker-month-count').textContent = list.length;
 
-      // 未来月へは進めない
       const nextBtn = document.getElementById('btn-month-next');
       nextBtn.disabled = isCurrentMonth;
       nextBtn.style.opacity = isCurrentMonth ? '0.35' : '1';
 
-      // 貼り付け中バナー
       const banner = document.getElementById('sticker-placing-banner');
       if (state.pendingSticker && isCurrentMonth) {
         const st = STICKER_BY_ID[state.pendingSticker.type];
-        banner.classList.remove('hidden');
-        banner.classList.add('flex');
+        banner.classList.remove('hidden'); banner.classList.add('flex');
         document.getElementById('placing-preview-icon').innerHTML = `<svg viewBox="0 0 64 64" class="w-full h-full">${st.render()}</svg>`;
       } else {
-        banner.classList.add('hidden');
-        banner.classList.remove('flex');
+        banner.classList.add('hidden'); banner.classList.remove('flex');
       }
 
-      // 今日の状況テキスト
-      const todayEl = document.getElementById('sticker-today-status');
-      if (canClaimStickerToday()) {
-        todayEl.textContent = 'きょうの シール：まだだよ（どれかの モードを 1かい クリアしてね）';
-      } else {
-        todayEl.textContent = 'きょうの シール：げっと済み！ またあした あつめよう ♪';
-      }
+      document.getElementById('sticker-today-status').textContent = canClaimStickerToday()
+        ? 'きょうは まだ はれるよ！'
+        : 'きょうの しーるは げっとしたよ！ また あしたね ♪';
 
-      // 台紙に貼られたシールを描画
       const board = document.getElementById('sticker-board');
       board.querySelectorAll('.sticker-item').forEach(el => el.remove());
-
-      const emptyMsg = document.getElementById('sticker-empty-msg');
-      emptyMsg.classList.toggle('hidden', list.length > 0 || Boolean(state.pendingSticker));
-
+      document.getElementById('sticker-empty-msg').classList.toggle('hidden', list.length > 0 || Boolean(state.pendingSticker));
       board.style.borderColor = (state.pendingSticker && isCurrentMonth) ? '#10b981' : 'var(--border)';
 
       list.forEach(item => {
@@ -1986,9 +1943,8 @@
         el.style.setProperty('--r', `${item.rot}deg`);
         el.style.transform = `translate(-50%, -50%) rotate(${item.rot}deg)`;
         el.style.background = st.bg;
-        el.style.border = `2.5px solid #ffffff`;
+        el.style.border = '3px solid #ffffff';
         el.innerHTML = `<svg viewBox="0 0 64 64" class="w-full h-full">${st.render()}</svg>`;
-        el.title = `${st.name} (${item.date})`;
         board.appendChild(el);
       });
     }
@@ -1997,21 +1953,17 @@
       if (!state.pendingSticker) return;
       const d = new Date();
       if (state.viewYear !== d.getFullYear() || state.viewMonth !== d.getMonth() + 1) return;
-
-      const board = document.getElementById('sticker-board');
-      const rect = board.getBoundingClientRect();
+      const rect = e.currentTarget.getBoundingClientRect();
       const xPct = Math.max(11, Math.min(89, ((e.clientX - rect.left) / rect.width) * 100));
       const yPct = Math.max(14, Math.min(86, ((e.clientY - rect.top) / rect.height) * 100));
-      const rot = Math.round((Math.random() - 0.5) * 20);
       const mk = getMonthKey(state.viewYear, state.viewMonth);
-
       if (!data.stickers[mk]) data.stickers[mk] = [];
       data.stickers[mk].push({
         id: `${Date.now()}`,
         type: state.pendingSticker.type,
         x: Math.round(xPct * 10) / 10,
         y: Math.round(yPct * 10) / 10,
-        rot,
+        rot: Math.round((Math.random() - 0.5) * 20),
         date: getTodayKey()
       });
       data.lastStickerDate = getTodayKey();
@@ -2020,60 +1972,66 @@
 
       playStickerPop();
       spawnSparkles(12);
-      updateHeaderStickerCount();
+      updateStickerCounts();
       renderStickerView();
-
-      // 最後に貼ったシールにアニメーションを付ける
-      const items = board.querySelectorAll('.sticker-item');
+      const items = document.querySelectorAll('#sticker-board .sticker-item');
       if (items.length) items[items.length - 1].classList.add('sticker-placed');
-      showToast('ぺたっ！ こんげつの だいしに はれたよ ★');
+      showToast('ぺたっ！ はれたよ ⭐');
     }
 
-    // ===== タブ切り替え =====
-    function switchTab(tab) {
+    // ===== がめん せんい =====
+    function goScreen(screen) {
       stopSongDemo();
       hideClearOverlay();
       clearHintTimer();
-      state.tab = tab;
+      state.screen = screen;
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
-        btn.style.background = active ? 'var(--foreground)' : 'var(--card)';
-        btn.style.color = active ? 'var(--background)' : 'var(--foreground)';
-        btn.style.borderColor = active ? 'var(--foreground)' : 'var(--border)';
-      });
+      document.getElementById('view-welcome').classList.toggle('hidden', screen !== 'welcome');
+      document.getElementById('view-welcome').classList.toggle('flex', screen === 'welcome');
+
+      const showTop = screen !== 'welcome';
+      document.getElementById('top-bar').classList.toggle('hidden', !showTop);
+      document.getElementById('top-bar').classList.toggle('flex', showTop);
+      document.getElementById('btn-go-home').classList.toggle('invisible', screen === 'home');
+
+      document.getElementById('view-home').classList.toggle('hidden', screen !== 'home');
+      document.getElementById('view-home').classList.toggle('flex', screen === 'home');
+
+      const inStage = ['note', 'finger', 'song', 'sticker'].includes(screen);
+      document.getElementById('stage-card').classList.toggle('hidden', !inStage);
+      document.getElementById('stage-card').classList.toggle('flex', inStage);
 
       ['note', 'finger', 'song', 'sticker'].forEach(id => {
-        const sec = document.getElementById(`view-${id}`);
-        if (id === tab) {
-          sec.classList.remove('hidden');
-          sec.classList.add('flex');
-        } else {
-          sec.classList.add('hidden');
-          sec.classList.remove('flex');
-        }
+        const el = document.getElementById(`view-${id}`);
+        el.classList.toggle('hidden', screen !== id);
+        el.classList.toggle('flex', screen === id);
       });
 
-      // シールタブではけんばんを隠して台紙を広く見せる
-      document.getElementById('piano-section').classList.toggle('hidden', tab === 'sticker');
+      const showPiano = ['note', 'finger', 'song'].includes(screen);
+      document.getElementById('piano-section').classList.toggle('hidden', !showPiano);
 
-      if (tab === 'note') startNoteMode();
-      else if (tab === 'finger') startFingerMode();
-      else if (tab === 'song') startSongMode();
-      else if (tab === 'sticker') renderStickerView();
+      if (showPiano) renderPiano();
+      if (screen === 'home') updateStickerCounts();
+      else if (screen === 'note') startNoteMode();
+      else if (screen === 'finger') startFingerMode();
+      else if (screen === 'song') startSongMode();
+      else if (screen === 'sticker') renderStickerView();
     }
 
-    // ===== おうちの人モーダル =====
+    // ===== おうちの人 メニュー =====
     function openParentModal() {
+      updateParentInputButtons();
       document.getElementById('set-range').value = data.settings.range;
+      document.getElementById('set-quiz-mode').value = data.settings.quizMode;
       document.getElementById('set-count').value = String(data.settings.questionsPerSet);
       document.getElementById('set-hint').value = String(data.settings.hintDelay);
       document.getElementById('set-octave').value = data.settings.octaveMode;
+      document.getElementById('set-color-notes').checked = Boolean(data.settings.colorNotes);
+      document.getElementById('set-adaptive-keys').checked = Boolean(data.settings.adaptiveKeys);
       document.getElementById('set-staff').checked = Boolean(data.settings.showStaff);
       document.getElementById('set-finger-tap').checked = Boolean(data.settings.requireFingerTap);
       document.getElementById('set-key-labels').checked = Boolean(data.settings.showKeyLabels);
       document.getElementById('new-song-msg').textContent = '';
-
       renderParentStruggles();
       renderParentSongList();
       document.getElementById('modal-parent').classList.remove('hidden');
@@ -2083,14 +2041,14 @@
       const wrap = document.getElementById('parent-struggle-list');
       const items = Object.values(data.struggles).sort((a, b) => b.count - a.count);
       if (items.length === 0) {
-        wrap.innerHTML = `<p class="text-[var(--muted-foreground)] px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">まだ記録はありません（曲チャレンジで止まった場所がたまります）</p>`;
+        wrap.innerHTML = `<p class="text-[var(--muted-foreground)] px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">まだ記録はありません</p>`;
         return;
       }
       wrap.innerHTML = items.slice(0, 8).map(item => {
         const n = NOTE_BY_ID[item.noteId];
         return `
           <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-            <span><strong>${escapeHtml(item.songTitle)}</strong>（${item.noteIndex}音目：<strong>${n ? n.label : item.noteId}</strong>）</span>
+            <span><strong>${escapeHtml(item.songTitle)}</strong>（${item.noteIndex}音目：<strong>${n ? n.hira : item.noteId}</strong>）</span>
             <span class="font-bold shrink-0" style="color:#d97706;">${item.count}かい</span>
           </div>
         `;
@@ -2100,7 +2058,7 @@
     function renderParentSongList() {
       const wrap = document.getElementById('parent-song-list');
       if (data.customSongs.length === 0) {
-        wrap.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">とうろく済みの宿題曲はまだありません。</p>`;
+        wrap.innerHTML = `<p class="text-xs text-[var(--muted-foreground)]">とうろく済みの曲はまだありません。</p>`;
         return;
       }
       wrap.innerHTML = '';
@@ -2118,109 +2076,119 @@
           if (state.songId === s.id) state.songId = PRESET_SONGS[0].id;
           saveData();
           renderParentSongList();
-          if (state.tab === 'song') startSongMode();
+          if (state.screen === 'song') startSongMode();
         });
         row.appendChild(del);
         wrap.appendChild(row);
       });
     }
 
-    // テキストから曲の音符をパース（「ド(1) レ(2) ミ | ファ ソ ラ シ ド↑」）
+    // ひらがな・カタカナ・英字どれでも曲登録できるパーサー
     function parseSongText(text) {
       const cleaned = text.replace(/[|｜、,。\n\r　]+/g, ' ').trim();
       if (!cleaned) return [];
-      const tokenRe = /(高いド|たかいド|ド↑|C5|ド|レ|ミ|ファ|ソ|ラ|シ|C|D|E|F|G|A|B)(?:[（(]([1-5])[）)])?/g;
+      const tokenRe = /(たかいど|高いド|ど↑|ド↑|C5|ふぁ|ファ|ど|ド|れ|レ|み|ミ|そ|ソ|ら|ラ|し|シ|C|D|E|F|G|A|B)(?:[（(]([1-5])[）)])?/g;
       const map = {
-        'ド': 'C4', 'C': 'C4',
-        'レ': 'D4', 'D': 'D4',
-        'ミ': 'E4', 'E': 'E4',
-        'ファ': 'F4', 'F': 'F4',
-        'ソ': 'G4', 'G': 'G4',
-        'ラ': 'A4', 'A': 'A4',
-        'シ': 'B4', 'B': 'B4',
-        '高いド': 'C5', 'たかいド': 'C5', 'ド↑': 'C5', 'C5': 'C5'
+        'ど': 'C4', 'ド': 'C4', 'C': 'C4',
+        'れ': 'D4', 'レ': 'D4', 'D': 'D4',
+        'み': 'E4', 'ミ': 'E4', 'E': 'E4',
+        'ふぁ': 'F4', 'ファ': 'F4', 'F': 'F4',
+        'そ': 'G4', 'ソ': 'G4', 'G': 'G4',
+        'ら': 'A4', 'ラ': 'A4', 'A': 'A4',
+        'し': 'B4', 'シ': 'B4', 'B': 'B4',
+        'たかいど': 'C5', '高いド': 'C5', 'ど↑': 'C5', 'ド↑': 'C5', 'C5': 'C5'
       };
-      const result = [];
+      const out = [];
       let m;
       while ((m = tokenRe.exec(cleaned)) !== null) {
         const noteId = map[m[1]];
-        if (!noteId) continue;
-        result.push({
-          noteId,
-          finger: m[2] ? Number(m[2]) : null
-        });
+        if (noteId) out.push({ noteId, finger: m[2] ? Number(m[2]) : null });
       }
-      return result;
+      return out;
     }
 
     function escapeHtml(str) {
       return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
     }
 
-    // ===== イベント結びつけ =====
+    // ===== イベント登録 =====
     function bindEvents() {
-      // 画面への最初のタッチ／クリックで確実に音声を有効化
       ['pointerdown', 'touchstart', 'click'].forEach(evt => {
         window.addEventListener(evt, () => unlockAudio(), { passive: true, capture: true });
       });
-      document.getElementById('btn-sound-test').addEventListener('click', runSoundTest);
 
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      // はじめるボタン（音を解禁してぴろりん♪）
+      document.getElementById('btn-start-app').addEventListener('click', () => {
+        unlockAudio();
+        playChimeSuccess();
+        goScreen('home');
       });
-      document.getElementById('btn-header-stickers').addEventListener('click', () => switchTab('sticker'));
+
+      document.getElementById('btn-go-home').addEventListener('click', () => goScreen('home'));
+      document.getElementById('btn-header-stickers').addEventListener('click', () => goScreen('sticker'));
       document.getElementById('btn-open-parent').addEventListener('click', openParentModal);
       document.getElementById('btn-close-parent').addEventListener('click', () => {
         document.getElementById('modal-parent').classList.add('hidden');
       });
 
-      document.getElementById('btn-input-touch').addEventListener('click', () => setInputMode('touch'));
-      document.getElementById('btn-input-mic').addEventListener('click', () => setInputMode('mic'));
+      document.getElementById('card-mode-note').addEventListener('click', () => { unlockAudio(); goScreen('note'); });
+      document.getElementById('card-mode-finger').addEventListener('click', () => { unlockAudio(); goScreen('finger'); });
+      document.getElementById('card-mode-song').addEventListener('click', () => { unlockAudio(); goScreen('song'); });
+      document.getElementById('card-mode-sticker').addEventListener('click', () => goScreen('sticker'));
 
-      // ヒントボタン
+      // おとあて
+      document.getElementById('btn-note-replay').addEventListener('click', () => {
+        unlockAudio();
+        playPromptSound(state.noteTargetId, 'btn-note-replay');
+      });
       document.getElementById('btn-note-hint').addEventListener('click', showHintNow);
-      document.getElementById('btn-finger-hint').addEventListener('click', showHintNow);
-      document.getElementById('btn-song-hint').addEventListener('click', showHintNow);
 
-      // ゆびあて右手/左手 & 確認ボタン
+      // ゆびあて
       document.getElementById('btn-hand-right').addEventListener('click', () => {
-        data.settings.hand = 'right';
-        saveData();
+        data.settings.hand = 'right'; saveData();
         state.fingerTargetNum = getFingerForNote(state.fingerTargetId);
         renderFingerView();
       });
       document.getElementById('btn-hand-left').addEventListener('click', () => {
-        data.settings.hand = 'left';
-        saveData();
+        data.settings.hand = 'left'; saveData();
         state.fingerTargetNum = getFingerForNote(state.fingerTargetId);
         renderFingerView();
+      });
+      document.getElementById('btn-finger-replay').addEventListener('click', () => {
+        unlockAudio(); playPromptSound(state.fingerTargetId);
+      });
+      document.getElementById('btn-finger-note-sound').addEventListener('click', () => {
+        unlockAudio(); playPromptSound(state.fingerTargetId);
       });
       document.getElementById('btn-finger-yes').addEventListener('click', onFingerConfirmed);
       document.getElementById('btn-finger-retry').addEventListener('click', () => {
         state.fingerAwaitingConfirm = false;
         renderFingerView();
+        playPromptSound(state.fingerTargetId);
         scheduleHint(state.fingerTargetId);
       });
 
-      // きょくボタン
+      // うた
       document.getElementById('btn-song-demo').addEventListener('click', playSongDemo);
       document.getElementById('btn-song-restart').addEventListener('click', () => startSongMode(state.songId));
-
-      // クリア画面ボタン
-      document.getElementById('btn-clear-sticker').addEventListener('click', openStickerPicker);
-      document.getElementById('btn-clear-again').addEventListener('click', () => {
-        if (state.tab === 'note') startNoteMode();
-        else if (state.tab === 'finger') startFingerMode();
-        else if (state.tab === 'song') startSongMode();
+      document.getElementById('btn-song-hint').addEventListener('click', showHintNow);
+      document.getElementById('btn-song-current-sound').addEventListener('click', () => {
+        const step = getCurrentSong()?.notes[state.songIndex];
+        if (step) { unlockAudio(); playPromptSound(step.noteId); }
       });
 
-      // シール選択・台紙
+      // ごほうび・しーる
+      document.getElementById('btn-clear-sticker').addEventListener('click', openStickerPicker);
+      document.getElementById('btn-clear-again').addEventListener('click', () => {
+        if (state.screen === 'note') startNoteMode();
+        else if (state.screen === 'finger') startFingerMode();
+        else if (state.screen === 'song') startSongMode();
+      });
       document.getElementById('btn-cancel-pick').addEventListener('click', () => {
         document.getElementById('modal-sticker-pick').classList.add('hidden');
       });
       document.getElementById('btn-change-pending-sticker').addEventListener('click', openStickerPicker);
       document.getElementById('sticker-board').addEventListener('pointerdown', placePendingStickerAt);
-
       document.getElementById('btn-month-prev').addEventListener('click', () => {
         state.viewMonth--;
         if (state.viewMonth < 1) { state.viewMonth = 12; state.viewYear--; }
@@ -2234,116 +2202,102 @@
         renderStickerView();
       });
 
-      // おうちの人 設定変更
-      const saveAndApplySettings = () => {
+      // おうちの人メニュー
+      document.getElementById('btn-set-touch').addEventListener('click', () => setInputMode('touch'));
+      document.getElementById('btn-set-mic').addEventListener('click', () => setInputMode('mic'));
+      document.getElementById('btn-sound-test').addEventListener('click', () => {
+        unlockAudio();
+        [523.25, 659.25, 783.99].forEach((f, idx) => {
+          setTimeout(() => playPianoTone(f, 0.45, 0.48), idx * 140);
+        });
+        showToast('ど・み・そ♪ 鳴りましたか？');
+      });
+
+      const applySettings = () => {
         data.settings.range = document.getElementById('set-range').value;
+        data.settings.quizMode = document.getElementById('set-quiz-mode').value;
         data.settings.questionsPerSet = Number(document.getElementById('set-count').value);
         data.settings.hintDelay = Number(document.getElementById('set-hint').value);
         data.settings.octaveMode = document.getElementById('set-octave').value;
+        data.settings.colorNotes = document.getElementById('set-color-notes').checked;
+        data.settings.adaptiveKeys = document.getElementById('set-adaptive-keys').checked;
         data.settings.showStaff = document.getElementById('set-staff').checked;
         data.settings.requireFingerTap = document.getElementById('set-finger-tap').checked;
         data.settings.showKeyLabels = document.getElementById('set-key-labels').checked;
         saveData();
-        renderPiano();
-        if (state.tab === 'note') startNoteMode();
-        else if (state.tab === 'finger') startFingerMode();
-        else if (state.tab === 'song') renderSongView();
+        if (['note', 'finger', 'song'].includes(state.screen)) {
+          renderPiano();
+          if (state.screen === 'note') startNoteMode();
+          else if (state.screen === 'finger') startFingerMode();
+          else if (state.screen === 'song') renderSongView();
+        }
       };
-      ['set-range', 'set-count', 'set-hint', 'set-octave', 'set-staff', 'set-finger-tap', 'set-key-labels'].forEach(id => {
-        document.getElementById(id).addEventListener('change', saveAndApplySettings);
+      ['set-range', 'set-quiz-mode', 'set-count', 'set-hint', 'set-octave', 'set-color-notes', 'set-adaptive-keys', 'set-staff', 'set-finger-tap', 'set-key-labels'].forEach(id => {
+        document.getElementById(id).addEventListener('change', applySettings);
       });
 
-      // 曲登録
       document.getElementById('btn-add-song').addEventListener('click', () => {
         const title = document.getElementById('new-song-title').value.trim();
         const rawNotes = document.getElementById('new-song-notes').value.trim();
         const msgEl = document.getElementById('new-song-msg');
-        if (!title) {
-          msgEl.textContent = '曲名を入れてください';
-          msgEl.style.color = '#be123c';
-          return;
-        }
+        if (!title) { msgEl.textContent = 'きょくめいを 入れてください'; msgEl.style.color = '#be123c'; return; }
         const parsed = parseSongText(rawNotes);
-        if (parsed.length === 0) {
-          msgEl.textContent = 'ド〜高いド の文字が見つかりませんでした';
-          msgEl.style.color = '#be123c';
-          return;
-        }
-        const newSong = {
-          id: `custom-${Date.now()}`,
-          title,
-          preset: false,
-          notes: parsed.slice(0, 48)
-        };
+        if (parsed.length === 0) { msgEl.textContent = 'ど〜たかいど が見つかりませんでした'; msgEl.style.color = '#be123c'; return; }
+        const newSong = { id: `custom-${Date.now()}`, icon: '🎵', title, preset: false, notes: parsed.slice(0, 48) };
         data.customSongs.push(newSong);
         saveData();
         document.getElementById('new-song-title').value = '';
         document.getElementById('new-song-notes').value = '';
-        msgEl.textContent = `「${title}」（${newSong.notes.length}おん）を登録しました`;
+        msgEl.textContent = `「${title}」（${newSong.notes.length}おん）を とうろくしました`;
         msgEl.style.color = '#059669';
         renderParentSongList();
-        if (state.tab === 'song') startSongMode(newSong.id);
+        if (state.screen === 'song') startSongMode(newSong.id);
       });
 
-      // 記録クリア
       document.getElementById('btn-clear-struggles').addEventListener('click', () => {
-        data.struggles = {};
-        saveData();
-        renderParentStruggles();
-        showToast('とまった場所の記録をクリアしました');
+        data.struggles = {}; saveData(); renderParentStruggles();
+        showToast('きろくを けしました');
       });
-
-      // 試用：シールアンロック
       document.getElementById('btn-demo-unlock-sticker').addEventListener('click', () => {
-        data.lastStickerDate = '';
-        saveData();
+        data.lastStickerDate = ''; saveData();
         document.getElementById('modal-parent').classList.add('hidden');
         openStickerPicker();
       });
-
-      // 全リセット
       document.getElementById('btn-reset-all').addEventListener('click', () => {
-        if (!window.confirm('シール・登録した曲・記録をすべて消して最初に戻しますか？')) return;
-        data = structuredClone(DEFAULT_STATE);
-        saveData();
-        updateHeaderStickerCount();
-        renderPiano();
+        if (!window.confirm('シール・登録した曲・記録をすべて消しますか？')) return;
+        data = structuredClone(DEFAULT_STATE); saveData();
+        updateStickerCounts();
         renderParentStruggles();
         renderParentSongList();
-        switchTab('note');
         document.getElementById('modal-parent').classList.add('hidden');
-        showToast('データを初期化しました');
+        goScreen('home');
+        showToast('しょきか しました');
       });
 
-      // PCキーボード（A〜K）でも演奏可能
+      // PCキーボード（A〜K）
       window.addEventListener('keydown', (e) => {
         if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
         const tag = (e.target && e.target.tagName) || '';
         if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-        const k = e.key.toLowerCase();
-        const note = NOTES.find(n => n.keyBind === k);
+        const note = NOTES.find(n => n.keyBind === e.key.toLowerCase());
         if (!note) return;
         unlockAudio();
         pressKeyVisual(note.id);
-        playPianoTone(note.freq, 0.7, 0.42);
-        handleNoteInput(note.midi, note.id);
+        playPianoTone(note.freq, 0.8, 0.45);
+        handleNoteInput(note.midi);
       });
 
-      // モーダル背景クリックで閉じる
       document.getElementById('modal-parent').addEventListener('click', (e) => {
         if (e.target.id === 'modal-parent') e.currentTarget.classList.add('hidden');
       });
     }
 
-    // ===== 初期化 =====
     function init() {
-      updateHeaderStickerCount();
-      renderPiano();
+      updateStickerCounts();
       bindEvents();
       setInputMode('touch', true);
-      switchTab('note');
+      goScreen('welcome');
     }
-
     init();
   })();
   </script>
