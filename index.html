@@ -6,6 +6,16 @@
   <title>どれみのゆび｜おと・ゆび・けんばん</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
+    /* 既定の配色（:where なので、埋めこみ先に同じ変数があれば そちらが優先） */
+    :where(:root) {
+      --background: #f8fafc;
+      --foreground: #1e293b;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --muted-foreground: #64748b;
+      --primary: #10b981;
+    }
+
     * {
       -webkit-tap-highlight-color: transparent;
       user-select: none;
