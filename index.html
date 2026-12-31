@@ -186,6 +186,14 @@
         <span class="w-6 h-6 rounded-full shadow-sm" style="background:#3b82f6;"></span>
       </div>
 
+      <div class="w-full max-w-sm">
+        <p class="text-sm font-extrabold mb-2">なにで ひく？</p>
+        <div class="grid grid-cols-2 gap-3">
+          <button id="btn-welcome-touch" type="button" class="btn-bouncy rounded-2xl border-4 py-3 font-extrabold"><span class="block text-3xl">👆</span>がめん</button>
+          <button id="btn-welcome-mic" type="button" class="btn-bouncy rounded-2xl border-4 py-3 font-extrabold"><span class="block text-3xl">🎹</span>ほんものの ぴあの</button>
+        </div>
+      </div>
+
       <button id="btn-start-app" type="button" class="btn-bouncy px-12 py-5 rounded-full text-2xl font-extrabold text-white shadow-xl flex items-center gap-3" style="background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);">
         <span>▶</span><span>はじめる</span>
       </button>
@@ -204,8 +212,9 @@
         </button>
         <span id="mic-mini-badge" class="hidden items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-bold border" style="background:#ecfdf5; border-color:#10b981; color:#047857;">
           <span class="w-2 h-2 rounded-full" style="background:#10b981;"></span>
-          <span>まいく</span>
-          <span id="mic-mini-note" class="tabular-nums">-</span>
+          <span>🎤</span>
+          <span class="w-10 h-2 rounded-full overflow-hidden" style="background:#d1fae5;"><span id="mic-mini-level" class="block h-full" style="width:0%; background:#10b981;"></span></span>
+          <span id="mic-mini-note" class="text-center" style="min-width:1.6rem;">-</span>
         </span>
       </div>
 
@@ -264,7 +273,7 @@
           <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center text-4xl shrink-0" style="background:#ffe4e6;">✋</div>
           <div>
             <div class="text-xl font-extrabold">ゆびあて</div>
-            <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">ひかる ゆびで おそう</div>
+            <div class="text-xs font-bold text-[var(--muted-foreground)] mt-0.5">「ど」は どの ゆび？</div>
           </div>
         </button>
 
@@ -342,44 +351,19 @@
             <button id="btn-hand-left" type="button" class="btn-bouncy text-xs font-extrabold px-3 py-1.5 rounded-full border">ひだりて</button>
           </div>
           <div id="finger-progress" class="flex items-center gap-1.5" aria-label="すすみぐあい"></div>
-          <button id="btn-finger-replay" type="button" class="btn-bouncy text-xs font-extrabold px-3 py-1.5 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center gap-1">
-            <span>🔊</span><span>きく</span>
+          <button id="btn-finger-hint" type="button" class="btn-bouncy text-xs font-extrabold px-3.5 py-2 rounded-full bg-[var(--background)] border border-[var(--border)] flex items-center gap-1">
+            <span>💡</span><span>おしえて</span>
           </button>
         </div>
 
-        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-7 py-1">
-          <!-- 手のSVG（光る指と色が連動！） -->
-          <div class="flex flex-col items-center gap-1 shrink-0">
-            <div id="hand-svg-wrap" class="w-56 sm:w-64 h-40 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center p-2"></div>
-            <span id="finger-step-badge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">① ひかる ゆびを さわろう</span>
-          </div>
+        <!-- しつもん（おすと もういちど よみあげる） -->
+        <button id="btn-finger-ask" type="button" class="btn-bouncy flex items-center justify-center gap-3 px-5 py-2 rounded-3xl">
+          <span id="finger-prompt-note" class="w-20 h-20 rounded-full flex items-center justify-center text-4xl font-extrabold text-white shadow-md">ど</span>
+          <span class="text-2xl font-extrabold">は どの ゆび？ <span class="text-lg">🔊</span></span>
+        </button>
 
-          <!-- 指と音の大きなまるバッジ -->
-          <div class="flex flex-col items-center gap-2.5 min-w-[180px]">
-            <div class="flex items-center gap-2.5">
-              <div id="finger-num-badge" class="w-16 h-16 rounded-2xl flex flex-col items-center justify-center shadow-sm border-2 font-extrabold text-white">
-                <span class="text-xs opacity-90 leading-none">ゆび</span>
-                <span id="finger-prompt-num" class="text-3xl leading-tight">3</span>
-              </div>
-              <span class="text-lg font-extrabold text-[var(--muted-foreground)]">→</span>
-              <button id="btn-finger-note-sound" type="button" class="btn-bouncy w-20 h-20 rounded-full flex flex-col items-center justify-center shadow-md border-4 font-extrabold text-white">
-                <span id="finger-prompt-note" class="text-3xl leading-none">み</span>
-                <span class="text-xs opacity-90 mt-0.5">🔊</span>
-              </button>
-            </div>
-
-            <!-- 確認ボタン（音があった後に大きく出る） -->
-            <div id="finger-confirm-box" class="hidden flex-col items-center gap-1.5 animate-pop">
-              <p class="text-xs font-extrabold" style="color:#059669;"><span id="finger-confirm-num">3</span>の ゆび で ひけた？</p>
-              <div class="flex items-center gap-2">
-                <button id="btn-finger-yes" type="button" class="btn-bouncy px-6 py-2.5 rounded-full text-base font-extrabold text-white shadow-md" style="background:#10b981;">◎ できた！</button>
-                <button id="btn-finger-retry" type="button" class="btn-bouncy px-3.5 py-2.5 rounded-full text-xs font-bold bg-[var(--background)] border border-[var(--border)]">もう1かい</button>
-              </div>
-            </div>
-
-            <p id="finger-feedback" class="text-sm font-extrabold text-[var(--muted-foreground)] min-h-[20px] text-center">ひかる ゆびを さわろう！</p>
-          </div>
-        </div>
+        <div id="hand-svg-wrap" class="w-full max-w-sm h-64 sm:h-72 rounded-3xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center p-3"></div>
+        <p id="finger-feedback" class="text-lg font-extrabold min-h-[28px] text-center"></p>
       </section>
 
       <!-- ===== モード3：うた（きょく） ===== -->
@@ -509,7 +493,11 @@
           <button id="btn-set-touch" type="button" class="btn-bouncy py-2.5 px-3 rounded-xl border-2 font-bold">👆 がめんをタッチ</button>
           <button id="btn-set-mic" type="button" class="btn-bouncy py-2.5 px-3 rounded-xl border-2 font-bold">🎤 ほんもののピアノ</button>
         </div>
-        <p id="parent-mic-note" class="text-xs text-[var(--muted-foreground)]">マイクを使うと、実際のピアノの音を聞き取って判定します。</p>
+        <p id="parent-mic-note" class="text-xs text-[var(--muted-foreground)]">マイクを使うと、実際のピアノの音を聞き取って判定します。端末はピアノの近くに置いてください。</p>
+        <div id="mic-check" class="hidden rounded-xl p-3 space-y-2 border" style="background:#ecfdf5; border-color:#10b981; color:#065f46;">
+          <div class="flex items-center justify-between text-xs font-bold"><span id="mic-check-status">ピアノを弾いてみてください</span><span>聞こえた音：<strong id="mic-check-note" class="text-lg">-</strong></span></div>
+          <div class="h-3 rounded-full overflow-hidden" style="background:#d1fae5;"><div id="mic-check-level" class="h-full" style="width:0%; background:#10b981;"></div></div>
+        </div>
       </div>
 
       <!-- ステージの変更 -->
@@ -586,10 +574,6 @@
           <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
             <span class="font-medium">五線譜（おんぷ）も いっしょにみせる</span>
             <input id="set-staff" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
-          </label>
-          <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
-            <span class="font-medium">ゆびあてで、ひく前に「ひかる指をタッチ」する</span>
-            <input id="set-finger-tap" type="checkbox" class="w-4 h-4 accent-[var(--primary)]" />
           </label>
           <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer">
             <span class="font-medium">けんばんに ひらがな（ど・れ・み）をみせる</span>
@@ -693,22 +677,23 @@
     // pool: でる音 / focus: あたらしい音（さいしょに かならず でて、おおめに でる）
     // quiz: both=いろ・もじ・おと / letter=もじ（いろなし） / ear=おとだけ / staff=おんぷだけ
     const quizStep = (pool, count, opts = {}) => ({ screen: 'note', pool, count, quiz: 'both', ...opts });
-    const fingerStep = (pool, count, hand = 'right') => ({ screen: 'finger', pool, count, hand });
+    // teach=その音が はじめて でたときは、こたえの ゆびを ひからせて おしえる
+    const fingerStep = (pool, count, { hand = 'right', teach = '' } = {}) => ({ screen: 'finger', pool, count, hand, teach });
     const songStep = (song) => ({ screen: 'song', song });
     const tuneStep = (id, icon, title, tune) => songStep({ id: `stage-${id}`, icon, title, beatMs: 440, notes: parseTune(tune) });
 
     const WORLDS = [
       { icon: '🌳', name: 'どれみの もり', color: '#22c55e', soft: '#dcfce7', stages: [
-        { icon: '🐣', title: 'ど と れ', steps: [quizStep('CD', 4), fingerStep('CD', 2)] },
-        { icon: '🐥', title: 'み が きたよ', steps: [quizStep('CDE', 5, { focus: 'E' }), fingerStep('CDE', 2)] },
-        { icon: '✋', title: 'ゆびで ひこう', steps: [fingerStep('CDE', 4), tuneStep('doremi', '🎶', 'どれみ♪', 'C D E2 E D C2')] },
+        { icon: '🐣', title: 'ど と れ', steps: [quizStep('CD', 4), fingerStep('CD', 4, { teach: 'CD' })] },
+        { icon: '🐥', title: 'み が きたよ', steps: [quizStep('CDE', 5, { focus: 'E' }), fingerStep('CDE', 4, { teach: 'E' })] },
+        { icon: '✋', title: 'どの ゆび？', steps: [fingerStep('CDE', 4), tuneStep('doremi', '🎶', 'どれみ♪', 'C D E2 E D C2')] },
         { icon: '🔤', title: 'いろが きえた！', steps: [quizStep('CDE', 2), quizStep('CDE', 4, { quiz: 'letter' })] },
         { icon: '👂', title: 'みみを すまそう', steps: [quizStep('CE', 3, { quiz: 'ear' }), quizStep('CDE', 3, { quiz: 'ear' })] },
         { icon: '🐑', title: 'はじめての きょく', steps: [tuneStep('mary-easy', '🐑', 'めりーさん（やさしい）', 'E D C D E E E2 D D D2 E E E2 E D C D E E E2 D D E D C2')] }
       ] },
       { icon: '🏖️', name: 'ふぁ と そ の うみ', color: '#0ea5e9', soft: '#e0f2fe', stages: [
-        { icon: '🐠', title: 'ふぁ が きたよ', steps: [quizStep('CDEF', 5, { focus: 'F' }), fingerStep('DEF', 3)] },
-        { icon: '🐬', title: 'そ が きたよ', steps: [quizStep('CDEFG', 5, { focus: 'G' }), fingerStep('EFG', 3)] },
+        { icon: '🐠', title: 'ふぁ が きたよ', steps: [quizStep('CDEF', 5, { focus: 'F' }), fingerStep('DEF', 4, { teach: 'F' })] },
+        { icon: '🐬', title: 'そ が きたよ', steps: [quizStep('CDEFG', 5, { focus: 'G' }), fingerStep('EFG', 4, { teach: 'G' })] },
         { icon: '🖐️', title: '5ほんの ゆび', steps: [fingerStep('CDEFG', 5), tuneStep('five', '🎶', 'どれみふぁそ♪', 'C D E F G2 G F E D C2')] },
         { icon: '🔤', title: 'いろなし ちゃれんじ', steps: [quizStep('CDEFG', 6, { quiz: 'letter' })] },
         { icon: '👂', title: 'うみの おと', steps: [quizStep('CEG', 4, { quiz: 'ear' }), quizStep('CDEFG', 3, { quiz: 'ear' })] },
@@ -717,7 +702,7 @@
       { icon: '🚀', name: 'おんぷの うちゅう', color: '#8b5cf6', soft: '#ede9fe', stages: [
         { icon: '🎼', title: 'おんぷを よもう', steps: [quizStep('CDE', 2), quizStep('CDE', 5, { quiz: 'staff' })] },
         { icon: '🛸', title: 'おんぷ どれみふぁそ', steps: [quizStep('CDEFG', 7, { quiz: 'staff' })] },
-        { icon: '🤚', title: 'ひだりてで ひこう', steps: [fingerStep('CDEFG', 5, 'left')] },
+        { icon: '🤚', title: 'ひだりての ゆび', steps: [fingerStep('CDEFG', 7, { hand: 'left', teach: 'CDEFG' })] },
         { icon: '👽', title: 'うちゅうの おと', steps: [quizStep('CDEFG', 6, { quiz: 'ear' })] },
         { icon: '🌍', title: 'ぜんぶ まぜまぜ', steps: [quizStep('CDEFG', 3, { quiz: 'staff' }), quizStep('CDEFG', 3, { quiz: 'ear' }), fingerStep('CDEFG', 2)] },
         { icon: '🐑', title: 'めりーさんの ひつじ', steps: [songStep(SONG_BY_ID['preset-mary'])] }
@@ -733,7 +718,7 @@
       { icon: '🏰', name: 'おんがくの おしろ', color: '#ec4899', soft: '#fce7f3', stages: [
         { icon: '🐝', title: 'ぶんぶんぶん', steps: [songStep(SONG_BY_ID['preset-bee'])] },
         { icon: '😊', title: 'よろこびの うた', steps: [songStep(SONG_BY_ID['preset-joy'])] },
-        { icon: '🤹', title: 'りょうてに ちょうせん', steps: [fingerStep('CDEFG', 4, 'left'), fingerStep('CDEFG', 4, 'right')] },
+        { icon: '🤹', title: 'りょうてに ちょうせん', steps: [fingerStep('CDEFG', 4, { hand: 'left' }), fingerStep('CDEFG', 4)] },
         { icon: '👑', title: 'みみの おうさま', steps: [quizStep('CDEFGAB', 8, { quiz: 'ear' })] },
         { icon: '🐸', title: 'かえるのうた', steps: [songStep(SONG_BY_ID['preset-frog'])] },
         { icon: '🌟', title: 'きらきらぼし ぜんぶ', steps: [songStep(SONG_BY_ID['preset-twinkle'])] }
@@ -779,7 +764,6 @@
         colorNotes: true,       // いろおんぷ（未就学児向け初期ON）
         adaptiveKeys: true,     // 範囲の鍵盤だけ大きく出す
         hand: 'right',          // right | left
-        requireFingerTap: true,
         octaveMode: 'any',      // any | exact
         hintDelay: 4,
         showKeyLabels: true,
@@ -856,8 +840,8 @@
       fingerTargetId: 'E4',
       fingerTargetNum: 3,
       fingerPrevTargetId: null,
-      fingerTapped: false,
-      fingerAwaitingConfirm: false,
+      fingerShown: false,      // こたえの ゆびを ひからせて いるか
+      fingerWrongCount: 0,
 
       // うた
       songId: 'preset-tulip',
@@ -883,7 +867,7 @@
     setAudioSessionType('playback');
 
     // アプリ自身の音をマイクが拾って正解にしないよう、鳴っている間は判定を止める
-    const MIC_MUTE_TAIL_MS = 250;
+    const MIC_MUTE_TAIL_MS = 300;
     let micMutedUntil = 0;
     function muteMicFor(durationSec) {
       micMutedUntil = Math.max(micMutedUntil, Date.now() + durationSec * 1000 + MIC_MUTE_TAIL_MS);
@@ -895,7 +879,8 @@
           const AC = window.AudioContext || window.webkitAudioContext;
           if (AC) audioCtx = new AC();
         }
-        if (audioCtx && audioCtx.state === 'suspended') {
+        // iOS は マイクの開始や電話などで 'interrupted' にもなる
+        if (audioCtx && audioCtx.state !== 'running' && audioCtx.state !== 'closed') {
           audioCtx.resume().catch(() => {});
         }
       } catch {
@@ -1084,7 +1069,8 @@
     function playPromptSound(noteId, animateElId = null) {
       const n = NOTE_BY_ID[noteId];
       if (!n) return;
-      playPianoTone(n.freq, 0.95, 0.52);
+      // マイクのときは短く鳴らして、すぐに弾いても聞きのがさないようにする
+      playPianoTone(n.freq, state.inputMode === 'mic' ? 0.5 : 0.95, 0.52);
       if (animateElId) {
         const el = document.getElementById(animateElId);
         if (el) {
@@ -1156,111 +1142,174 @@
 
     // ===== マイク ピッチ検出 =====
     let micStream = null;
-    let micAnalyser = null;
-    let micBuf = null;
+    let micCtx = null;      // 再生用とは別にする（マイクを入れるとサンプルレートが変わる端末があるため）
+    let micSource = null;   // Safari では参照を持っていないと途中で回収され、無音になることがある
     let micRafId = null;
-    let micStableMidi = null;
-    let micStableFrames = 0;
-    let micLastAcceptedMidi = null;
-    let micLastAcceptedTime = 0;
-    let micPrevRms = 0;
-    let micArmedForRepeat = true;
+    let micStartId = 0;
+
+    // 音の大きさは端末やピアノとの距離で何十倍も違うので、固定の音量ではなく
+    // 「まわりの雑音より大きいか」で弾いた音を見分ける
+    const MIC_GATE_MIN = 0.0025;
+    const MIC_GATE_MAX = 0.02;
+    const MIC_STABLE_FRAMES = 4;
+    const MIC_ONSET_RATIO = 1.5;
+
+    function createNoteDetector(sampleRate) {
+      let noiseFloor = 0.001;
+      let recent = [];        // 直近の音量。急に大きくなったら弾き直しとみなす
+      let stableMidi = null;
+      let stableFrames = 0;
+      let lastMidi = null;
+      let armed = true;       // 同じ音は、弾き直したときだけもう一度数える
+      return {
+        // アプリの音が鳴っている間は聞かない
+        skip() { stableMidi = null; stableFrames = 0; recent = []; },
+        push(buf) {
+          const gate = Math.min(MIC_GATE_MAX, Math.max(MIC_GATE_MIN, noiseFloor * 2.5));
+          const { freq, rms } = detectPitchAutoCorr(buf, sampleRate, gate);
+          noiseFloor = rms < noiseFloor ? noiseFloor * 0.9 + rms * 0.1 : Math.min(MIC_GATE_MAX, noiseFloor * 1.002);
+
+          if (rms < gate || (recent.length >= 4 && rms > Math.min(...recent) * MIC_ONSET_RATIO)) armed = true;
+          recent.push(rms);
+          if (recent.length > 8) recent.shift();
+
+          if (freq < 100 || freq > 1400) {
+            stableMidi = null; stableFrames = 0;
+            return { rms, midi: null, played: false };
+          }
+          const midi = Math.round(69 + 12 * Math.log2(freq / 440));
+          stableFrames = midi === stableMidi ? stableFrames + 1 : 1;
+          stableMidi = midi;
+          const played = stableFrames >= MIC_STABLE_FRAMES && (midi !== lastMidi || armed);
+          // 弾き始めの立ち上がりを 弾き直しと見まちがえないよう、音量の記録もやりなおす
+          if (played) { lastMidi = midi; armed = false; recent = [rms]; }
+          return { rms, midi, played };
+        }
+      };
+    }
+
+    function showMicLevel(rms, midi) {
+      const width = rms > 0 ? `${Math.max(0, Math.min(100, (20 * Math.log10(rms) + 65) * 1.8))}%` : '0%';
+      document.getElementById('mic-mini-level').style.width = width;
+      document.getElementById('mic-check-level').style.width = width;
+      if (midi !== null) {
+        const name = PITCH_NAMES_HIRA[((midi % 12) + 12) % 12];
+        document.getElementById('mic-mini-note').textContent = name;
+        document.getElementById('mic-check-note').textContent = name;
+      }
+    }
+
+    function micFailed(message) {
+      stopMic();
+      setInputMode('touch');
+      document.getElementById('parent-mic-note').textContent = message;
+      showToast(message);
+    }
 
     async function startMic() {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        showToast('このがめんでは まいく が つかえません');
-        setInputMode('touch');
-        return false;
-      }
       stopMic();
+      const startId = micStartId;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        micFailed('この画面ではマイクが使えません。Safari か Chrome で開いてください');
+        return;
+      }
       setAudioSessionType('play-and-record');
+      let stream = null;
       try {
-        const ctx = ensureAudioCtx();
-        if (!ctx) throw new Error('no ctx');
-        const stream = await navigator.mediaDevices.getUserMedia({
+        // タップの直後に作らないと、音の処理が始まらない端末がある
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        micCtx = ctx;
+        ctx.resume().catch(() => {});
+        stream = await navigator.mediaDevices.getUserMedia({
           audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
         });
-        // きょかを待つ間に「がめんをタッチ」へ戻された・二重に始まった場合は使わない
-        if (state.inputMode !== 'mic' || micStream) {
+        // きょかを待つ間に止められた・もう一度始められた場合は使わない
+        if (startId !== micStartId) {
           stream.getTracks().forEach(t => t.stop());
-          return false;
+          return;
         }
         micStream = stream;
-        const src = ctx.createMediaStreamSource(micStream);
-        micAnalyser = ctx.createAnalyser();
-        micAnalyser.fftSize = 2048;
-        micBuf = new Float32Array(micAnalyser.fftSize);
-        src.connect(micAnalyser);
+        await ctx.resume().catch(() => {});
+        if (startId !== micStartId) return;
 
-        document.getElementById('mic-mini-badge').classList.remove('hidden');
-        document.getElementById('mic-mini-badge').classList.add('flex');
+        micSource = ctx.createMediaStreamSource(stream);
+        const rumbleCut = ctx.createBiquadFilter();
+        rumbleCut.type = 'highpass';
+        rumbleCut.frequency.value = 90;
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 2048;
+        // 出力につながっていないと処理されないブラウザがあるので、無音でつなぐ
+        const silent = ctx.createGain();
+        silent.gain.value = 0;
+        micSource.connect(rumbleCut);
+        rumbleCut.connect(analyser);
+        analyser.connect(silent);
+        silent.connect(ctx.destination);
 
+        const badge = document.getElementById('mic-mini-badge');
+        badge.classList.remove('hidden');
+        badge.classList.add('flex');
+        document.getElementById('mic-check').classList.remove('hidden');
+
+        const buf = new Float32Array(analyser.fftSize);
+        const detector = createNoteDetector(ctx.sampleRate);
+        const status = document.getElementById('mic-check-status');
+        let lastSoundAt = Date.now();
         const loop = () => {
-          if (state.inputMode !== 'mic' || !micAnalyser) return;
-          if (Date.now() < micMutedUntil) {
-            micStableFrames = 0;
-            micStableMidi = null;
-            micRafId = requestAnimationFrame(loop);
-            return;
-          }
-          micAnalyser.getFloatTimeDomainData(micBuf);
-          const { freq, rms } = detectPitchAutoCorr(micBuf, ctx.sampleRate);
-          const nowMs = Date.now();
-          if (rms < 0.015) {
-            micArmedForRepeat = true;
-            micStableFrames = 0;
-            micStableMidi = null;
-          } else if (rms > micPrevRms * 1.9 && rms > 0.03) {
-            micArmedForRepeat = true;
-          }
-          micPrevRms = rms;
-
-          if (freq > 100 && freq < 1400 && rms > 0.022) {
-            const midi = Math.round(69 + 12 * Math.log2(freq / 440));
-            document.getElementById('mic-mini-note').textContent = PITCH_NAMES_HIRA[((midi % 12) + 12) % 12];
-            if (midi === micStableMidi) micStableFrames++;
-            else { micStableMidi = midi; micStableFrames = 1; }
-            const locked = (midi === micLastAcceptedMidi && !micArmedForRepeat && (nowMs - micLastAcceptedTime) < 900);
-            if (micStableFrames >= 6 && !locked) {
-              micLastAcceptedMidi = midi;
-              micLastAcceptedTime = nowMs;
-              micArmedForRepeat = false;
-              handleMicMidi(midi);
-            }
-          } else if (rms < 0.012) {
-            document.getElementById('mic-mini-note').textContent = '-';
-          }
+          if (startId !== micStartId) return;
           micRafId = requestAnimationFrame(loop);
+          if (ctx.state !== 'running') ctx.resume().catch(() => {});
+          analyser.getFloatTimeDomainData(buf);
+          if (Date.now() < micMutedUntil) { detector.skip(); return; }
+          const { rms, midi, played } = detector.push(buf);
+          if (rms > 0.00001) lastSoundAt = Date.now();
+          status.textContent = Date.now() - lastSoundAt > 3000
+            ? '⚠️ マイクに音が届いていません'
+            : 'ピアノを弾いてみてください';
+          showMicLevel(rms, midi);
+          if (played) handleMicMidi(midi);
         };
-        micRafId = requestAnimationFrame(loop);
+        loop();
+        document.getElementById('parent-mic-note').textContent = 'マイクで聞き取り中です。端末はピアノの近くに置いてください。';
         showToast('🎤 まいく おん！ ぴあのを ひいてね');
-        return true;
-      } catch {
-        showToast('まいく が きょか されませんでした');
-        setInputMode('touch');
-        return false;
+      } catch (err) {
+        if (stream) stream.getTracks().forEach(t => t.stop());
+        if (startId !== micStartId) return;
+        micFailed(err && err.name === 'NotAllowedError'
+          ? 'マイクが許可されていません。ブラウザの設定で許可してください'
+          : `マイクを始められませんでした（${(err && err.name) || 'エラー'}）`);
       }
     }
 
     function stopMic() {
+      micStartId++;
       if (micRafId) cancelAnimationFrame(micRafId);
       micRafId = null;
-      if (micStream) {
-        micStream.getTracks().forEach(t => t.stop());
-        micStream = null;
-      }
-      micAnalyser = null;
+      if (micSource) micSource.disconnect();
+      micSource = null;
+      if (micStream) micStream.getTracks().forEach(t => t.stop());
+      micStream = null;
+      if (micCtx) micCtx.close().catch(() => {});
+      micCtx = null;
       setAudioSessionType('playback');
       const b = document.getElementById('mic-mini-badge');
       b.classList.add('hidden');
       b.classList.remove('flex');
+      document.getElementById('mic-check').classList.add('hidden');
     }
 
-    function detectPitchAutoCorr(buf, sampleRate) {
+    // 画面を閉じて戻ると iOS はマイクを止めるので、入れなおす
+    function restartMicIfStopped() {
+      if (document.hidden || state.inputMode !== 'mic' || !micStream) return;
+      const track = micStream.getAudioTracks()[0];
+      if (!track || track.readyState === 'ended' || track.muted || micCtx.state !== 'running') startMic();
+    }
+
+    function detectPitchAutoCorr(buf, sampleRate, gate) {
       let sumSq = 0;
       for (let i = 0; i < buf.length; i++) sumSq += buf[i] * buf[i];
       const rms = Math.sqrt(sumSq / buf.length);
-      if (rms < 0.015) return { freq: -1, rms };
+      if (rms < gate) return { freq: -1, rms };
 
       const size = buf.length;
       const minLag = Math.floor(sampleRate / 1300);
@@ -1312,16 +1361,19 @@
     }
 
     function updateParentInputButtons() {
-      const bT = document.getElementById('btn-set-touch');
-      const bM = document.getElementById('btn-set-mic');
-      if (!bT || !bM) return;
-      if (state.inputMode === 'mic') {
-        bM.style.background = '#ecfdf5'; bM.style.borderColor = '#10b981'; bM.style.color = '#065f46';
-        bT.style.background = 'var(--background)'; bT.style.borderColor = 'var(--border)'; bT.style.color = 'var(--foreground)';
-      } else {
-        bT.style.background = '#fef3c7'; bT.style.borderColor = '#f59e0b'; bT.style.color = '#78350f';
-        bM.style.background = 'var(--background)'; bM.style.borderColor = 'var(--border)'; bM.style.color = 'var(--foreground)';
-      }
+      const paint = (id, on, bg, border, color) => {
+        const el = document.getElementById(id);
+        el.style.background = on ? bg : 'var(--background)';
+        el.style.borderColor = on ? border : 'var(--border)';
+        el.style.color = on ? color : 'var(--foreground)';
+      };
+      const isMic = state.inputMode === 'mic';
+      paint('btn-set-touch', !isMic, '#fef3c7', '#f59e0b', '#78350f');
+      paint('btn-set-mic', isMic, '#ecfdf5', '#10b981', '#065f46');
+      // ようこそ画面は まだマイクを始めていないので、保存した設定のほうを見せる
+      const wantsMic = data.settings.inputMode === 'mic';
+      paint('btn-welcome-touch', !wantsMic, '#fef3c7', '#f59e0b', '#78350f');
+      paint('btn-welcome-mic', wantsMic, '#ecfdf5', '#10b981', '#065f46');
     }
 
     // ===== 共通ヘルパー =====
@@ -1358,6 +1410,8 @@
 
     function getActiveNotePool() {
       const pool = getActivity()?.pool;
+      // ゆびあては「どに おやゆびを おいた ばしょ」の 5つの音だけ
+      if (!pool && state.screen === 'finger') return NOTES.slice(0, data.settings.range === 'c_e' ? 3 : 5);
       if (pool) return [...pool].map(ch => NOTE_BY_ID[NOTE_LETTERS[ch]]);
       if (opt('range') === 'c_e') return NOTES.slice(0, 3);
       if (opt('range') === 'c_g') return NOTES.slice(0, 5);
@@ -1387,6 +1441,9 @@
     function pickRandomNoteId(excludeId) {
       const pool = getActiveNotePool();
       const focusId = NOTE_LETTERS[getActivity()?.focus];
+      // おしえる ゆびが あれば、はじめに じゅんばんに だす
+      const teachId = state.screen === 'finger' && NOTE_LETTERS[(getActivity()?.teach || '')[state.fingerQIndex]];
+      if (teachId) return teachId;
       if (focusId && focusId !== excludeId && (!excludeId || Math.random() < 0.5)) return focusId;
       const filtered = pool.length > 1 ? pool.filter(n => n.id !== excludeId) : pool;
       return filtered[Math.floor(Math.random() * filtered.length)].id;
@@ -1472,7 +1529,7 @@
     // ===== 手のSVG（使う指が音と同じ色に光る！） =====
     function renderHandSVG(targetFingerNum, hand, tapped, accentColor) {
       const fingers = [
-        { num: 1, x: 42, y: 80, w: 22, h: 48, rx: 11, rot: -28 },
+        { num: 1, x: 56, y: 62, w: 23, h: 60, rx: 11.5, rot: -46 },
         { num: 2, x: 74, y: 26, w: 20, h: 68, rx: 10, rot: -6 },
         { num: 3, x: 100, y: 16, w: 20, h: 76, rx: 10, rot: 0 },
         { num: 4, x: 126, y: 24, w: 19, h: 68, rx: 9.5, rot: 6 },
@@ -1509,17 +1566,17 @@
         const isTarget = f.num === targetFingerNum;
         const pos = getTextPos(f);
         const tc = isTarget ? (tapped ? '#047857' : '#0f172a') : '#78350f';
-        const r = isTarget ? 12 : 9;
+        const r = 11;
         return `
           <g class="cursor-pointer" data-finger-hit="${f.num}" style="pointer-events:auto;">
             <circle cx="${pos.x}" cy="${pos.y}" r="${r}" fill="#ffffff" stroke="${isTarget ? tc : 'rgba(120,53,15,0.28)'}" stroke-width="${isTarget ? 2.4 : 1.2}"/>
-            <text x="${pos.x}" y="${pos.y + 4.8}" text-anchor="middle" font-size="${isTarget ? 14 : 11}" font-weight="800" fill="${tc}">${f.num}</text>
+            <text x="${pos.x}" y="${pos.y + 4.8}" text-anchor="middle" font-size="14" font-weight="800" fill="${tc}">${f.num}</text>
           </g>
         `;
       }).join('');
 
       return `
-        <svg viewBox="0 0 ${svgW} 152" class="w-full h-full overflow-visible" aria-label="${isLeft ? 'ひだりて' : 'みぎて'} ${targetFingerNum}のゆび">
+        <svg viewBox="0 0 ${svgW} 152" class="w-full h-full overflow-visible" aria-label="${isLeft ? 'ひだりて' : 'みぎて'}">
           <g transform="${isLeft ? `translate(${svgW},0) scale(-1,1)` : ''}">
             <path d="M58 92 C58 76, 158 76, 158 92 L156 126 C154 140, 64 140, 60 126 Z" fill="#fde68a" stroke="#d97706" stroke-width="1.8"/>
             ${fingerShapes}
@@ -1628,6 +1685,7 @@
       if (!sec || sec <= 0 || !targetNoteId) return;
       state.hintTimer = setTimeout(() => {
         if (!['note', 'finger', 'song'].includes(state.screen)) return;
+        if (state.screen === 'finger') { showFingerAnswer(); return; }
         state.hintActiveNoteId = targetNoteId;
         updateHintVisual();
         // 自動ヒント時に音も優しく1回鳴らしてあげる！
@@ -1638,7 +1696,6 @@
     function showHintNow() {
       let target = null;
       if (state.screen === 'note') target = state.noteTargetId;
-      else if (state.screen === 'finger') target = state.fingerTargetId;
       else if (state.screen === 'song') {
         const song = getCurrentSong();
         if (song && song.notes[state.songIndex]) target = song.notes[state.songIndex].noteId;
@@ -1658,7 +1715,7 @@
     }
 
     function handleNoteInput(midi) {
-      if (state.isAdvancing || !['note', 'finger', 'song'].includes(state.screen)) return;
+      if (state.isAdvancing || !['note', 'song'].includes(state.screen)) return;
       if (!document.getElementById('clear-overlay').classList.contains('hidden')) return;
 
       if (state.screen === 'note') {
@@ -1669,17 +1726,6 @@
           state.missedNoteId = state.noteTargetId;
           document.getElementById('note-feedback').textContent = 'もう1かい おとを きいてみてね 🔊';
           document.getElementById('note-feedback').style.color = 'var(--muted-foreground)';
-        }
-      } else if (state.screen === 'finger') {
-        if (state.fingerAwaitingConfirm) return;
-        if (midi >= 0 && isNoteMatch(midi, state.fingerTargetId)) {
-          if (opt('requireFingerTap') && !state.fingerTapped) {
-            state.fingerTapped = true;
-            renderFingerView();
-          }
-          onFingerNoteCorrect();
-        } else {
-          document.getElementById('finger-feedback').textContent = 'ゆっくり さがそうね';
         }
       } else if (state.screen === 'song') {
         if (state.songDemoPlaying) stopSongDemo();
@@ -1917,111 +1963,121 @@
       }, 950);
     }
 
-    // ===== モード2：ゆびあて（色・指・音・鍵盤を一致させる！） =====
+    // ===== モード2：ゆびあて（「ど」は どの ゆび？） =====
+    // 音あてと まざらないように、しつもんで ぴあのの音は ならさず、こえで きく
+    const FINGER_NAMES = ['', 'おやゆび', 'ひとさしゆび', 'なかゆび', 'くすりゆび', 'こゆび'];
+
+    function speak(text) {
+      try {
+        if (!window.speechSynthesis) return;
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ja-JP';
+        u.rate = 0.95;
+        speechSynthesis.speak(u);
+      } catch {}
+    }
+
     function startFingerMode() {
       state.fingerQIndex = 0;
       state.fingerPrevTargetId = null;
+      state.missedNoteId = null;
       nextFingerQuestion();
     }
 
     function nextFingerQuestion() {
       state.isAdvancing = false;
       hideClearOverlay();
-      state.fingerTargetId = pickRandomNoteId(state.fingerPrevTargetId);
+      const teach = getActivity()?.teach || '';
+      const isTeaching = state.fingerQIndex < teach.length;
+      if (!isTeaching && state.missedNoteId && state.missedNoteId !== state.fingerPrevTargetId) {
+        state.fingerTargetId = state.missedNoteId;
+        state.missedNoteId = null;
+      } else {
+        state.fingerTargetId = pickRandomNoteId(state.fingerPrevTargetId);
+      }
       state.fingerPrevTargetId = state.fingerTargetId;
       state.fingerTargetNum = getFingerForNote(state.fingerTargetId);
-      state.fingerTapped = !opt('requireFingerTap');
-      state.fingerAwaitingConfirm = false;
+      state.fingerWrongCount = 0;
+      state.fingerShown = isTeaching;
       renderFingerView();
-      // 問題が出たら音も自動で鳴らす！
-      setTimeout(() => {
-        if (state.screen === 'finger' && !state.isAdvancing) playPromptSound(state.fingerTargetId);
-      }, 160);
-      if (state.fingerTapped) scheduleHint(state.fingerTargetId);
-      else clearHintTimer();
+      askFinger();
+      if (isTeaching) clearHintTimer();
+      else scheduleHint(state.fingerTargetId);
+    }
+
+    function askFinger() {
+      const note = NOTE_BY_ID[state.fingerTargetId].hira;
+      speak(state.fingerShown ? `${note} は、${FINGER_NAMES[state.fingerTargetNum]}` : `${note} は、どの ゆび？`);
+    }
+
+    function showFingerAnswer() {
+      clearHintTimer();
+      state.fingerShown = true;
+      renderFingerView();
+      askFinger();
+    }
+
+    function setFingerFeedback(text, color) {
+      const fb = document.getElementById('finger-feedback');
+      fb.textContent = text;
+      fb.style.color = color;
     }
 
     function renderFingerView() {
       const n = NOTE_BY_ID[state.fingerTargetId];
       const accent = opt('colorNotes') ? n.color : '#fb7185';
+      const hand = opt('hand');
       const total = getSetTotal();
       renderProgressDots('finger-progress', state.fingerQIndex, total);
 
       document.getElementById('hand-picker').classList.toggle('hidden', Boolean(state.stage));
       const handLabel = document.getElementById('stage-hand-label');
       handLabel.classList.toggle('hidden', !state.stage);
-      handLabel.textContent = opt('hand') === 'left' ? '🤚 ひだりて' : '✋ みぎて';
-      const btnR = document.getElementById('btn-hand-right');
-      const btnL = document.getElementById('btn-hand-left');
-      [btnR, btnL].forEach(b => {
-        b.style.background = 'var(--background)'; b.style.borderColor = 'var(--border)'; b.style.color = 'var(--muted-foreground)';
-      });
-      const activeBtn = opt('hand') === 'left' ? btnL : btnR;
-      activeBtn.style.background = '#ffe4e6'; activeBtn.style.borderColor = '#fb7185'; activeBtn.style.color = '#9f1239';
-
-      const numBadge = document.getElementById('finger-num-badge');
-      numBadge.style.background = accent;
-      numBadge.style.borderColor = 'rgba(0,0,0,0.12)';
-      document.getElementById('finger-prompt-num').textContent = state.fingerTargetNum;
-
-      const noteBtn = document.getElementById('btn-finger-note-sound');
-      noteBtn.style.background = accent;
-      noteBtn.style.borderColor = '#ffffff';
-      document.getElementById('finger-prompt-note').textContent = n.short;
-      document.getElementById('finger-confirm-num').textContent = state.fingerTargetNum;
-
-      const handWrap = document.getElementById('hand-svg-wrap');
-      handWrap.innerHTML = renderHandSVG(state.fingerTargetNum, opt('hand'), state.fingerTapped, accent);
-      handWrap.querySelectorAll('[data-finger-hit]').forEach(el => {
-        el.addEventListener('pointerdown', () => {
-          unlockAudio();
-          const num = Number(el.dataset.fingerHit);
-          if (num === state.fingerTargetNum) {
-            playPromptSound(state.fingerTargetId);
-            state.fingerTapped = true;
-            renderFingerView();
-            scheduleHint(state.fingerTargetId);
-          } else {
-            playSoftTap();
-            showToast(`${state.fingerTargetNum} の ゆびを さわってね`);
-          }
-        });
+      handLabel.textContent = hand === 'left' ? '🤚 ひだりて' : '✋ みぎて';
+      [['btn-hand-right', 'right'], ['btn-hand-left', 'left']].forEach(([id, side]) => {
+        const b = document.getElementById(id);
+        const on = side === hand;
+        b.style.background = on ? '#ffe4e6' : 'var(--background)';
+        b.style.borderColor = on ? '#fb7185' : 'var(--border)';
+        b.style.color = on ? '#9f1239' : 'var(--muted-foreground)';
       });
 
-      const stepBadge = document.getElementById('finger-step-badge');
-      const confirmBox = document.getElementById('finger-confirm-box');
-      const fb = document.getElementById('finger-feedback');
+      const noteEl = document.getElementById('finger-prompt-note');
+      noteEl.textContent = n.hira;
+      noteEl.style.background = accent;
 
-      if (state.fingerAwaitingConfirm) {
-        stepBadge.textContent = '③ ゆびの ちぇっく！';
-        confirmBox.classList.remove('hidden'); confirmBox.classList.add('flex');
-        fb.classList.add('hidden');
-      } else {
-        confirmBox.classList.add('hidden'); confirmBox.classList.remove('flex');
-        fb.classList.remove('hidden');
-        if (!state.fingerTapped) {
-          stepBadge.textContent = `① ひかる ${state.fingerTargetNum} のゆびを さわろう`;
-          fb.textContent = `${state.fingerTargetNum} のゆびを さわってね`;
-        } else {
-          stepBadge.textContent = `② ${state.fingerTargetNum} のゆびで「${n.short}」`;
-          fb.textContent = `${state.fingerTargetNum} のゆびで おそう！`;
-        }
-      }
+      if (state.fingerShown) setFingerFeedback(`「${n.hira}」は ${state.fingerTargetNum}の ${FINGER_NAMES[state.fingerTargetNum]}。さわってね`, 'var(--foreground)');
+      else setFingerFeedback('ゆびを さわってね', 'var(--muted-foreground)');
+      drawHand(state.fingerShown ? state.fingerTargetNum : null, false, accent);
     }
 
-    function onFingerNoteCorrect() {
-      clearHintTimer();
-      pressKeyVisual(state.fingerTargetId, true);
-      spawnSparkles(7);
-      playChimeSuccess();
-      state.fingerAwaitingConfirm = true;
-      renderFingerView();
+    function drawHand(targetNum, isDone, accent) {
+      const wrap = document.getElementById('hand-svg-wrap');
+      wrap.innerHTML = renderHandSVG(targetNum, opt('hand'), isDone, accent);
+      wrap.querySelectorAll('[data-finger-hit]').forEach(el => {
+        el.addEventListener('pointerdown', () => onFingerTap(Number(el.dataset.fingerHit)));
+      });
     }
 
-    function onFingerConfirmed() {
+    function onFingerTap(num) {
       if (state.isAdvancing) return;
+      unlockAudio();
+      const noteName = NOTE_BY_ID[state.fingerTargetId].hira;
+      if (num !== state.fingerTargetNum) {
+        playSoftTap();
+        state.fingerWrongCount++;
+        state.missedNoteId = state.fingerTargetId;
+        if (state.fingerWrongCount >= 2) showFingerAnswer();
+        else setFingerFeedback(`それは ${FINGER_NAMES[num]}。ほかの ゆびかな？`, '#b45309');
+        return;
+      }
       state.isAdvancing = true;
-      playSoftTap();
+      clearHintTimer();
+      drawHand(num, true, '');
+      setFingerFeedback(`せいかい！「${noteName}」は ${FINGER_NAMES[num]}！`, '#059669');
+      spawnSparkles(8);
+      playChimeSuccess();
       const total = getSetTotal();
       state.fingerQIndex++;
       renderProgressDots('finger-progress', state.fingerQIndex, total);
@@ -2030,7 +2086,7 @@
         if (state.runId !== runId) return;
         if (state.fingerQIndex >= total) showClearOverlay('ゆびあて できた！');
         else nextFingerQuestion();
-      }, 300);
+      }, 1300);
     }
 
     // ===== モード3：うた（きょく） =====
@@ -2396,6 +2452,8 @@
       clearHintTimer();
       state.screen = screen;
       state.runId++;
+      state.isAdvancing = false;
+      if (window.speechSynthesis) speechSynthesis.cancel();
       if (['welcome', 'home', 'free', 'sticker'].includes(screen)) state.stage = null;
       state.noteQIndex = state.fingerQIndex = state.songIndex = 0;
       renderStageProgress();
@@ -2426,7 +2484,7 @@
         el.classList.toggle('flex', screen === id);
       });
 
-      const showPiano = ['note', 'finger', 'song'].includes(screen);
+      const showPiano = ['note', 'song'].includes(screen);
       document.getElementById('piano-section').classList.toggle('hidden', !showPiano);
 
       if (showPiano) renderPiano();
@@ -2453,7 +2511,6 @@
       document.getElementById('set-color-notes').checked = Boolean(data.settings.colorNotes);
       document.getElementById('set-adaptive-keys').checked = Boolean(data.settings.adaptiveKeys);
       document.getElementById('set-staff').checked = Boolean(data.settings.showStaff);
-      document.getElementById('set-finger-tap').checked = Boolean(data.settings.requireFingerTap);
       document.getElementById('set-key-labels').checked = Boolean(data.settings.showKeyLabels);
       document.getElementById('new-song-msg').textContent = '';
       renderParentStruggles();
@@ -2541,6 +2598,15 @@
         window.addEventListener(evt, () => unlockAudio(), { passive: true, capture: true });
       });
 
+      ['touch', 'mic'].forEach(mode => {
+        document.getElementById(`btn-welcome-${mode}`).addEventListener('click', () => {
+          data.settings.inputMode = mode;
+          saveData();
+          updateParentInputButtons();
+        });
+      });
+      document.addEventListener('visibilitychange', restartMicIfStopped);
+
       // はじめるボタン（音を解禁してぴろりん♪）
       document.getElementById('btn-start-app').addEventListener('click', () => {
         unlockAudio();
@@ -2586,27 +2652,14 @@
       // ゆびあて
       document.getElementById('btn-hand-right').addEventListener('click', () => {
         data.settings.hand = 'right'; saveData();
-        state.fingerTargetNum = getFingerForNote(state.fingerTargetId);
-        renderFingerView();
+        startFingerMode();
       });
       document.getElementById('btn-hand-left').addEventListener('click', () => {
         data.settings.hand = 'left'; saveData();
-        state.fingerTargetNum = getFingerForNote(state.fingerTargetId);
-        renderFingerView();
+        startFingerMode();
       });
-      document.getElementById('btn-finger-replay').addEventListener('click', () => {
-        unlockAudio(); playPromptSound(state.fingerTargetId);
-      });
-      document.getElementById('btn-finger-note-sound').addEventListener('click', () => {
-        unlockAudio(); playPromptSound(state.fingerTargetId);
-      });
-      document.getElementById('btn-finger-yes').addEventListener('click', onFingerConfirmed);
-      document.getElementById('btn-finger-retry').addEventListener('click', () => {
-        state.fingerAwaitingConfirm = false;
-        renderFingerView();
-        playPromptSound(state.fingerTargetId);
-        scheduleHint(state.fingerTargetId);
-      });
+      document.getElementById('btn-finger-ask').addEventListener('click', askFinger);
+      document.getElementById('btn-finger-hint').addEventListener('click', showFingerAnswer);
 
       // うた
       document.getElementById('btn-song-demo').addEventListener('click', playSongDemo);
@@ -2675,7 +2728,6 @@
         data.settings.colorNotes = document.getElementById('set-color-notes').checked;
         data.settings.adaptiveKeys = document.getElementById('set-adaptive-keys').checked;
         data.settings.showStaff = document.getElementById('set-staff').checked;
-        data.settings.requireFingerTap = document.getElementById('set-finger-tap').checked;
         data.settings.showKeyLabels = document.getElementById('set-key-labels').checked;
         saveData();
         if (['note', 'finger', 'song'].includes(state.screen)) {
@@ -2685,7 +2737,7 @@
           else if (state.screen === 'song') renderSongView();
         }
       };
-      ['set-range', 'set-quiz-mode', 'set-count', 'set-hint', 'set-octave', 'set-color-notes', 'set-adaptive-keys', 'set-staff', 'set-finger-tap', 'set-key-labels'].forEach(id => {
+      ['set-range', 'set-quiz-mode', 'set-count', 'set-hint', 'set-octave', 'set-color-notes', 'set-adaptive-keys', 'set-staff', 'set-key-labels'].forEach(id => {
         document.getElementById(id).addEventListener('change', applySettings);
       });
 
